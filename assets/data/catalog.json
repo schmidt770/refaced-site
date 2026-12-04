@@ -11,7 +11,7 @@
       "short": "Петровский, 22"
     }
   },
-  "totalProducts": 1062,
+  "totalProducts": 1023,
   "withPhotoCount": 366,
   "products": [
     {
@@ -18722,34 +18722,6 @@
       "note": ""
     },
     {
-      "sku": "2344_20",
-      "brand": "Christian Dior (винтаж)",
-      "model": "2344 20",
-      "modelRaw": "2344 20",
-      "title": "Christian Dior (винтаж) 2344 20",
-      "type": "Солнцезащитные очки",
-      "price": 28500,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "cat-eye"
-      ],
-      "audience": "женская",
-      "material": "ацетат",
-      "color": "серый",
-      "lens": "однотонные",
-      "rim": "ободковая",
-      "size": "",
-      "note": ""
-    },
-    {
       "sku": "OO9406_-0837_140_3N",
       "brand": "Oakley",
       "model": "OO9406 -0837 140 3N",
@@ -19407,62 +19379,6 @@
       "lens": "",
       "rim": "ободковая",
       "size": "линза 57 мм · мост 15 мм · заушник 145 мм",
-      "note": ""
-    },
-    {
-      "sku": "F60_80R",
-      "brand": "Ferrari (винтаж)",
-      "model": "F60 80R",
-      "modelRaw": "F60 80R",
-      "title": "Ferrari (винтаж) F60 80R",
-      "type": "Солнцезащитные очки",
-      "price": 25900,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "oversize"
-      ],
-      "audience": "унисекс",
-      "material": "металл,ацетат",
-      "color": "коричневый,золотой",
-      "lens": "однотонные",
-      "rim": "ободковая",
-      "size": "",
-      "note": ""
-    },
-    {
-      "sku": "3709_30",
-      "brand": "Paloma Picasso (винтаж)",
-      "model": "3709 30",
-      "modelRaw": "3709 30",
-      "title": "Paloma Picasso (винтаж) 3709 30",
-      "type": "Солнцезащитные очки",
-      "price": 25900,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "cat-eye"
-      ],
-      "audience": "женская",
-      "material": "металл,ацетат",
-      "color": "черный,золотой,красный",
-      "lens": "градиент",
-      "rim": "полуободковая",
-      "size": "",
       "note": ""
     },
     {
@@ -20852,34 +20768,6 @@
       "note": ""
     },
     {
-      "sku": "F_28_510",
-      "brand": "Ferrari (винтаж)",
-      "model": "F 28 510",
-      "modelRaw": "F 28 510",
-      "title": "Ferrari (винтаж) F 28 510",
-      "type": "Оправы",
-      "price": 21500,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "aviator"
-      ],
-      "audience": "унисекс",
-      "material": "металл,ацетат",
-      "color": "бордовый,золотой",
-      "lens": "",
-      "rim": "ободковая",
-      "size": "140,50,135",
-      "note": ""
-    },
-    {
       "sku": "Anzo_C_01",
       "brand": "AVO",
       "model": "Anzo C.01",
@@ -21163,34 +21051,6 @@
       "lens": "",
       "rim": "ободковая",
       "size": "линза 56 мм · мост 16 мм · заушник 140 мм",
-      "note": ""
-    },
-    {
-      "sku": "Jacky_5_H703",
-      "brand": "Francois Pinton (винтаж)",
-      "model": "Jacky 5 H703",
-      "modelRaw": "Jacky 5 H703",
-      "title": "Francois Pinton (винтаж) Jacky 5 H703",
-      "type": "Солнцезащитные очки",
-      "price": 19600,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "oversize"
-      ],
-      "audience": "женская",
-      "material": "ацетат",
-      "color": "черепаховый",
-      "lens": "однотонные",
-      "rim": "ободковая",
-      "size": "",
       "note": ""
     },
     {
@@ -22124,62 +21984,6 @@
       "note": ""
     },
     {
-      "sku": "11_27",
-      "brand": "Miaile Miarzollo (винтаж)",
-      "model": "11 27",
-      "modelRaw": "11 27",
-      "title": "Miaile Miarzollo (винтаж) 11 27",
-      "type": "Солнцезащитные очки",
-      "price": 16900,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "flat-top"
-      ],
-      "audience": "женская",
-      "material": "металл,ацетат",
-      "color": "золотой,синий",
-      "lens": "однотонные,зеркальные",
-      "rim": "ободковая",
-      "size": "",
-      "note": ""
-    },
-    {
-      "sku": "3703_50",
-      "brand": "Paloma Picasso (винтаж)",
-      "model": "3703 50",
-      "modelRaw": "3703 50",
-      "title": "Paloma Picasso (винтаж) 3703 50",
-      "type": "Солнцезащитные очки",
-      "price": 16900,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "butterfly"
-      ],
-      "audience": "женская",
-      "material": "ацетат",
-      "color": "синний,черный",
-      "lens": "однотонные",
-      "rim": "ободковая",
-      "size": "",
-      "note": ""
-    },
-    {
       "sku": "Mata_C1",
       "brand": "AVO",
       "model": "Mata C1",
@@ -22261,34 +22065,6 @@
       "lens": "",
       "rim": "ободковая",
       "size": "линза 50 мм · мост 21 мм · заушник 145 мм",
-      "note": ""
-    },
-    {
-      "sku": "7561_G169_GEP18K",
-      "brand": "Luxottica (винтаж)",
-      "model": "7561 G169 GEP18K",
-      "modelRaw": "7561 G169 GEP18K",
-      "title": "Luxottica (винтаж) 7561 G169 GEP18K",
-      "type": "Солнцезащитные очки",
-      "price": 15900,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "oversize"
-      ],
-      "audience": "женская",
-      "material": "металл,ацетат",
-      "color": "золотой,серый",
-      "lens": "однотонные",
-      "rim": "ободковая",
-      "size": "",
       "note": ""
     },
     {
@@ -22430,35 +22206,6 @@
       "audience": "унисекс",
       "material": "ацетат",
       "color": "черепаховый",
-      "lens": "",
-      "rim": "ободковая",
-      "size": "",
-      "note": ""
-    },
-    {
-      "sku": "mod_1601_4444",
-      "brand": "Impression de Femme (винтаж)",
-      "model": "mod.1601 4444",
-      "modelRaw": "mod.1601 4444",
-      "title": "Impression de Femme (винтаж) mod.1601 4444",
-      "type": "Оправы",
-      "price": 15500,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "butterfly",
-        "cat-eye"
-      ],
-      "audience": "женская",
-      "material": "металл,ацетат",
-      "color": "бронзовый,коричневый",
       "lens": "",
       "rim": "ободковая",
       "size": "",
@@ -22664,64 +22411,6 @@
       "note": ""
     },
     {
-      "sku": "D125_F109",
-      "brand": "Brendel (винтаж)",
-      "model": "D125 F109",
-      "modelRaw": "D125 F109",
-      "title": "Brendel (винтаж) D125 F109",
-      "type": "Оправы",
-      "price": 14900,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "cat-eye",
-        "butterfly"
-      ],
-      "audience": "женская",
-      "material": "ацетат",
-      "color": "зеленый мрамор",
-      "lens": "",
-      "rim": "ободковая",
-      "size": "линза 54 мм · мост 16 мм · заушник 130 мм",
-      "note": ""
-    },
-    {
-      "sku": "Space_S033",
-      "brand": "Lanvin (винтаж)",
-      "model": "Space S033",
-      "modelRaw": "Space S033",
-      "title": "Lanvin (винтаж) Space S033",
-      "type": "Солнцезащитные очки",
-      "price": 14900,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "classic",
-        "nerd"
-      ],
-      "audience": "женская",
-      "material": "ацетат",
-      "color": "черепаховый",
-      "lens": "однотонные",
-      "rim": "ободковая",
-      "size": "",
-      "note": ""
-    },
-    {
       "sku": "OTTO_E_MEZZO_24054",
       "brand": "Massada",
       "model": "OTTO E MEZZO 24054",
@@ -22747,34 +22436,6 @@
       "lens": "",
       "rim": "ободковая",
       "size": "135,45,135",
-      "note": ""
-    },
-    {
-      "sku": "SPECSA_53",
-      "brand": "Specsaver (винтаж)",
-      "model": "53",
-      "modelRaw": "53",
-      "title": "Specsaver (винтаж) 53",
-      "type": "Солнцезащитные очки",
-      "price": 14900,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "square"
-      ],
-      "audience": "унисекс",
-      "material": "металл,ацетат",
-      "color": "золотой,черепаховый",
-      "lens": "однотонные",
-      "rim": "ободковая",
-      "size": "",
       "note": ""
     },
     {
@@ -22981,36 +22642,6 @@
       "note": ""
     },
     {
-      "sku": "M_6083_30",
-      "brand": "Silhouette (винтаж)",
-      "model": "M 6083/30",
-      "modelRaw": "M 6083/30",
-      "title": "Silhouette (винтаж) M 6083/30",
-      "type": "Солнцезащитные очки",
-      "price": 14600,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "classic",
-        "flat-top",
-        "cat-eye"
-      ],
-      "audience": "женская",
-      "material": "металл,ацетат",
-      "color": "золотой,зеленый",
-      "lens": "однотонные",
-      "rim": "ободковая",
-      "size": "",
-      "note": ""
-    },
-    {
       "sku": "NORONHA_CS_807_99",
       "brand": "HAVAIANAS",
       "model": "NORONHA/CS 807 99",
@@ -23208,62 +22839,6 @@
       "note": ""
     },
     {
-      "sku": "AE4-57",
-      "brand": "Emmerci Capriccio (винтаж)",
-      "model": "AE4-57",
-      "modelRaw": "AE4-57",
-      "title": "Emmerci Capriccio (винтаж) AE4-57",
-      "type": "Солнцезащитные очки",
-      "price": 13900,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "flat-top"
-      ],
-      "audience": "женская",
-      "material": "металл,ацетат",
-      "color": "золотой,черный",
-      "lens": "однотонные",
-      "rim": "ободковая",
-      "size": "",
-      "note": ""
-    },
-    {
-      "sku": "GFF_89_03X",
-      "brand": "Giannfranco Ferre (винтаж)",
-      "model": "GFF 89 03X",
-      "modelRaw": "GFF 89 03X",
-      "title": "Giannfranco Ferre (винтаж) GFF 89 03X",
-      "type": "Оправы",
-      "price": 13900,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "classic"
-      ],
-      "audience": "унисекс",
-      "material": "металл,ацетат",
-      "color": "желтый,коричневый,золотой",
-      "lens": "",
-      "rim": "ободковая",
-      "size": "линза 50 мм · мост 13 мм · заушник 132 мм",
-      "note": ""
-    },
-    {
       "sku": "PLD_6183_CS_V81_99",
       "brand": "Polaroid",
       "model": "PLD 6183/CS V81 99",
@@ -23322,35 +22897,6 @@
       "note": ""
     },
     {
-      "sku": "224_col_3",
-      "brand": "Florence design (винтаж)",
-      "model": "224 col.3",
-      "modelRaw": "224 col.3",
-      "title": "Florence design (винтаж) 224 col.3",
-      "type": "Солнцезащитные очки",
-      "price": 12900,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "butterfly",
-        "nerd"
-      ],
-      "audience": "женская",
-      "material": "металл",
-      "color": "золотой,серый мрамор",
-      "lens": "градиент",
-      "rim": "ободковая",
-      "size": "",
-      "note": ""
-    },
-    {
       "sku": "HEB_238_152",
       "brand": "Hackett London Bespoke",
       "model": "HEB 238 152",
@@ -23404,35 +22950,6 @@
       "lens": "",
       "rim": "ободковая",
       "size": "линза 52 мм · мост 19 мм · заушник 145 мм",
-      "note": ""
-    },
-    {
-      "sku": "mod_5023_col_A",
-      "brand": "Maxim's de Paris (винтаж)",
-      "model": "mod.5023 col. A",
-      "modelRaw": "mod.5023 col. A",
-      "title": "Maxim's de Paris (винтаж) mod.5023 col. A",
-      "type": "Оправы",
-      "price": 12900,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "oval",
-        "cat-eye"
-      ],
-      "audience": "женская",
-      "material": "металл,ацетат",
-      "color": "черный,леопард,серебряный",
-      "lens": "",
-      "rim": "ободковая",
-      "size": "",
       "note": ""
     },
     {
@@ -23686,34 +23203,6 @@
       "lens": "",
       "rim": "ободковая",
       "size": "линза 58 мм · мост 19 мм · заушник 145 мм",
-      "note": ""
-    },
-    {
-      "sku": "DSВИНТ_974",
-      "brand": "D&S (винтаж)",
-      "model": "974",
-      "modelRaw": "974",
-      "title": "D&S (винтаж) 974",
-      "type": "Солнцезащитные очки",
-      "price": 12600,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "nerd"
-      ],
-      "audience": "унисекс",
-      "material": "ацетат",
-      "color": "серый,черный",
-      "lens": "градиент",
-      "rim": "ободковая",
-      "size": "",
       "note": ""
     },
     {
@@ -23999,121 +23488,6 @@
       "note": ""
     },
     {
-      "sku": "Fantasy_mod_7158",
-      "brand": "Marcolin (винтаж)",
-      "model": "Fantasy mod. 7158",
-      "modelRaw": "Fantasy mod. 7158",
-      "title": "Marcolin (винтаж) Fantasy mod. 7158",
-      "type": "Солнцезащитные очки",
-      "price": 12500,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "classic",
-        "cat-eye"
-      ],
-      "audience": "женская",
-      "material": "металл",
-      "color": "золотой,сиреневый",
-      "lens": "однотонные",
-      "rim": "ободковая",
-      "size": "",
-      "note": ""
-    },
-    {
-      "sku": "NONAME_000",
-      "brand": "No name (винтаж)",
-      "model": "000",
-      "modelRaw": "000",
-      "title": "No name (винтаж) 000",
-      "type": "Солнцезащитные очки",
-      "price": 12500,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "classic",
-        "nerd"
-      ],
-      "audience": "унисекс",
-      "material": "металл,ацетат",
-      "color": "фиолетовый,серебряный",
-      "lens": "градиент",
-      "rim": "ободковая",
-      "size": "",
-      "note": ""
-    },
-    {
-      "sku": "8064_А",
-      "brand": "Polaroid (винтаж)",
-      "model": "8064 А",
-      "modelRaw": "8064 А",
-      "title": "Polaroid (винтаж) 8064 А",
-      "type": "Солнцезащитные очки",
-      "price": 12500,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "cat-eye"
-      ],
-      "audience": "женская",
-      "material": "ацетат",
-      "color": "коричневый,синий",
-      "lens": "однотонные",
-      "rim": "ободковая",
-      "size": "",
-      "note": ""
-    },
-    {
-      "sku": "M_1217_C2961",
-      "brand": "Silhouette (винтаж)",
-      "model": "M 1217 C2961",
-      "modelRaw": "M 1217 C2961",
-      "title": "Silhouette (винтаж) M 1217 C2961",
-      "type": "Оправы",
-      "price": 12500,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "oval",
-        "square"
-      ],
-      "audience": "женская",
-      "material": "ацетат",
-      "color": "черный мрамор,прозрачный",
-      "lens": "",
-      "rim": "ободковая",
-      "size": "линза 60 мм · мост 15 мм · заушник 123 мм",
-      "note": ""
-    },
-    {
       "sku": "M3101_assort",
       "brand": "Refaced",
       "model": "M3101 assort",
@@ -24280,62 +23654,6 @@
       "lens": "",
       "rim": "ободковая",
       "size": "линза 55 мм · мост 17 мм · заушник 147 мм",
-      "note": ""
-    },
-    {
-      "sku": "Les_Lunettes_162_12",
-      "brand": "Essilor (винтаж)",
-      "model": "Les Lunettes 162 12",
-      "modelRaw": "Les Lunettes 162 12",
-      "title": "Essilor (винтаж) Les Lunettes 162 12",
-      "type": "Оправы",
-      "price": 11900,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "classic"
-      ],
-      "audience": "женская",
-      "material": "металл,ацетат",
-      "color": "золотой,коричневый",
-      "lens": "",
-      "rim": "ободковая",
-      "size": "линза 55 мм · мост 20 мм · заушник 130 мм",
-      "note": ""
-    },
-    {
-      "sku": "Mod_1440-110",
-      "brand": "Metzler (винтаж)",
-      "model": "Mod.1440-110",
-      "modelRaw": "Mod.1440-110",
-      "title": "Metzler (винтаж) Mod.1440-110",
-      "type": "Оправы",
-      "price": 11900,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "oval"
-      ],
-      "audience": "унисекс",
-      "material": "металл,ацетат",
-      "color": "золотой,черный",
-      "lens": "",
-      "rim": "ободковая",
-      "size": "линза 53 мм · мост 17 мм · заушник 140 мм",
       "note": ""
     },
     {
@@ -24560,63 +23878,6 @@
       "lens": "",
       "rim": "ободковая",
       "size": "линза 55 мм · мост 17 мм · заушник 147 мм",
-      "note": ""
-    },
-    {
-      "sku": "5361_12",
-      "brand": "Carrera (винтаж)",
-      "model": "5361 12",
-      "modelRaw": "5361 12",
-      "title": "Carrera (винтаж) 5361 12",
-      "type": "Оправы",
-      "price": 11500,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "classic"
-      ],
-      "audience": "унисекс",
-      "material": "ацетат",
-      "color": "коричневый,черепаховый",
-      "lens": "",
-      "rim": "ободковая",
-      "size": "линза 54 мм · мост 16 мм · заушник 138 мм",
-      "note": ""
-    },
-    {
-      "sku": "INDOLINE-666_CA-115",
-      "brand": "Indo (винтаж)",
-      "model": "INDOLINE-666 CA-115",
-      "modelRaw": "INDOLINE-666 CA-115",
-      "title": "Indo (винтаж) INDOLINE-666 CA-115",
-      "type": "Оправы",
-      "price": 11500,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "classic",
-        "nerd"
-      ],
-      "audience": "унисекс",
-      "material": "ацетат",
-      "color": "коричневый",
-      "lens": "",
-      "rim": "ободковая",
-      "size": "линза 56 мм · мост 15 мм · заушник 136 мм",
       "note": ""
     },
     {
@@ -25205,34 +24466,6 @@
       "lens": "",
       "rim": "ободковая",
       "size": "линза 47 мм · мост 24 мм · заушник 145 мм",
-      "note": ""
-    },
-    {
-      "sku": "4212_10",
-      "brand": "Saphira (винтаж)",
-      "model": "4212 10",
-      "modelRaw": "4212 10",
-      "title": "Saphira (винтаж) 4212 10",
-      "type": "Оправы",
-      "price": 11500,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "butterfly"
-      ],
-      "audience": "женская",
-      "material": "металл,ацетат",
-      "color": "коричневый,золотой",
-      "lens": "",
-      "rim": "ободковая",
-      "size": "линза 55 мм · мост 16 мм · заушник 130 мм",
       "note": ""
     },
     {
@@ -25886,34 +25119,6 @@
       "note": ""
     },
     {
-      "sku": "mod_654",
-      "brand": "Enrica Massei (винтаж)",
-      "model": "mod.654",
-      "modelRaw": "mod.654",
-      "title": "Enrica Massei (винтаж) mod.654",
-      "type": "Солнцезащитные очки",
-      "price": 10900,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "square"
-      ],
-      "audience": "унисекс",
-      "material": "ацетат",
-      "color": "янтарный,серый",
-      "lens": "градиент",
-      "rim": "ободковая",
-      "size": "",
-      "note": ""
-    },
-    {
       "sku": "181115_C1",
       "brand": "Refaced",
       "model": "181115 C1",
@@ -26079,34 +25284,6 @@
       "lens": "",
       "rim": "ободковая",
       "size": "линза 47 мм · мост 21 мм · заушник 148 мм",
-      "note": ""
-    },
-    {
-      "sku": "Alice_D135",
-      "brand": "Rodenstock (винтаж)",
-      "model": "Alice D135",
-      "modelRaw": "Alice D135",
-      "title": "Rodenstock (винтаж) Alice D135",
-      "type": "Оправы",
-      "price": 10900,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "butterfly"
-      ],
-      "audience": "женская",
-      "material": "металл,ацетат",
-      "color": "розовый,прозрачный",
-      "lens": "",
-      "rim": "ободковая",
-      "size": "линза 60 мм · мост 15 мм · заушник 123 мм",
       "note": ""
     },
     {
@@ -27230,91 +26407,6 @@
       "note": ""
     },
     {
-      "sku": "Fantasy_mod_7127_col_782",
-      "brand": "Marcolin (винтаж)",
-      "model": "Fantasy mod. 7127 col. 782",
-      "modelRaw": "Fantasy mod. 7127 col. 782",
-      "title": "Marcolin (винтаж) Fantasy mod. 7127 col. 782",
-      "type": "Оправы",
-      "price": 10500,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "classic"
-      ],
-      "audience": "женская",
-      "material": "металл,ацетат",
-      "color": "золотой,розовый,перламутр",
-      "lens": "",
-      "rim": "ободковая",
-      "size": "линза 56 мм · мост 15 мм · заушник 135 мм",
-      "note": ""
-    },
-    {
-      "sku": "mod_7036_col_858",
-      "brand": "Marcolin (винтаж)",
-      "model": "mod. 7036 col. 858",
-      "modelRaw": "mod. 7036 col. 858",
-      "title": "Marcolin (винтаж) mod. 7036 col. 858",
-      "type": "Оправы",
-      "price": 10500,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "butterfly"
-      ],
-      "audience": "женская",
-      "material": "металл,ацетат",
-      "color": "серебряный,сиреневый",
-      "lens": "",
-      "rim": "ободковая",
-      "size": "",
-      "note": ""
-    },
-    {
-      "sku": "FRANCE",
-      "brand": "No name (винтаж)",
-      "model": "FRANCE",
-      "modelRaw": "FRANCE",
-      "title": "No name (винтаж) FRANCE",
-      "type": "Солнцезащитные очки",
-      "price": 10500,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "cat-eye",
-        "butterfly"
-      ],
-      "audience": "женская",
-      "material": "ацетат",
-      "color": "серый,черный",
-      "lens": "однотонные",
-      "rim": "ободковая",
-      "size": "",
-      "note": ""
-    },
-    {
       "sku": "KJ48_C03",
       "brand": "Refaced",
       "model": "KJ48 C03",
@@ -27368,60 +26460,6 @@
       "lens": "",
       "rim": "ободковая",
       "size": "линза 45 мм · мост 23 мм · заушник 148 мм",
-      "note": ""
-    },
-    {
-      "sku": "M_1226_c_2990",
-      "brand": "Silhouette (винтаж)",
-      "model": "M 1226 c.2990",
-      "modelRaw": "M 1226 c.2990",
-      "title": "Silhouette (винтаж) M 1226 c.2990",
-      "type": "Оправы",
-      "price": 10500,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [],
-      "audience": "женская",
-      "material": "ацетат",
-      "color": "прозрачный,бежевый",
-      "lens": "",
-      "rim": "ободковая",
-      "size": "линза 55 мм · мост 15 мм · заушник 130 мм",
-      "note": ""
-    },
-    {
-      "sku": "1643_10",
-      "brand": "ViennaLine (винтаж)",
-      "model": "1643 10",
-      "modelRaw": "1643 10",
-      "title": "ViennaLine (винтаж) 1643 10",
-      "type": "Оправы",
-      "price": 10500,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "butterfly"
-      ],
-      "audience": "женская",
-      "material": "металл,ацетат",
-      "color": "оранжевый,черный,золотой",
-      "lens": "",
-      "rim": "ободковая",
-      "size": "линза 60 мм · мост 16 мм · заушник 125 мм",
       "note": ""
     },
     {
@@ -28665,35 +27703,6 @@
       "note": ""
     },
     {
-      "sku": "MOD_1026_COL_291",
-      "brand": "Silhouette (винтаж)",
-      "model": "MOD 1026 COL 291",
-      "modelRaw": "MOD 1026 COL 291",
-      "title": "Silhouette (винтаж) MOD 1026 COL 291",
-      "type": "Оправы",
-      "price": 9900,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "butterfly",
-        "nerd"
-      ],
-      "audience": "женская",
-      "material": "ацетат",
-      "color": "коричневый",
-      "lens": "",
-      "rim": "ободковая",
-      "size": "линза 54 мм · мост 16 мм · заушник 130 мм",
-      "note": ""
-    },
-    {
       "sku": "94_cocos_sun",
       "brand": "Eyerepublic",
       "model": "№94 cocos sun",
@@ -29144,34 +28153,6 @@
       "note": ""
     },
     {
-      "sku": "NAZARE_152",
-      "brand": "Nazareno Corsini (винтаж)",
-      "model": "152",
-      "modelRaw": "152",
-      "title": "Nazareno Corsini (винтаж) 152",
-      "type": "Оправы",
-      "price": 8900,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "cat-eye"
-      ],
-      "audience": "женская",
-      "material": "ацетат",
-      "color": "коричневый,красный",
-      "lens": "",
-      "rim": "ободковая",
-      "size": "",
-      "note": ""
-    },
-    {
       "sku": "M_1730_C_1621",
       "brand": "Silhouette",
       "model": "M 1730 C 1621",
@@ -29200,34 +28181,6 @@
       "note": ""
     },
     {
-      "sku": "m_1200_720_c_2907",
-      "brand": "Silhouette (винтаж)",
-      "model": "m.1200 720 c.2907",
-      "modelRaw": "m.1200 720 c.2907",
-      "title": "Silhouette (винтаж) m.1200 720 c.2907",
-      "type": "Оправы",
-      "price": 8900,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "butterfly"
-      ],
-      "audience": "женская",
-      "material": "ацетат",
-      "color": "бежевый",
-      "lens": "",
-      "rim": "ободковая",
-      "size": "линза 53 мм · мост 16 мм · заушник 125 мм",
-      "note": ""
-    },
-    {
       "sku": "PLD_6187-S_KJ1_M9",
       "brand": "Polaroid",
       "model": "PLD 6187-S KJ1 M9",
@@ -29251,35 +28204,6 @@
       "material": "-",
       "color": "серый,черный",
       "lens": "однотонные",
-      "rim": "ободковая",
-      "size": "",
-      "note": ""
-    },
-    {
-      "sku": "PIAVEO_3611",
-      "brand": "Piave Optik (винтаж)",
-      "model": "3611",
-      "modelRaw": "3611",
-      "title": "Piave Optik (винтаж) 3611",
-      "type": "Солнцезащитные очки",
-      "price": 8500,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "butterfly",
-        "cat-eye"
-      ],
-      "audience": "женская",
-      "material": "ацетат",
-      "color": "прозрачный",
-      "lens": "градиент",
       "rim": "ободковая",
       "size": "",
       "note": ""
@@ -29537,34 +28461,6 @@
       "lens": "",
       "rim": "ободковая",
       "size": "линза 49 мм · мост 20 мм · заушник 140 мм",
-      "note": ""
-    },
-    {
-      "sku": "Trevi_DK002",
-      "brand": "Atelier Gianino (винтаж)",
-      "model": "Trevi DK002",
-      "modelRaw": "Trevi DK002",
-      "title": "Atelier Gianino (винтаж) Trevi DK002",
-      "type": "Солнцезащитные очки",
-      "price": 7500,
-      "photo": "",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "flat-top"
-      ],
-      "audience": "женская",
-      "material": "ацетат",
-      "color": "голубой,прозрачный",
-      "lens": "градиент",
-      "rim": "ободковая",
-      "size": "",
       "note": ""
     },
     {

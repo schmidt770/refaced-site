@@ -281,7 +281,7 @@ async function initCatalog() {
   const byFamily = new Map();
 
   try {
-    const response = await fetch("assets/data/catalog.json?v=13");
+    const response = await fetch("assets/data/catalog.json?v=14");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     products = (await response.json()).products || [];
   } catch (error) {

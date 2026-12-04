@@ -78,6 +78,10 @@ EXCLUDED_BRANDS = {
     "trama",
 }
 
+# Винтаж заказчик убирает целиком (2026-12-04): любой бренд с пометкой «винтаж» / «vintage» в названии.
+# Тот же бренд без пометки остаётся (Silhouette, Polaroid).
+EXCLUDED_BRAND_PATTERN = re.compile(r"винтаж|vintage", re.IGNORECASE)
+
 # Каноническое написание брендов (склейка дублей регистра в базе Итигрис)
 BRAND_CANONICAL = {
     "cartier": "Cartier",
@@ -121,6 +125,10 @@ def normalize_brand(raw: str) -> str:
     if low in BRAND_CANONICAL:
         return BRAND_CANONICAL[low]
     return clean
+
+
+def is_excluded_brand(brand: str, excluded: set[str]) -> bool:
+    return brand.lower() in excluded or bool(EXCLUDED_BRAND_PATTERN.search(brand))
 
 
 def ru_display(value: str) -> str:
@@ -617,7 +625,7 @@ def merge_inventory(
 
     for row in raw_rows:
         brand = row["brand"]
-        if brand.lower() in excluded_brands:
+        if is_excluded_brand(brand, excluded_brands):
             continue
 
         key_norm = norm_sku_key(brand, row["model_raw"])
@@ -711,8 +719,8 @@ def apply_exclusions_offline(excluded: set[str]) -> int:
     """Убирает исключённые бренды из готового catalog.json и удаляет их фото, которые больше никому не нужны."""
     catalog = json.loads(CATALOG_JSON.read_text(encoding="utf-8"))
     products = catalog["products"]
-    kept = [p for p in products if p["brand"].lower() not in excluded]
-    removed = [p for p in products if p["brand"].lower() in excluded]
+    kept = [p for p in products if not is_excluded_brand(p["brand"], excluded)]
+    removed = [p for p in products if is_excluded_brand(p["brand"], excluded)]
 
     kept_photos = {p["photo"] for p in kept if p["photo"]}
     deleted_photos = 0
@@ -739,7 +747,7 @@ def apply_exclusions_offline(excluded: set[str]) -> int:
 
     if MISSING_JSON.is_file():
         missing = json.loads(MISSING_JSON.read_text(encoding="utf-8"))
-        missing = [m for m in missing if m["brand"].lower() not in excluded]
+        missing = [m for m in missing if not is_excluded_brand(m["brand"], excluded)]
         MISSING_JSON.write_text(
             json.dumps(missing, ensure_ascii=False, indent=2),
             encoding="utf-8",
