@@ -1,0 +1,40 @@
+name: Deploy to Beget
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-beget
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # Включается переменной репозитория BEGET_DEPLOY=on после того, как заведены доступы к хостингу.
+    # SSH Beget не ответил с зарубежного адреса (проверка 04.12.2026): раннер GitHub может не подключиться.
+    if: vars.BEGET_DEPLOY == 'on'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Upload to Beget over SSH
+        env:
+          SSH_KEY: ${{ secrets.BEGET_SSH_KEY }}
+          KNOWN_HOSTS: ${{ vars.BEGET_KNOWN_HOSTS }}
+          HOST: ${{ vars.BEGET_HOST }}
+          USER: ${{ vars.BEGET_USER }}
+          TARGET: ${{ vars.BEGET_PATH }}
+        run: |
+          # rsync --delete стирает в целевой папке всё лишнее — не даём указать что-то шире папки сайта.
+          case "$TARGET" in
+            */public_html/) ;;
+            *) echo "BEGET_PATH должен заканчиваться на /public_html/"; exit 1 ;;
+          esac
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+          rsync -rlz --checksum --delete --chmod=D755,F644 \
+            --exclude='.git*' --exclude='.env*' --exclude='.DS_Store' --exclude='scripts/' --exclude='.well-known/' \
+            ./ "$USER@$HOST:$TARGET"

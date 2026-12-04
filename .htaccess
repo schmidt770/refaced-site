@@ -1,0 +1,42 @@
+# Apache на хостинге Beget. На GitHub Pages файл не действует.
+
+Options -Indexes
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+RewriteEngine On
+
+# HTTPS и www — только для боевого домена: на техническом адресе Beget сертификата может не быть.
+RewriteCond %{HTTP_HOST} ^www\.refaced\.ru$ [NC]
+RewriteRule ^ https://refaced.ru%{REQUEST_URI} [R=301,L]
+
+# Beget принимает HTTPS на nginx и передаёт протокол в X-Forwarded-Proto.
+RewriteCond %{HTTP_HOST} ^refaced\.ru$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://refaced.ru%{REQUEST_URI} [R=301,L]
+
+# Apache за nginx видит http, поэтому адрес перенаправления задаём целиком.
+RewriteRule ^ - [E=ORIGIN:http://%{HTTP_HOST}]
+RewriteCond %{HTTP_HOST} ^refaced\.ru$ [NC]
+RewriteRule ^ - [E=ORIGIN:https://refaced.ru]
+
+# Адреса старого сайта на Битриксе — в ближайшие разделы нового.
+RewriteRule ^catalog(/.*)?$ %{ENV:ORIGIN}/#collection [R=301,NE,QSD,L]
+RewriteRule ^info/brands(/.*)?$ %{ENV:ORIGIN}/#collection [R=301,NE,QSD,L]
+RewriteRule ^(sale|blog)(/.*)?$ %{ENV:ORIGIN}/#news [R=301,NE,QSD,L]
+RewriteRule ^proverka-zreniya(/.*)?$ %{ENV:ORIGIN}/#lenses [R=301,NE,QSD,L]
+RewriteRule ^contacts(/.*)?$ %{ENV:ORIGIN}/#boutiques [R=301,NE,QSD,L]
+RewriteRule ^info/?$ %{ENV:ORIGIN}/#about [R=301,NE,QSD,L]
+RewriteRule ^info/politica(/.*)?$ %{ENV:ORIGIN}/privacy.html [R=301,QSD,L]
+RewriteRule ^include/licenses_detail\.php$ %{ENV:ORIGIN}/consent.html [R=301,QSD,L]
+
+# Остальные старые адреса (помощь, оферта, корзина, личный кабинет, /bitrix/, /upload/) — на главную.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/(assets/|favicon\.ico$)
+RewriteRule ^ %{ENV:ORIGIN}/ [R=301,QSD,L]
