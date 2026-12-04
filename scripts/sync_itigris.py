@@ -42,9 +42,40 @@ DEPT_NAME_TO_ID = {
     "Петровский, 22": "petrovsky",
 }
 
-# Список брендов-исключений (пополняется по мере уточнения у заказчика)
+# Список брендов-исключений (пополняется по мере уточнения у заказчика).
+# Сравнение — по названию бренда после normalize_brand(), в нижнем регистре.
 EXCLUDED_BRANDS = {
     "импорт",  # Техническая тестовая запись "Импорт / test / 1 ₽" в Итигрис
+    # Список заказчика от 2026-12-04
+    "смешарики",
+    "фиксики",
+    "agent provocateur",
+    "anna-karin karlsson",
+    "anne & valentin",
+    "anne & valentin (винтаж)",
+    "belstaff",
+    "cacharel",
+    "dzmitry samal",
+    "eyeye",
+    "funk",
+    "hoet",
+    "inface",
+    "italia independent",
+    "iyoko inyake",
+    "karen walker",
+    "laura ashley",
+    "lio",
+    "nos",
+    "prism",
+    "safilo",
+    "safilo (винтаж)",
+    "dakota smith",
+    "plus eyewear",
+    "prodesign",
+    "seeoo",
+    "spektre",
+    "spine",
+    "trama",
 }
 
 # Каноническое написание брендов (склейка дублей регистра в базе Итигрис)
@@ -58,6 +89,12 @@ BRAND_CANONICAL = {
     "garrett leight": "Garrett Leight",
     "for art sake": "For Art's Sake",
     "dzmitry samal": "Dzmitry Samal",
+}
+
+# Цвет и комплектация видны в карточке товара, а информация о товаре должна быть на русском (ст. 8 ЗоЗПП)
+DISPLAY_RU = {
+    "multicolored": "разноцветный",
+    "clip-on": "солнцезащитная насадка",
 }
 
 REPORT_TYPES = ("Солнцезащитные очки", "Оправы")
@@ -84,6 +121,10 @@ def normalize_brand(raw: str) -> str:
     if low in BRAND_CANONICAL:
         return BRAND_CANONICAL[low]
     return clean
+
+
+def ru_display(value: str) -> str:
+    return DISPLAY_RU.get(value.strip().lower(), value)
 
 
 def norm_sku_key(brand: str, model: str) -> str:
@@ -616,11 +657,11 @@ def merge_inventory(
                 "shapes": shapes,
                 "audience": row["audience"],
                 "material": row["material"],
-                "color": row["color"],
+                "color": ru_display(row["color"]),
                 "lens": row["lens_type"],
                 "rim": row["rim_type"],
                 "size": format_frame_size(row["size"]),
-                "note": f"В комплекте: {extra.strip()}" if extra.strip() else "",
+                "note": f"В комплекте: {ru_display(extra.strip())}" if extra.strip() else "",
             }
 
         item = grouped[group_key]
@@ -666,6 +707,51 @@ def merge_inventory(
     return products, missing
 
 
+def apply_exclusions_offline(excluded: set[str]) -> int:
+    """Убирает исключённые бренды из готового catalog.json и удаляет их фото, которые больше никому не нужны."""
+    catalog = json.loads(CATALOG_JSON.read_text(encoding="utf-8"))
+    products = catalog["products"]
+    kept = [p for p in products if p["brand"].lower() not in excluded]
+    removed = [p for p in products if p["brand"].lower() in excluded]
+
+    kept_photos = {p["photo"] for p in kept if p["photo"]}
+    deleted_photos = 0
+    for p in removed:
+        if p["photo"] and p["photo"] not in kept_photos:
+            path = BASE_DIR / p["photo"]
+            if path.is_file():
+                path.unlink()
+                deleted_photos += 1
+
+    note_prefix = "В комплекте: "
+    for p in kept:
+        p["color"] = ru_display(p["color"])
+        if p["note"].startswith(note_prefix):
+            p["note"] = note_prefix + ru_display(p["note"][len(note_prefix):])
+
+    catalog["products"] = kept
+    catalog["totalProducts"] = len(kept)
+    catalog["withPhotoCount"] = sum(1 for p in kept if p["photo"])
+    CATALOG_JSON.write_text(
+        json.dumps(catalog, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+
+    if MISSING_JSON.is_file():
+        missing = json.loads(MISSING_JSON.read_text(encoding="utf-8"))
+        missing = [m for m in missing if m["brand"].lower() not in excluded]
+        MISSING_JSON.write_text(
+            json.dumps(missing, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+
+    print(
+        f"Убрано карточек: {len(removed)}, удалено фото: {deleted_photos}. "
+        f"В каталоге: {len(kept)} (с фото: {catalog['withPhotoCount']})"
+    )
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Синхронизация каталога с ITigris Optima")
     parser.add_argument(
@@ -674,7 +760,19 @@ def main() -> int:
         default=[],
         help="Исключить бренд (можно указать несколько раз)",
     )
+    parser.add_argument(
+        "--offline",
+        action="store_true",
+        help="Не обращаться к ITigris: только убрать исключённые бренды из текущего catalog.json",
+    )
     args = parser.parse_args()
+
+    excluded = {b.lower() for b in EXCLUDED_BRANDS} | {
+        b.strip().lower() for b in args.exclude_brand if b.strip()
+    }
+
+    if args.offline:
+        return apply_exclusions_offline(excluded)
 
     env = load_env(ENV_PATH)
     base_url = env.get("ITIGRIS_URL", "https://optima.itigris.ru/refaced")
@@ -687,10 +785,6 @@ def main() -> int:
     seeded = sync_seed_photos_from_optics_bot()
     if seeded:
         print(f"Импортировано готовых фото из optics-bot: {seeded}")
-
-    excluded = {b.lower() for b in EXCLUDED_BRANDS} | {
-        b.strip().lower() for b in args.exclude_brand if b.strip()
-    }
 
     print(f"Подключение к {base_url} под учётной записью «{login}»...")
     client = ItigrisClient(base_url, login, password)
