@@ -1,8 +1,9 @@
-// Источник данных записи. Сейчас демо: слоты строятся в браузере по шаблону
-// недели из Mini App (optics-bot/data/schedule_template.csv), запись никуда
-// не уходит. На этапе 2 функции станут запросами к серверу — интерфейс тот же.
+// Источник данных записи — сервер сайта (api/*.php на хостинге Beget): слоты по шаблону недели
+// минус занятые, запись в базу, письмо на info@refaced.ru.
+// Демо без сервера — только на GitHub Pages и в локальном просмотре без PHP: слоты строятся
+// в браузере по тому же шаблону (optics-bot/data/schedule_template.csv), запись никуда не уходит.
 
-export const DEMO = true;
+const API = "api/";
 
 const BOUTIQUES = [
   { id: "moyka", name: "REFACED Мойка", short: "Мойка", address: "наб. реки Мойки, 58" },
@@ -16,6 +17,34 @@ const TEMPLATE = {
 };
 
 const DAYS_AHEAD = 14;
+
+const FALLBACK_MESSAGE = "Не удалось записаться. Позвоните нам: 8 (800) 500-50-43.";
+
+export let DEMO = false;
+
+let modePromise = null;
+
+// На боевом домене демо не включается никогда: ошибка сервера — это ошибка, а не «успешная» запись.
+function mode() {
+  if (!modePromise) {
+    const host = location.hostname;
+    const local = ["localhost", "127.0.0.1", "[::1]", "::1"].includes(host);
+    if (host.endsWith("github.io") || location.protocol === "file:") {
+      modePromise = Promise.resolve("demo");
+    } else if (local) {
+      modePromise = fetch(`${API}slots.php?boutique=${BOUTIQUES[0].id}`, { cache: "no-store" })
+        .then((response) => (response.headers.get("content-type") || "").includes("application/json"))
+        .catch(() => false)
+        .then((hasServer) => (hasServer ? "live" : "demo"));
+    } else {
+      modePromise = Promise.resolve("live");
+    }
+    modePromise.then((value) => {
+      DEMO = value === "demo";
+    });
+  }
+  return modePromise;
+}
 
 function toMinutes(time) {
   const [h, m] = time.split(":").map(Number);
@@ -35,11 +64,7 @@ function isoDate(day) {
   return `${y}-${m}-${d}`;
 }
 
-export async function getBoutiques() {
-  return BOUTIQUES;
-}
-
-export async function getSlots(boutiqueId) {
+function demoSlots(boutiqueId) {
   const rule = TEMPLATE[boutiqueId];
   if (!rule) return [];
   const now = new Date();
@@ -58,10 +83,35 @@ export async function getSlots(boutiqueId) {
   return dates;
 }
 
+export async function getBoutiques() {
+  await mode();
+  return BOUTIQUES;
+}
+
+export async function getSlots(boutiqueId) {
+  if ((await mode()) === "demo") return demoSlots(boutiqueId);
+  const response = await fetch(`${API}slots.php?boutique=${encodeURIComponent(boutiqueId)}`, { cache: "no-store" });
+  const data = await response.json();
+  if (!response.ok || !data.ok) throw new Error(data.message || `HTTP ${response.status}`);
+  return data.dates;
+}
+
 export async function createBooking(payload) {
-  const boutique = BOUTIQUES.find((item) => item.id === payload.boutiqueId);
-  return {
-    ok: true,
-    booking: { ...payload, boutiqueName: boutique ? boutique.name : "" },
-  };
+  if ((await mode()) === "demo") {
+    const boutique = BOUTIQUES.find((item) => item.id === payload.boutiqueId);
+    return { ok: true, booking: { ...payload, boutiqueName: boutique ? boutique.name : "" } };
+  }
+  const response = await fetch(`${API}book.php`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  let data = null;
+  try {
+    data = await response.json();
+  } catch {
+    data = null;
+  }
+  if (data && typeof data.ok === "boolean") return data;
+  return { ok: false, message: FALLBACK_MESSAGE };
 }

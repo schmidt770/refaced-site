@@ -1,7 +1,7 @@
 // Запись на диагностику: бутик → дата → время → имя/телефон.
 // Логика — из Mini App (optics-bot/webapp/static/booking.js), без Telegram.
 
-import { DEMO, getBoutiques, getSlots, createBooking } from "./booking-api.js?v=26";
+import { DEMO, getBoutiques, getSlots, createBooking } from "./booking-api.js?v=34";
 import { reachGoal } from "./metrika.js?v=30";
 
 const WEEKDAYS = ["вс", "пн", "вт", "ср", "чт", "пт", "сб"];
@@ -53,6 +53,8 @@ function phoneDigits(value) {
   return String(value).replace(/\D/g, "");
 }
 
+const SLOTS_ERROR = `<p class="booking__status">Не удалось загрузить расписание. Позвоните нам — запишем по&nbsp;телефону: <a href="tel:+78005005043" data-goal="phone_click">8 (800) 500-50-43</a>.</p>`;
+
 export async function mountBooking(element) {
   root = element;
   try {
@@ -61,7 +63,7 @@ export async function mountBooking(element) {
     await loadSlots();
   } catch (error) {
     console.error(error);
-    root.innerHTML = `<p class="booking__status">Не удалось загрузить расписание. Позвоните нам — запишем по телефону.</p>`;
+    root.innerHTML = SLOTS_ERROR;
   }
 }
 
@@ -76,15 +78,21 @@ export function selectBoutique(boutiqueId) {
   state.date = null;
   state.time = null;
   state.success = null;
-  loadSlots();
+  loadSlots().catch((error) => {
+    console.error(error);
+    root.innerHTML = SLOTS_ERROR;
+  });
 }
 
 async function loadSlots() {
   if (!state.boutiqueId) return;
   state.error = "";
   state.dates = await getSlots(state.boutiqueId);
-  if (!state.dates.some((item) => item.date === state.date)) {
+  const day = state.dates.find((item) => item.date === state.date);
+  if (!day) {
     state.date = state.dates[0]?.date || null;
+    state.time = null;
+  } else if (!day.times.some((item) => item.time === state.time)) {
     state.time = null;
   }
   render();
@@ -116,7 +124,10 @@ function renderSuccess() {
     state.time = null;
     state.consent = false;
     state.marketingConsent = false;
-    loadSlots();
+    loadSlots().catch((error) => {
+      console.error(error);
+      root.innerHTML = SLOTS_ERROR;
+    });
   };
 }
 
@@ -185,6 +196,10 @@ function render() {
         <label class="field">
           <span>Телефон</span>
           <input type="tel" id="booking-phone" autocomplete="tel" inputmode="tel" placeholder="+7" value="${escapeHtml(state.phone)}" />
+        </label>
+        <label class="booking__trap" aria-hidden="true">
+          <span>Сайт</span>
+          <input type="text" id="booking-website" tabindex="-1" autocomplete="off" />
         </label>
       </div>
       <label class="consent">
@@ -255,12 +270,16 @@ async function submit() {
       time: state.time,
       name: state.name.trim(),
       phone: state.phone.trim(),
+      consent: state.consent,
       marketingConsent: state.marketingConsent,
+      website: root.querySelector("#booking-website")?.value || "",
     });
     state.busy = false;
     if (!result.ok) {
-      state.error = result.message || "Это время уже заняли. Выберите другое.";
+      const message = result.message || "Это время уже заняли. Выберите другое.";
       await loadSlots();
+      state.error = message;
+      render();
       return;
     }
     state.success = result.booking;
