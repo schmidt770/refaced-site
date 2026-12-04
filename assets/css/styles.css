@@ -618,7 +618,6 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
 /* ---------- секции и режимы фона (Паспарту / Градиент / Монолит) ---------- */
 
 .section {
-  --fade: clamp(160px, 18vw, 240px);
   position: relative;
   padding: var(--section) 0;
   background: var(--ink);
@@ -630,7 +629,7 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
   color: var(--ivory);
 }
 
-/* Режим по умолчанию: Архитектурное «Паспарту» (Luxury Editorial Surface) */
+/* «Паспарту»: светлые разделы — обрамлённые листы слоновой кости на графитовом полотне */
 .section--ivory {
   padding: clamp(28px, 5vw, 88px) 0;
   background: var(--ink);
@@ -652,242 +651,6 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
   outline: 1px solid rgba(24, 24, 26, 0.12);
   outline-offset: -8px;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.38);
-}
-
-/* Режим 2: Полноширинный градиент (для демонстрации заказчику по кнопке «Градиент») */
-:root[data-bg-mode="gradient"] .section--ivory > .wrap {
-  width: 100%;
-  max-width: var(--wrap);
-  padding: 0 var(--gutter);
-  background: transparent;
-  border: 0;
-  outline: 0;
-  box-shadow: none;
-}
-
-:root[data-bg-mode="gradient"] .section--to-ivory {
-  padding-bottom: calc(var(--fade) + clamp(24px, 3vw, 40px));
-  background: linear-gradient(
-    180deg,
-    #262629 0%,
-    #262629 calc(100% - var(--fade)),
-    #2b2b2d calc(100% - var(--fade) * 0.8),
-    #363536 calc(100% - var(--fade) * 0.6),
-    #474544 calc(100% - var(--fade) * 0.4),
-    #5e5b56 calc(100% - var(--fade) * 0.2),
-    #7a756d 100%
-  );
-}
-
-:root[data-bg-mode="gradient"] .section--from-ivory {
-  padding-top: calc(var(--fade) + clamp(24px, 3vw, 40px));
-  background: linear-gradient(
-    180deg,
-    #7a756d 0px,
-    #5e5b56 calc(var(--fade) * 0.2),
-    #474544 calc(var(--fade) * 0.4),
-    #363536 calc(var(--fade) * 0.6),
-    #2b2b2d calc(var(--fade) * 0.8),
-    #262629 var(--fade),
-    #262629 100%
-  );
-}
-
-:root[data-bg-mode="gradient"] .section--from-ivory.section--to-ivory {
-  padding-top: calc(var(--fade) + clamp(24px, 3vw, 40px));
-  padding-bottom: calc(var(--fade) + clamp(24px, 3vw, 40px));
-  background: linear-gradient(
-    180deg,
-    #7a756d 0px,
-    #5e5b56 calc(var(--fade) * 0.2),
-    #474544 calc(var(--fade) * 0.4),
-    #363536 calc(var(--fade) * 0.6),
-    #2b2b2d calc(var(--fade) * 0.8),
-    #262629 var(--fade),
-    #262629 calc(100% - var(--fade)),
-    #2b2b2d calc(100% - var(--fade) * 0.8),
-    #363536 calc(100% - var(--fade) * 0.6),
-    #474544 calc(100% - var(--fade) * 0.4),
-    #5e5b56 calc(100% - var(--fade) * 0.2),
-    #7a756d 100%
-  );
-}
-
-:root[data-bg-mode="gradient"] .section--ivory {
-  padding-top: calc(var(--fade) + clamp(24px, 3vw, 40px));
-  padding-bottom: calc(var(--fade) + clamp(24px, 3vw, 40px));
-  background: linear-gradient(
-    180deg,
-    #7a756d 0px,
-    #999389 calc(var(--fade) * 0.22),
-    #b7b1a6 calc(var(--fade) * 0.44),
-    #d1cbc0 calc(var(--fade) * 0.66),
-    #e5dfd5 calc(var(--fade) * 0.84),
-    #f2ede4 var(--fade),
-    #f2ede4 calc(100% - var(--fade)),
-    #e5dfd5 calc(100% - var(--fade) * 0.84),
-    #d1cbc0 calc(100% - var(--fade) * 0.66),
-    #b7b1a6 calc(100% - var(--fade) * 0.44),
-    #999389 calc(100% - var(--fade) * 0.22),
-    #7a756d 100%
-  );
-}
-
-/* Режим 3: Единый тёмный монолит (по кнопке «Монолит») */
-:root[data-bg-mode="monolith"] .section--ivory {
-  padding: var(--section) 0;
-  background: var(--ink);
-  color: var(--ivory);
-}
-
-:root[data-bg-mode="monolith"] .section--ivory > .wrap {
-  width: 100%;
-  max-width: var(--wrap);
-  padding: 0 var(--gutter);
-  background: transparent;
-  border: 0;
-  outline: 0;
-  box-shadow: none;
-}
-
-:root[data-bg-mode="monolith"] .section--ivory .eyebrow,
-:root[data-bg-mode="monolith"] .section--ivory .product__brand,
-:root[data-bg-mode="monolith"] .section--ivory .news-card__meta,
-:root[data-bg-mode="monolith"] .section--ivory .catalog-reset {
-  color: var(--brass-light);
-}
-
-:root[data-bg-mode="monolith"] .section--ivory .section-head__lead,
-:root[data-bg-mode="monolith"] .section--ivory .lenses__text,
-:root[data-bg-mode="monolith"] .section--ivory .collection-intro,
-:root[data-bg-mode="monolith"] .section--ivory .news-card__body p {
-  color: rgba(242, 237, 228, 0.86);
-}
-
-:root[data-bg-mode="monolith"] .section--ivory .lenses__lead,
-:root[data-bg-mode="monolith"] .section--ivory .tasks b,
-:root[data-bg-mode="monolith"] .section--ivory .slider__count b,
-:root[data-bg-mode="monolith"] .section--ivory .tabs button.is-active,
-:root[data-bg-mode="monolith"] .section--ivory .product__title,
-:root[data-bg-mode="monolith"] .section--ivory .product__meta b,
-:root[data-bg-mode="monolith"] .section--ivory .collection__note a,
-:root[data-bg-mode="monolith"] .section--ivory .news-card h3,
-:root[data-bg-mode="monolith"] .section--ivory .news-card__note {
-  color: var(--ivory) !important;
-}
-
-:root[data-bg-mode="monolith"] .section--ivory .tasks span,
-:root[data-bg-mode="monolith"] .section--ivory .slider__count,
-:root[data-bg-mode="monolith"] .section--ivory .tabs button,
-:root[data-bg-mode="monolith"] .section--ivory .product__meta,
-:root[data-bg-mode="monolith"] .section--ivory .collection__note,
-:root[data-bg-mode="monolith"] .section--ivory .catalog-status {
-  color: var(--muted-dark);
-}
-
-:root[data-bg-mode="monolith"] .section--ivory .tasks li,
-:root[data-bg-mode="monolith"] .section--ivory .catalog-panel,
-:root[data-bg-mode="monolith"] .section--ivory .product__meta {
-  border-color: var(--line-dark);
-}
-
-:root[data-bg-mode="monolith"] .section--ivory .slider__arrows button,
-:root[data-bg-mode="monolith"] .section--ivory .btn--ink-outline {
-  border-color: var(--line-dark);
-  background: rgba(255, 255, 255, 0.02);
-  color: var(--ivory);
-}
-
-:root[data-bg-mode="monolith"] .section--ivory .slider__arrows button:hover,
-:root[data-bg-mode="monolith"] .section--ivory .btn--ink-outline:hover {
-  border-color: var(--ivory);
-  background: var(--ivory);
-  color: var(--ink-text);
-}
-
-:root[data-bg-mode="monolith"] .section--ivory .catalog-chip {
-  border-color: var(--line-dark);
-  background: var(--ink-2);
-  color: rgba(242, 237, 228, 0.86);
-}
-
-:root[data-bg-mode="monolith"] .section--ivory .catalog-chip.is-active {
-  border-color: var(--brass);
-  background: var(--brass);
-  color: var(--ink-text);
-}
-
-/* Переключатель «Фон» — временный, для финального выбора заказчиком */
-.bg-switcher {
-  position: fixed;
-  left: calc(12px + env(safe-area-inset-left));
-  bottom: calc(12px + env(safe-area-inset-bottom));
-  z-index: 14;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  padding: 4px;
-  border: 1px solid rgba(242, 237, 228, 0.22);
-  background: rgba(24, 24, 26, 0.82);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
-  transition: opacity 0.3s var(--ease), visibility 0.3s;
-}
-
-.bg-switcher__label {
-  padding: 0 8px 0 6px;
-  color: var(--muted-dark);
-  font: 500 10px/1 var(--sans);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.bg-switcher button {
-  min-height: 36px;
-  padding: 0 11px;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  color: rgba(242, 237, 228, 0.82);
-  font: 500 10px/1 var(--sans);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background-color 0.25s, color 0.25s;
-}
-
-.bg-switcher button:hover {
-  color: var(--ivory);
-}
-
-.bg-switcher button.is-active {
-  background: var(--brass);
-  color: var(--ink);
-}
-
-.bg-switcher button:focus-visible {
-  outline: 2px solid var(--brass-light);
-  outline-offset: 2px;
-}
-
-.bg-switcher.is-yielding,
-body.menu-open .bg-switcher,
-body.modal-open .bg-switcher,
-body:has(:is(input:not([type="checkbox"], [type="radio"]), select, textarea):focus) .bg-switcher {
-  opacity: 0;
-  visibility: hidden;
-}
-
-/* Место под переключатель, чтобы он не закрывал последние ссылки подвала и кнопки первого экрана */
-body:has(.bg-switcher) .footer {
-  padding-bottom: calc(96px + env(safe-area-inset-bottom));
-}
-
-@media (max-width: 759px) {
-  body:has(.bg-switcher) .hero__inner {
-    padding-bottom: calc(clamp(18px, 4vw, 72px) + 58px + env(safe-area-inset-bottom));
-  }
 }
 
 .section-head {
@@ -1904,6 +1667,15 @@ body:has(.bg-switcher) .footer {
   background: linear-gradient(var(--brass-dark), var(--brass-dark)) 0 100% / 100% 1px no-repeat;
 }
 
+.collection__disclaimer {
+  max-width: 62ch;
+  margin: 18px auto 0;
+  color: var(--muted-light);
+  font-size: 13px;
+  line-height: 1.55;
+  text-align: center;
+}
+
 /* ---------- нам доверяют ---------- */
 
 .section--trust {
@@ -2450,26 +2222,20 @@ body:has(.bg-switcher) .footer {
   margin-top: 30px;
 }
 
+/* Поле-ловушка для ботов: людям не видно и недоступно с клавиатуры */
+.booking__trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 /* ---------- подвал ---------- */
 
 .footer {
-  --fade: clamp(160px, 18vw, 240px);
   padding: clamp(64px, 7.5vw, 108px) 0 calc(28px + env(safe-area-inset-bottom));
   background: var(--ink);
-}
-
-:root[data-bg-mode="gradient"] .footer {
-  padding-top: calc(var(--fade) + clamp(32px, 4vw, 56px));
-  background: linear-gradient(
-    180deg,
-    #7a756d 0px,
-    #5e5b56 calc(var(--fade) * 0.2),
-    #474544 calc(var(--fade) * 0.4),
-    #363536 calc(var(--fade) * 0.6),
-    #2b2b2d calc(var(--fade) * 0.8),
-    #262629 var(--fade),
-    #262629 100%
-  );
 }
 
 .footer__top {
@@ -2602,22 +2368,6 @@ body:has(.bg-switcher) .footer {
   .products {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 56px 20px;
-  }
-
-  .bg-switcher {
-    left: auto;
-    right: calc(24px + env(safe-area-inset-right));
-    bottom: calc(24px + env(safe-area-inset-bottom));
-    padding: 5px;
-  }
-
-  .bg-switcher__label,
-  .bg-switcher button {
-    font-size: 11px;
-  }
-
-  .bg-switcher button {
-    padding: 0 13px;
   }
 
   .catalog-top-bar {

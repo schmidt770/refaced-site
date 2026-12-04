@@ -1,35 +1,27 @@
 <!DOCTYPE html>
-<html lang="ru" data-bg-mode="passepartout">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>REFACED — бутики премиальной оптики в Санкт-Петербурге с 12-летней историей</title>
   <meta name="description" content="REFACED — бутики премиальной оптики в Санкт-Петербурге с 12-летней историей. Авторская селекция оправ и солнцезащитных очков ведущих мировых брендов. Профессиональная диагностика зрения и персональный подбор линз." />
   <meta name="theme-color" content="#262629" />
+  <meta name="yandex-verification" content="8e968aee846d1ee3" />
+  <link rel="canonical" href="https://refaced.ru/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ru_RU" />
+  <meta property="og:url" content="https://refaced.ru/" />
   <meta property="og:title" content="REFACED — бутики премиальной оптики в Санкт-Петербурге" />
   <meta property="og:description" content="Авторская селекция оправ и солнцезащитных очков ведущих мировых брендов. Профессиональная диагностика зрения и персональный подбор линз." />
-  <meta property="og:image" content="assets/img/hero-model.jpg" />
+  <meta property="og:image" content="https://refaced.ru/assets/img/hero-model.jpg" />
 
   <link rel="icon" href="assets/img/logo.png" />
   <link rel="preload" href="assets/fonts/montserrat-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/montserrat-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/montserrat-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/img/hero-video-poster.jpg" as="image" />
-  <script>
-    (function () {
-      var modes = ["passepartout", "gradient"];
-      var mode = new URLSearchParams(location.search).get("bg");
-      try {
-        if (modes.indexOf(mode) > -1) localStorage.setItem("refaced-bg", mode);
-        else mode = localStorage.getItem("refaced-bg");
-      } catch (e) {}
-      document.documentElement.setAttribute("data-bg-mode", modes.indexOf(mode) > -1 ? mode : "passepartout");
-    })();
-  </script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=32" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=34" />
   <script>document.documentElement.classList.add("js");</script>
 
   <script type="application/ld+json">
@@ -169,7 +161,7 @@
     </section>
 
     <!-- О НАС -->
-    <section class="section section--ink section--to-ivory" id="about">
+    <section class="section section--ink" id="about">
       <div class="wrap">
         <div class="section-head" data-reveal>
           <p class="eyebrow">О REFACED</p>
@@ -333,7 +325,7 @@
     </section>
 
     <!-- ЗАПИСЬ -->
-    <section class="section section--ink section--from-ivory section--to-ivory" id="booking">
+    <section class="section section--ink" id="booking">
       <div class="wrap booking-layout">
         <div class="booking-intro" data-reveal>
           <p class="eyebrow">Запись</p>
@@ -491,11 +483,12 @@
         </div>
 
         <p class="collection__note" data-reveal>Полный ассортимент и&nbsp;наличие — в&nbsp;бутиках и&nbsp;по&nbsp;телефону <a href="tel:+78005005043" data-goal="phone_click">8 (800) 500-50-43</a></p>
+        <p class="collection__disclaimer">Сведения о&nbsp;моделях, ценах и&nbsp;наличии носят справочный характер и&nbsp;не&nbsp;являются публичной офертой (ст.&nbsp;437 ГК&nbsp;РФ). Актуальные цену и&nbsp;наличие уточняйте в&nbsp;бутиках.</p>
       </div>
     </section>
 
     <!-- БУТИКИ -->
-    <section class="section section--ink section--from-ivory" id="boutiques">
+    <section class="section section--ink" id="boutiques">
       <div class="wrap">
         <div class="section-head" data-reveal>
           <p class="eyebrow">Бутики</p>
@@ -581,7 +574,7 @@
     </section>
 
     <!-- НАМ ДОВЕРЯЮТ -->
-    <section class="section section--ink section--trust section--to-ivory" id="trusted" data-carousel>
+    <section class="section section--ink section--trust" id="trusted" data-carousel>
       <div class="wrap">
         <div class="section-head section-head--split" data-reveal>
           <div>
@@ -991,13 +984,6 @@
     </div>
   </footer>
 
-  <!-- ПЕРЕКЛЮЧАТЕЛЬ ФОНА: временно, для финального выбора заказчиком -->
-  <div class="bg-switcher" role="group" aria-label="Вариант фона сайта" data-bg-switcher>
-    <span class="bg-switcher__label" aria-hidden="true">Фон</span>
-    <button type="button" class="is-active" data-bg-set="passepartout" aria-pressed="true">Паспарту</button>
-    <button type="button" data-bg-set="gradient" aria-pressed="false">Градиент</button>
-  </div>
-
   <!-- КАРТОЧКА ТОВАРА -->
   <div class="product-modal" id="product-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="pm-title">
     <div class="product-modal__backdrop" data-pm-close></div>
@@ -1009,6 +995,6 @@
     </div>
   </div>
 
-  <script type="module" src="assets/js/main.js?v=31"></script>
+  <script type="module" src="assets/js/main.js?v=34"></script>
 </body>
 </html>
