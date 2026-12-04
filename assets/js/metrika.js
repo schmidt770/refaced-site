@@ -3,8 +3,16 @@
 
 const COUNTER_ID = null;
 
+let started = false;
+
+export function metrikaStarted() {
+  return started;
+}
+
+// Метрика ставит cookie, поэтому запускает её только cookie-consent.js — после «Принять».
 export function initMetrika() {
-  if (!COUNTER_ID) return;
+  if (!COUNTER_ID || started) return;
+  started = true;
   window.ym =
     window.ym ||
     function () {
@@ -24,7 +32,7 @@ export function initMetrika() {
 }
 
 export function reachGoal(name) {
-  if (COUNTER_ID && window.ym) window.ym(COUNTER_ID, "reachGoal", name);
+  if (started && window.ym) window.ym(COUNTER_ID, "reachGoal", name);
   else console.debug("[metrika] goal", name);
 }
 

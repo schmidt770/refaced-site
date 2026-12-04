@@ -14,7 +14,14 @@
   <link rel="icon" href="assets/img/logo.png" />
   <link rel="preload" href="assets/fonts/montserrat-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/montserrat-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/styles.css?v=34" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=36" />
+  <script>
+    try {
+      if (!/^(accepted|rejected)$/.test(localStorage.getItem("refaced-cookie-consent"))) document.documentElement.classList.add("cookie-open");
+    } catch (e) {
+      document.documentElement.classList.add("cookie-open");
+    }
+  </script>
 </head>
 <body>
   <header class="header is-scrolled">
@@ -176,14 +183,16 @@
             <section class="legal__section" id="cookies">
               <h2><span class="legal__num">9.</span>Cookies и&nbsp;Яндекс Метрика</h2>
               <p>9.1. Файлы cookie&nbsp;— небольшие текстовые файлы, которые браузер сохраняет на&nbsp;устройстве пользователя при посещении сайтов. На&nbsp;Сайте файлы cookie использует сервис веб-аналитики Яндекс Метрика. Форма записи работает без файлов cookie.</p>
-              <p>На&nbsp;дату этой редакции Яндекс Метрика к&nbsp;Сайту не&nbsp;подключена и&nbsp;Сайт не&nbsp;сохраняет файлы cookie. Пункты 3.2, 4.2, 6.6 и&nbsp;этот раздел применяются с&nbsp;момента подключения Яндекс Метрики, о&nbsp;котором Оператор сообщит при первом посещении Сайта.</p>
+              <p>Яндекс Метрика загружается только после того, как пользователь нажмёт «Принять» в&nbsp;уведомлении о&nbsp;файлах cookie, которое Сайт показывает при первом посещении. Без согласия Яндекс Метрика не&nbsp;загружается и&nbsp;файлы cookie не&nbsp;сохраняются. На&nbsp;дату этой редакции Яндекс Метрика к&nbsp;Сайту не&nbsp;подключена и&nbsp;Сайт не&nbsp;сохраняет файлы cookie; пункты 3.2, 4.2, 6.6 и&nbsp;этот раздел применяются с&nbsp;момента её&nbsp;подключения.</p>
               <p>9.2. Яндекс Метрика собирает технические данные, перечисленные в&nbsp;п.&nbsp;3.2, и&nbsp;предоставляет Оператору статистику посещаемости и&nbsp;записи сеансов посещения («Вебвизор»). Оператор использует эти сведения только в&nbsp;целях, указанных в&nbsp;п.&nbsp;4.2.</p>
-              <p>9.3. Отказаться от&nbsp;сбора технических данных можно:</p>
+              <p>9.3. Выбор пользователя («Принять» или «Отказаться») Сайт запоминает в&nbsp;хранилище браузера (localStorage) под ключом <code>refaced-cookie-consent</code>, чтобы не&nbsp;показывать уведомление повторно. Это значение хранится только на&nbsp;устройстве пользователя, не&nbsp;является файлом cookie и&nbsp;не&nbsp;передаётся Оператору. Изменить выбор можно в&nbsp;любой момент по&nbsp;ссылке «Настройки cookie» внизу любой страницы Сайта.</p>
+              <p>9.4. Отказаться от&nbsp;сбора технических данных можно:</p>
               <ul>
+                <li>нажав «Отказаться» в&nbsp;уведомлении о&nbsp;файлах cookie или в&nbsp;«Настройках cookie»: Яндекс Метрика не&nbsp;загружается, а&nbsp;если уже была загружена&nbsp;— отключается, и&nbsp;её&nbsp;файлы cookie на&nbsp;домене Сайта удаляются;</li>
                 <li>запретив сохранение файлов cookie и&nbsp;удалив уже сохранённые в&nbsp;настройках браузера;</li>
                 <li>установив <a href="https://yandex.ru/support/metrica/general/opt-out.html" target="_blank" rel="noopener">Блокировщик Яндекс Метрики</a>&nbsp;— плагин для браузера, который блокирует файлы cookie Яндекс Метрики и&nbsp;ограничивает отправку данных в&nbsp;сервис.</li>
               </ul>
-              <p>9.4. Отключение файлов cookie не&nbsp;мешает записаться через Сайт.</p>
+              <p>9.5. Отключение файлов cookie не&nbsp;мешает записаться через Сайт.</p>
             </section>
 
             <section class="legal__section" id="rights">
@@ -222,9 +231,12 @@
         <a href="marketing-consent.html">Согласие на&nbsp;рассылки</a>
         <a href="mailto:info@refaced.ru">info@refaced.ru</a>
         <a href="tel:+78005005043">8&nbsp;(800)&nbsp;500-50-43</a>
+        <button class="footer__cookie" type="button" data-cookie-settings>Настройки cookie</button>
         <span class="footer__requisites">ООО&nbsp;«Рэбел&nbsp;АйВэр» · ИНН&nbsp;7841502210 · ОГРН&nbsp;1147847173704</span>
+        <p class="footer__license">Лицензия на&nbsp;медицинскую деятельность №&nbsp;Л041-01148-78/00349381 от&nbsp;27.05.2020, лицензирующий орган&nbsp;— Комитет по&nbsp;здравоохранению Санкт-Петербурга. Место осуществления деятельности: наб.&nbsp;реки Мойки, д.&nbsp;58, лит.&nbsp;А. Работы (услуги): первичная доврачебная медико-санитарная помощь в&nbsp;амбулаторных условиях по&nbsp;медицинской оптике; первичная специализированная медико-санитарная помощь в&nbsp;амбулаторных условиях по&nbsp;офтальмологии. <a href="docs/license-L041-01148-78-00349381.pdf" target="_blank" rel="noopener">Выписка из&nbsp;реестра лицензий</a> (PDF, <a href="docs/license-L041-01148-78-00349381.pdf.sig">электронная подпись</a>) · <a href="https://roszdravnadzor.gov.ru/services/licenses" target="_blank" rel="noopener">Реестр лицензий Росздравнадзора</a></p>
       </div>
     </div>
   </footer>
+  <script type="module" src="assets/js/cookie-consent.js?v=36"></script>
 </body>
 </html>

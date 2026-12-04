@@ -13,10 +13,11 @@ const BOUTIQUES = [
     'petrovsky' => ['name' => 'REFACED Петровский', 'address' => 'Петровский пр., 22, корп. 2'],
 ];
 
-// Шаблон недели из Mini App (optics-bot/data/schedule_template.csv); дни — как date('w'), 0 — воскресенье.
+// Запись ежедневно; last — последнее время записи включительно. Дни — как date('w'), 0 — воскресенье.
+// Тот же шаблон — в демо assets/js/booking-api.js.
 const SCHEDULE = [
-    'moyka' => ['days' => [1, 2, 3, 4, 5, 6], 'from' => '11:00', 'to' => '19:00', 'step' => 30],
-    'petrovsky' => ['days' => [1, 2, 3, 4, 5, 6], 'from' => '11:00', 'to' => '19:00', 'step' => 30],
+    'moyka' => ['days' => [0, 1, 2, 3, 4, 5, 6], 'from' => '11:00', 'last' => '20:30', 'step' => 30],
+    'petrovsky' => ['days' => [0, 1, 2, 3, 4, 5, 6], 'from' => '11:00', 'last' => '20:30', 'step' => 30],
 ];
 const DAYS_AHEAD = 14;
 
@@ -159,7 +160,7 @@ function slot_times(string $boutique, DateTimeImmutable $day): array
         return [];
     }
     $times = [];
-    for ($t = to_minutes($rule['from']); $t < to_minutes($rule['to']); $t += $rule['step']) {
+    for ($t = to_minutes($rule['from']); $t <= to_minutes($rule['last']); $t += $rule['step']) {
         $times[] = sprintf('%02d:%02d', intdiv($t, 60), $t % 60);
     }
     return $times;

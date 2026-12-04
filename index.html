@@ -21,8 +21,15 @@
   <link rel="preload" href="assets/fonts/montserrat-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/montserrat-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/img/hero-video-poster.jpg" as="image" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=34" />
-  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=36" />
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      if (!/^(accepted|rejected)$/.test(localStorage.getItem("refaced-cookie-consent"))) document.documentElement.classList.add("cookie-open");
+    } catch (e) {
+      document.documentElement.classList.add("cookie-open");
+    }
+  </script>
 
   <script type="application/ld+json">
   {
@@ -330,7 +337,7 @@
         <div class="booking-intro" data-reveal>
           <p class="eyebrow">Запись</p>
           <h2 class="section-head__title">Диагностика зрения</h2>
-          <p class="booking-intro__text">Выберите бутик, дату и&nbsp;время — запись подтверждается сразу.</p>
+          <p class="booking-intro__text">Диагностика зрения бесплатная. Выберите бутик, дату и&nbsp;время — запись подтверждается сразу.</p>
           <div class="booking-intro__phone">
             <span>Или по телефону</span>
             <a href="tel:+78005005043" data-goal="phone_click">8 (800) 500-50-43</a>
@@ -979,7 +986,9 @@
       <div class="footer__legal">
         <span>© <span id="year">2026</span> REFACED</span>
         <a href="privacy.html">Политика конфиденциальности</a>
+        <button class="footer__cookie" type="button" data-cookie-settings>Настройки cookie</button>
         <span class="footer__requisites">ООО&nbsp;«Рэбел&nbsp;АйВэр» · ИНН&nbsp;7841502210 · ОГРН&nbsp;1147847173704</span>
+        <p class="footer__license">Лицензия на&nbsp;медицинскую деятельность №&nbsp;Л041-01148-78/00349381 от&nbsp;27.05.2020, лицензирующий орган&nbsp;— Комитет по&nbsp;здравоохранению Санкт-Петербурга. Место осуществления деятельности: наб.&nbsp;реки Мойки, д.&nbsp;58, лит.&nbsp;А. Работы (услуги): первичная доврачебная медико-санитарная помощь в&nbsp;амбулаторных условиях по&nbsp;медицинской оптике; первичная специализированная медико-санитарная помощь в&nbsp;амбулаторных условиях по&nbsp;офтальмологии. <a href="docs/license-L041-01148-78-00349381.pdf" target="_blank" rel="noopener">Выписка из&nbsp;реестра лицензий</a> (PDF, <a href="docs/license-L041-01148-78-00349381.pdf.sig">электронная подпись</a>) · <a href="https://roszdravnadzor.gov.ru/services/licenses" target="_blank" rel="noopener">Реестр лицензий Росздравнадзора</a></p>
       </div>
     </div>
   </footer>
@@ -995,6 +1004,7 @@
     </div>
   </div>
 
-  <script type="module" src="assets/js/main.js?v=35"></script>
+  <script type="module" src="assets/js/cookie-consent.js?v=36"></script>
+  <script type="module" src="assets/js/main.js?v=36"></script>
 </body>
 </html>

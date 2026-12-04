@@ -1,5 +1,5 @@
-import { mountBooking, selectBoutique } from "./booking.js?v=34";
-import { initMetrika, bindGoals } from "./metrika.js?v=30";
+import { mountBooking, selectBoutique } from "./booking.js?v=36";
+import { bindGoals } from "./metrika.js?v=36";
 
 const priceFormat = new Intl.NumberFormat("ru-RU");
 
@@ -887,7 +887,6 @@ function initBookingLinks() {
   });
 }
 
-initMetrika();
 bindGoals();
 initHeader();
 initMenu();
