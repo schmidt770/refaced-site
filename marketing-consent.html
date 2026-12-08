@@ -14,7 +14,7 @@
   <link rel="icon" href="assets/img/logo.png" />
   <link rel="preload" href="assets/fonts/montserrat-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/montserrat-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/styles.css?v=36" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=37" />
   <script>
     try {
       if (!/^(accepted|rejected)$/.test(localStorage.getItem("refaced-cookie-consent"))) document.documentElement.classList.add("cookie-open");
@@ -33,7 +33,7 @@
     </div>
   </header>
 
-  <main>
+  <main data-place="legal">
     <section class="section section--ivory legal-page">
       <div class="wrap legal">
         <header class="legal__head">
@@ -124,7 +124,7 @@
     </section>
   </main>
 
-  <footer class="footer footer--legal">
+  <footer class="footer footer--legal" data-place="footer">
     <div class="wrap">
       <div class="footer__legal">
         <span>© 2026 REFACED</span>
@@ -139,6 +139,7 @@
       </div>
     </div>
   </footer>
-  <script type="module" src="assets/js/cookie-consent.js?v=36"></script>
+  <script type="module" src="assets/js/source.js?v=37"></script>
+  <script type="module" src="assets/js/cookie-consent.js?v=37"></script>
 </body>
 </html>

@@ -14,7 +14,7 @@
   <link rel="icon" href="assets/img/logo.png" />
   <link rel="preload" href="assets/fonts/montserrat-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/montserrat-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/styles.css?v=36" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=37" />
   <script>
     try {
       if (!/^(accepted|rejected)$/.test(localStorage.getItem("refaced-cookie-consent"))) document.documentElement.classList.add("cookie-open");
@@ -33,13 +33,13 @@
     </div>
   </header>
 
-  <main>
+  <main data-place="legal">
     <section class="section section--ivory legal-page">
       <div class="wrap legal">
         <header class="legal__head">
           <p class="eyebrow">Правовая информация</p>
           <h1 class="legal__title">Согласие на&nbsp;обработку персональных данных</h1>
-          <p class="legal__date">Редакция от&nbsp;4&nbsp;декабря 2026&nbsp;г.</p>
+          <p class="legal__date">Редакция от&nbsp;8&nbsp;декабря 2026&nbsp;г.</p>
         </header>
 
         <div class="legal__layout">
@@ -75,15 +75,19 @@
                 <li>имя;</li>
                 <li>номер телефона;</li>
                 <li>сведения о&nbsp;записи: выбранный бутик REFACED, дата и&nbsp;время визита;</li>
+                <li>интересующая модель&nbsp;— если запись сделана из&nbsp;карточки товара;</li>
+                <li>источник перехода на&nbsp;Сайт: метки ссылки (utm_source, utm_medium, utm_campaign), адрес (домен) сайта, с&nbsp;которого был переход, и&nbsp;страница входа на&nbsp;Сайт;</li>
                 <li>IP-адрес в&nbsp;виде хеша&nbsp;— для защиты формы от&nbsp;автоматических заявок, хранится до&nbsp;24&nbsp;часов.</li>
               </ul>
             </section>
 
             <section class="legal__section" id="consent-purposes">
               <h2><span class="legal__num">3.</span>Цели обработки</h2>
+              <!-- [PLACEHOLDER: заказчик] новые данные и цель от 08.12.2026 (модель, источник перехода, анализ каналов) — согласовать -->
               <ul>
                 <li>запись на&nbsp;диагностику зрения и&nbsp;примерку оправ в&nbsp;бутиках REFACED;</li>
-                <li>связь со&nbsp;мной по&nbsp;указанному номеру телефона для подтверждения, переноса или отмены записи.</li>
+                <li>связь со&nbsp;мной по&nbsp;указанному номеру телефона для подтверждения, переноса или отмены записи;</li>
+                <li>анализ эффективности каналов привлечения и&nbsp;качества обслуживания: сопоставление записи с&nbsp;фактом визита и&nbsp;покупки. Такой анализ Оператор проводит своими силами; для этой цели данные третьим лицам не&nbsp;передаются.</li>
               </ul>
             </section>
 
@@ -119,7 +123,7 @@
     </section>
   </main>
 
-  <footer class="footer footer--legal">
+  <footer class="footer footer--legal" data-place="footer">
     <div class="wrap">
       <div class="footer__legal">
         <span>© 2026 REFACED</span>
@@ -134,6 +138,7 @@
       </div>
     </div>
   </footer>
-  <script type="module" src="assets/js/cookie-consent.js?v=36"></script>
+  <script type="module" src="assets/js/source.js?v=37"></script>
+  <script type="module" src="assets/js/cookie-consent.js?v=37"></script>
 </body>
 </html>

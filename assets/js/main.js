@@ -1,7 +1,32 @@
-import { mountBooking, selectBoutique } from "./booking.js?v=36";
-import { bindGoals } from "./metrika.js?v=36";
+import { mountBooking, selectBoutique, setFitting } from "./booking.js?v=37";
+import { reachGoal, viewProduct } from "./metrika.js?v=37";
 
 const priceFormat = new Intl.NumberFormat("ru-RU");
+
+// Цели каталога. Поиск и цена — через паузу после ввода, а не на каждое нажатие клавиши.
+const GOAL_DELAY = 1500;
+
+function priceBand(price) {
+  if (!price) return "none";
+  if (price < 15000) return "0-15k";
+  if (price < 30000) return "15-30k";
+  if (price < 50000) return "30-50k";
+  if (price < 80000) return "50-80k";
+  return "80k+";
+}
+
+function availability(product) {
+  const list = product.boutiques || [];
+  if (list.length > 1) return "both";
+  return list[0] || "none";
+}
+
+// Пустой поиск уходит в Метрику только без признаков персональных данных: не больше 4 цифр и без «@».
+function safeQuery(q) {
+  const value = q.trim();
+  if (!value || value.includes("@") || (value.match(/\d/g) || []).length >= 5) return "";
+  return value.slice(0, 50);
+}
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -363,6 +388,35 @@ async function initCatalog() {
     sort: "featured",
     visibleCount: PAGE_SIZE
   };
+  let shownTotal = 0;
+
+  const goalTimers = {};
+  const lastFilterGoal = {};
+  const emptyQueries = new Set();
+
+  // Повтор того же значения фильтра подряд не считается; key — по чему сравнивать, если не по params.
+  function filterGoal(filter, params = {}, key = JSON.stringify(params)) {
+    if (lastFilterGoal[filter] === key) return;
+    lastFilterGoal[filter] = key;
+    reachGoal("catalog_filter", { filter, ...params });
+  }
+
+  function later(name, fn) {
+    clearTimeout(goalTimers[name]);
+    goalTimers[name] = setTimeout(fn, GOAL_DELAY);
+  }
+
+  function searchGoals() {
+    later("search", () => {
+      if (!state.q) return;
+      filterGoal("search", {}, state.q);
+      const q = safeQuery(state.q);
+      if (shownTotal === 0 && q && !emptyQueries.has(q)) {
+        emptyQueries.add(q);
+        reachGoal("catalog_search_empty", { q });
+      }
+    });
+  }
 
   function matchesFilters(item, ignoreType = false) {
     if (!ignoreType && state.type && item.type !== state.type) return false;
@@ -476,6 +530,7 @@ async function initCatalog() {
     });
 
     const total = filtered.length;
+    shownTotal = total;
     const slice = filtered.slice(0, state.visibleCount);
 
     if (countNode) {
@@ -533,6 +588,7 @@ async function initCatalog() {
     tabs.querySelectorAll("[data-type]").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.type === "");
     });
+    Object.keys(lastFilterGoal).forEach((key) => delete lastFilterGoal[key]);
     render();
   }
 
@@ -545,6 +601,7 @@ async function initCatalog() {
       state.type = tab.dataset.type;
       state.visibleCount = PAGE_SIZE;
       render();
+      filterGoal("type", { value: state.type || "all" });
     });
   });
 
@@ -553,6 +610,7 @@ async function initCatalog() {
       state.q = searchInput.value.trim();
       state.visibleCount = PAGE_SIZE;
       render();
+      searchGoals();
     });
   }
 
@@ -582,6 +640,9 @@ async function initCatalog() {
       }
       state.visibleCount = PAGE_SIZE;
       render();
+      later("price", () => {
+        if (state.priceMin !== null || state.priceMax !== null) filterGoal("price", {}, `${state.priceMin}-${state.priceMax}`);
+      });
     });
   };
 
@@ -594,6 +655,8 @@ async function initCatalog() {
       state[key] = el.value;
       state.visibleCount = PAGE_SIZE;
       render();
+      if (key === "brand") filterGoal("brand", { value: el.value || "all" });
+      else filterGoal("other", { field: key, value: el.value || "all" });
     });
   };
 
@@ -613,6 +676,7 @@ async function initCatalog() {
       if (selBrand) selBrand.value = state.brand;
       state.visibleCount = PAGE_SIZE;
       render();
+      filterGoal("brand", { value: state.brand || "all" });
     });
   }
 
@@ -624,6 +688,7 @@ async function initCatalog() {
     moreBtn.addEventListener("click", () => {
       state.visibleCount += PAGE_SIZE;
       render();
+      reachGoal("catalog_more", { page: Math.ceil(state.visibleCount / PAGE_SIZE) });
     });
   }
 
@@ -643,6 +708,15 @@ async function initCatalog() {
     const hasMoyka = (product.boutiques || []).includes("moyka");
     const hasPetrovsky = (product.boutiques || []).includes("petrovsky");
     const preferredBoutique = hasMoyka ? "moyka" : hasPetrovsky ? "petrovsky" : "moyka";
+
+    reachGoal("product_open", {
+      sku: product.sku,
+      brand: product.brand,
+      type: product.type,
+      price_band: priceBand(product.price),
+      availability: availability(product)
+    });
+    viewProduct({ id: product.sku, name: product.title, brand: product.brand, category: product.type, price: product.price });
 
     const fam = getBaseModelFamily(product);
     const siblings = (byFamily.get(fam) || []).filter((s) => s.model !== product.model || s.sku === product.sku);
@@ -729,8 +803,10 @@ async function initCatalog() {
               class="btn btn--brass"
               data-pm-book="${escapeHtml(preferredBoutique)}"
               data-goal="booking_open"
+              data-place="product"
+              data-sku="${escapeHtml(product.sku)}"
             >Записаться на примерку</a>
-            <a href="tel:+78005005043" class="pm__phone" data-goal="phone_click">
+            <a href="tel:+78005005043" class="pm__phone" data-goal="phone_click" data-place="product" data-sku="${escapeHtml(product.sku)}">
               Бронь по телефону: <b>8 (800) 500-50-43</b>
             </a>
           </div>
@@ -748,7 +824,9 @@ async function initCatalog() {
     const bookBtn = modalBody.querySelector("[data-pm-book]");
     if (bookBtn) {
       bookBtn.addEventListener("click", () => {
-        selectBoutique(bookBtn.dataset.pmBook);
+        reachGoal("product_book", { sku: product.sku });
+        setFitting(product);
+        selectBoutique(bookBtn.dataset.pmBook, "product");
         closeProductModal();
       });
     }
@@ -883,11 +961,10 @@ function initCarousels() {
 
 function initBookingLinks() {
   document.querySelectorAll("[data-book]").forEach((link) => {
-    link.addEventListener("click", () => selectBoutique(link.dataset.book));
+    link.addEventListener("click", () => selectBoutique(link.dataset.book, "card"));
   });
 }
 
-bindGoals();
 initHeader();
 initMenu();
 initSliders();

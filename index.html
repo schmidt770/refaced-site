@@ -21,7 +21,7 @@
   <link rel="preload" href="assets/fonts/montserrat-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/montserrat-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/img/hero-video-poster.jpg" as="image" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=36" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=37" />
   <script>
     document.documentElement.classList.add("js");
     try {
@@ -104,18 +104,18 @@
         <a href="#boutiques">Бутики</a>
         <a href="#news">Новости</a>
       </nav>
-      <a class="btn btn--line btn--small header__cta" href="#booking" data-goal="booking_open">Записаться</a>
+      <a class="btn btn--line btn--small header__cta" href="#booking" data-goal="booking_open" data-place="header">Записаться</a>
       <button class="header__burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu" id="burger">
         <span></span><span></span>
       </button>
     </div>
   </header>
 
-  <div class="menu" id="menu" aria-hidden="true">
+  <div class="menu" id="menu" aria-hidden="true" data-place="menu">
     <nav class="wrap menu__nav" aria-label="Меню">
       <a href="#about">О нас</a>
       <a href="#lenses">Линзы</a>
-      <a href="#booking" data-goal="booking_open">Запись</a>
+      <a href="#booking" data-goal="booking_open" data-place="menu">Запись</a>
       <a href="#collection">Каталог</a>
       <a href="#boutiques">Бутики</a>
       <a href="#news">Новости</a>
@@ -152,7 +152,7 @@
           <h1 class="hero__title">Бутики премиальной оптики в&nbsp;Санкт-Петербурге с&nbsp;12-летней историей</h1>
           <p class="hero__lead">Авторская селекция оправ и&nbsp;солнцезащитных очков ведущих мировых брендов. Профессиональная диагностика зрения и&nbsp;персональный подбор линз.</p>
           <div class="hero__actions">
-            <a class="btn btn--brass" href="#booking" data-goal="booking_open">Записаться на диагностику</a>
+            <a class="btn btn--brass" href="#booking" data-goal="booking_open" data-place="hero">Записаться на диагностику</a>
             <a class="arrow-link" href="#boutiques">Наши бутики</a>
           </div>
         </div>
@@ -250,7 +250,7 @@
               <li><b>Хотите хорошо видеть и&nbsp;на&nbsp;ярком солнце</b><span>Фотохромные линзы изготавливаются по&nbsp;вашему рецепту. На&nbsp;улице они затемняются, а&nbsp;в&nbsp;помещении снова становятся прозрачными — менять очки не&nbsp;нужно.</span></li>
               <li><b>За&nbsp;рулём мешают блики и&nbsp;свет фар</b><span>Специальные линзы и&nbsp;просветляющие покрытия повышают зрительный комфорт в&nbsp;сумерках и&nbsp;плохую погоду.</span></li>
             </ul>
-            <a class="btn btn--brass lenses__cta" href="#booking" data-goal="booking_open">Записаться на&nbsp;диагностику</a>
+            <a class="btn btn--brass lenses__cta" href="#booking" data-goal="booking_open" data-place="lenses">Записаться на&nbsp;диагностику</a>
           </div>
         </div>
 
@@ -325,14 +325,14 @@
           <div class="lens-final__cta">
             <h3 class="lens-final__title">Какие линзы подойдут именно вам?</h3>
             <p class="lens-final__text">Оптометрист проверит зрение, уточнит ваши привычки и&nbsp;предложит подходящие варианты под ваши задачи и&nbsp;бюджет.</p>
-            <a class="btn btn--brass" href="#booking" data-goal="booking_open">Записаться на&nbsp;диагностику</a>
+            <a class="btn btn--brass" href="#booking" data-goal="booking_open" data-place="lenses_final">Записаться на&nbsp;диагностику</a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ЗАПИСЬ -->
-    <section class="section section--ink" id="booking">
+    <section class="section section--ink" id="booking" data-place="booking">
       <div class="wrap booking-layout">
         <div class="booking-intro" data-reveal>
           <p class="eyebrow">Запись</p>
@@ -350,7 +350,7 @@
     </section>
 
     <!-- КАТАЛОГ: актуальный ассортимент из ITigris Optima -->
-    <section class="section section--ivory" id="collection">
+    <section class="section section--ivory" id="collection" data-place="catalog">
       <div class="wrap">
         <div class="section-head section-head--split" data-reveal>
           <div>
@@ -495,7 +495,7 @@
     </section>
 
     <!-- БУТИКИ -->
-    <section class="section section--ink" id="boutiques">
+    <section class="section section--ink" id="boutiques" data-place="boutique">
       <div class="wrap">
         <div class="section-head" data-reveal>
           <p class="eyebrow">Бутики</p>
@@ -534,8 +534,8 @@
               <div><dt>Телефон</dt><dd><a href="tel:+78005005043,1" data-goal="phone_click">8 (800) 500-50-43, доб. 1</a></dd></div>
             </dl>
             <div class="boutique__actions">
-              <a class="btn btn--brass" href="#booking" data-book="moyka" data-goal="booking_open">Записаться сюда</a>
-              <a class="arrow-link boutique__route" href="https://yandex.ru/maps/-/CHBeQRiA" target="_blank" rel="noopener" data-goal="map_click">Маршрут</a>
+              <a class="btn btn--brass" href="#booking" data-book="moyka" data-goal="booking_open" data-place="boutique">Записаться сюда</a>
+              <a class="arrow-link boutique__route" href="https://yandex.ru/maps/-/CHBeQRiA" target="_blank" rel="noopener" data-goal="map_click" data-boutique="moyka">Маршрут</a>
             </div>
           </div>
         </article>
@@ -572,8 +572,8 @@
               <div><dt>Телефон</dt><dd><a href="tel:+78005005043,2" data-goal="phone_click">8 (800) 500-50-43, доб. 2</a></dd></div>
             </dl>
             <div class="boutique__actions">
-              <a class="btn btn--brass" href="#booking" data-book="petrovsky" data-goal="booking_open">Записаться сюда</a>
-              <a class="arrow-link boutique__route" href="https://yandex.ru/maps/-/CPDKzU0z" target="_blank" rel="noopener" data-goal="map_click">Маршрут</a>
+              <a class="btn btn--brass" href="#booking" data-book="petrovsky" data-goal="booking_open" data-place="boutique">Записаться сюда</a>
+              <a class="arrow-link boutique__route" href="https://yandex.ru/maps/-/CPDKzU0z" target="_blank" rel="noopener" data-goal="map_click" data-boutique="petrovsky">Маршрут</a>
             </div>
           </div>
         </article>
@@ -713,7 +713,7 @@
     </section>
 
     <!-- НОВОСТИ -->
-    <section class="section section--ivory" id="news" data-carousel>
+    <section class="section section--ivory" id="news" data-carousel data-place="news">
       <div class="wrap">
         <div class="section-head section-head--split" data-reveal>
           <div>
@@ -958,11 +958,11 @@
     </section>
   </main>
 
-  <footer class="footer" id="contacts">
+  <footer class="footer" id="contacts" data-place="footer">
     <div class="wrap">
       <div class="footer__top">
         <p class="footer__claim">Ждём вас в&nbsp;REFACED</p>
-        <a class="btn btn--line" href="#booking" data-goal="booking_open">Записаться</a>
+        <a class="btn btn--line" href="#booking" data-goal="booking_open" data-place="footer">Записаться</a>
       </div>
       <div class="footer__grid">
         <div class="footer__brand">
@@ -1004,7 +1004,8 @@
     </div>
   </div>
 
-  <script type="module" src="assets/js/cookie-consent.js?v=36"></script>
-  <script type="module" src="assets/js/main.js?v=36"></script>
+  <script type="module" src="assets/js/source.js?v=37"></script>
+  <script type="module" src="assets/js/cookie-consent.js?v=37"></script>
+  <script type="module" src="assets/js/main.js?v=37"></script>
 </body>
 </html>

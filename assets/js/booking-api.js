@@ -20,6 +20,9 @@ const DAYS_AHEAD = 14;
 
 const FALLBACK_MESSAGE = "Не удалось записаться. Позвоните нам: 8 (800) 500-50-43.";
 
+// Тип ошибки для цели booking_error — по коду ответа api/book.php.
+const ERROR_TYPES = { 400: "validation", 409: "slot_taken", 429: "rate_limit" };
+
 export let DEMO = false;
 
 let modePromise = null;
@@ -84,6 +87,11 @@ function moscowNow() {
   return { year: parts.year, month: parts.month, day: parts.day, minutes: parts.hour * 60 + parts.minute };
 }
 
+export function moscowToday() {
+  const now = moscowNow();
+  return isoDate(new Date(Date.UTC(now.year, now.month - 1, now.day)));
+}
+
 function demoSlots(boutiqueId) {
   const rule = TEMPLATE[boutiqueId];
   if (!rule) return [];
@@ -115,6 +123,7 @@ export async function getSlots(boutiqueId) {
   return data.dates;
 }
 
+// Поля: boutiqueId, date, time, name, phone, consent, marketingConsent, website, sku, source.
 export async function createBooking(payload) {
   if ((await mode()) === "demo") {
     const boutique = BOUTIQUES.find((item) => item.id === payload.boutiqueId);
@@ -131,6 +140,8 @@ export async function createBooking(payload) {
   } catch {
     data = null;
   }
-  if (data && typeof data.ok === "boolean") return data;
-  return { ok: false, message: FALLBACK_MESSAGE };
+  if (data && typeof data.ok === "boolean") {
+    return data.ok ? data : { ...data, error: ERROR_TYPES[response.status] || "server" };
+  }
+  return { ok: false, message: FALLBACK_MESSAGE, error: "server" };
 }

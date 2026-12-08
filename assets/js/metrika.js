@@ -1,9 +1,14 @@
-// Яндекс Метрика. Пока номера счётчика нет, цели только пишутся в консоль.
-// [PLACEHOLDER: пользователь] номер счётчика.
+// Яндекс Метрика. Пока номера счётчика нет, цели и просмотры товаров только пишутся в консоль.
+// [PLACEHOLDER: заказчик] номер нового счётчика — достаточно вписать его сюда.
+// В параметры целей не попадают имя, телефон и другой текст, который вводит посетитель
+// (кроме поискового запроса без цифр телефона и e-mail — catalog_search_empty в main.js).
 
 const COUNTER_ID = null;
+// Демо на GitHub Pages и локальный просмотр не пишут статистику в счётчик сайта.
+const HOSTS = ["refaced.ru", "www.refaced.ru"];
 
 let started = false;
+const sent = new Set();
 
 export function metrikaStarted() {
   return started;
@@ -11,8 +16,9 @@ export function metrikaStarted() {
 
 // Метрика ставит cookie, поэтому запускает её только cookie-consent.js — после «Принять».
 export function initMetrika() {
-  if (!COUNTER_ID || started) return;
+  if (!COUNTER_ID || started || !HOSTS.includes(location.hostname)) return;
   started = true;
+  window.dataLayer = window.dataLayer || [];
   window.ym =
     window.ym ||
     function () {
@@ -28,18 +34,65 @@ export function initMetrika() {
     trackLinks: true,
     accurateTrackBounce: true,
     webvisor: true,
+    ecommerce: "dataLayer",
   });
 }
 
-export function reachGoal(name) {
-  if (started && window.ym) window.ym(COUNTER_ID, "reachGoal", name);
-  else console.debug("[metrika] goal", name);
+export function reachGoal(name, params) {
+  sent.add(name);
+  if (started) window.ym(COUNTER_ID, "reachGoal", name, params);
+  else console.debug("[metrika] goal", name, params || "");
 }
 
-// Цели из разметки: data-goal="phone_click" | "map_click" | "booking_open" | "telegram_click"
-export function bindGoals(root = document) {
-  root.addEventListener("click", (event) => {
-    const node = event.target.closest("[data-goal]");
-    if (node) reachGoal(node.dataset.goal);
-  });
+export function goalSent(name) {
+  return sent.has(name);
 }
+
+// Электронная коммерция: просмотр карточки товара.
+export function viewProduct(product) {
+  const data = { ecommerce: { currencyCode: "RUB", detail: { products: [product] } } };
+  if (started) window.dataLayer.push(data);
+  else console.debug("[metrika] ecommerce", data);
+}
+
+const LEAD_VIA = { phone_click: "phone", telegram_click: "telegram", map_click: "map", email_click: "email" };
+const EXT_BOUTIQUE = { 1: "moyka", 2: "petrovsky" };
+
+function linkGoal(node) {
+  if (node.dataset.goal) return node.dataset.goal;
+  const href = node.getAttribute("href") || "";
+  if (href.startsWith("tel:")) return "phone_click";
+  if (href.startsWith("mailto:")) return "email_click";
+  if (href.startsWith("https://t.me/")) return "telegram_click";
+  if (/^https:\/\/(yandex\.ru\/maps|2gis\.ru)\//.test(href)) return "map_click";
+  return null;
+}
+
+function goalParams(node) {
+  const params = { place: node.closest("[data-place]")?.dataset.place || "other" };
+  const ext = (node.getAttribute("href") || "").match(/^tel:[^,]*,(\d)/);
+  const boutique = node.dataset.boutique || node.dataset.book || (ext && EXT_BOUTIQUE[ext[1]]);
+  if (boutique) params.boutique = boutique;
+  if (node.dataset.sku) params.sku = node.dataset.sku;
+  return params;
+}
+
+// Цели кликов на всех страницах: кнопки записи (data-goal="booking_open") и контакты — телефон, почта,
+// Telegram, карты, с разметкой data-goal или без неё. Перехват на погружении: booking_open уходит раньше,
+// чем шаги записи из обработчиков самих кнопок.
+function bindGoals() {
+  document.addEventListener(
+    "click",
+    (event) => {
+      const node = event.target.closest("[data-goal], a[href]");
+      const goal = node && linkGoal(node);
+      if (!goal) return;
+      const params = goalParams(node);
+      reachGoal(goal, params);
+      if (LEAD_VIA[goal]) reachGoal("lead", { via: LEAD_VIA[goal], place: params.place });
+    },
+    true
+  );
+}
+
+bindGoals();

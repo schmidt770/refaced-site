@@ -1,6 +1,7 @@
 <?php
-// POST api/book.php, JSON {boutiqueId, date, time, name, phone, consent, marketingConsent, website}
+// POST api/book.php, JSON {boutiqueId, date, time, name, phone, consent, marketingConsent, website, sku, source}
 // → {"ok": true, "booking": {...}} или {"ok": false, "message": "..."}. Поле website — ловушка для ботов, у людей пустое.
+// sku — модель для примерки (проверяется по каталогу), source — источник перехода из assets/js/source.js.
 
 define('REFACED_API', true);
 require __DIR__ . '/lib/bootstrap.php';

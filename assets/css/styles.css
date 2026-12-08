@@ -1932,6 +1932,60 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
   color: var(--muted-dark);
 }
 
+/* Модель из карточки товара в форме записи */
+.fitting {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-bottom: 36px;
+  padding: 16px 20px;
+  border: 1px solid var(--brass);
+  border-radius: var(--radius-md);
+  background: rgba(196, 162, 110, 0.1);
+}
+
+.fitting__text {
+  margin: 0;
+  min-width: 0;
+  color: var(--muted-dark);
+  font-size: 15px;
+}
+
+.fitting__text b {
+  color: var(--ivory);
+  font-weight: 500;
+}
+
+.fitting__remove,
+.fitting__switch {
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ivory);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  text-decoration-color: rgba(196, 162, 110, 0.65);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 0.3s, text-decoration-color 0.3s;
+}
+
+.fitting__remove:hover,
+.fitting__switch:hover {
+  color: var(--brass-light);
+  text-decoration-color: currentColor;
+}
+
+.fitting__hint {
+  margin: 14px 0 0;
+  color: var(--muted-dark);
+  font-size: 14px;
+}
+
 .step + .step {
   margin-top: 40px;
 }

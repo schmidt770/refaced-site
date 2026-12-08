@@ -31,8 +31,11 @@ const RATE_WINDOW = 600;
 // Повторная отправка письма, если прошлая попытка оборвалась, не дождавшись ответа сервера.
 const MAIL_STALE_CLAIM = 600;
 
-const CONSENT_VERSION = 'consent.html от 04.12.2026';
+const CONSENT_VERSION = 'consent.html от 08.12.2026';
 const PHONE_FALLBACK = 'Не удалось записаться. Позвоните нам: 8 (800) 500-50-43.';
+
+// Колонки, добавленные после запуска: модель для примерки и источник перехода. Старые записи остаются с NULL.
+const ADDED_COLUMNS = ['sku', 'sku_title', 'utm_source', 'utm_medium', 'utm_campaign', 'referrer_host', 'landing_path'];
 
 const MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 const WEEKDAYS = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
@@ -134,7 +137,68 @@ function db(): PDO
     )");
     $pdo->exec('CREATE TABLE IF NOT EXISTS hits (ip_hash TEXT NOT NULL, kind TEXT NOT NULL, at INTEGER NOT NULL)');
     $pdo->exec('CREATE INDEX IF NOT EXISTS hits_lookup ON hits (ip_hash, kind, at)');
+    $existing = array_column($pdo->query('PRAGMA table_info(bookings)')->fetchAll(), 'name');
+    foreach (array_diff(ADDED_COLUMNS, $existing) as $column) {
+        try {
+            $pdo->exec("ALTER TABLE bookings ADD COLUMN {$column} TEXT");
+        } catch (PDOException $e) {
+            // Параллельный запрос успел добавить колонку первым.
+            if (stripos($e->getMessage(), 'duplicate column') === false) {
+                throw $e;
+            }
+        }
+    }
     return $pdo;
+}
+
+// Каталог сайта (assets/data/catalog.json): по нему проверяется модель, которую посетитель хочет примерить.
+function catalog_product(string $sku): ?array
+{
+    static $products = null;
+    if ($products === null) {
+        $products = [];
+        $data = json_decode((string) @file_get_contents(dirname(__DIR__, 2) . '/assets/data/catalog.json'), true);
+        foreach (($data['products'] ?? []) as $product) {
+            if (isset($product['sku'], $product['title'])) {
+                $products[$product['sku']] = $product;
+            }
+        }
+    }
+    return $products[$sku] ?? null;
+}
+
+// Источник перехода из source.js: метки utm — латиница, цифры, «_», «.», «-», до 64 символов; сайт — только домен.
+function clean_source($source): array
+{
+    $source = is_array($source) ? $source : [];
+    $text = static fn($key) => is_string($source[$key] ?? null) ? $source[$key] : '';
+    $clean = [];
+    foreach (['utm_source', 'utm_medium', 'utm_campaign'] as $key) {
+        $value = substr(preg_replace('/[^A-Za-z0-9_.\-]/', '', $text($key)), 0, 64);
+        $clean[$key] = $value !== '' ? $value : null;
+    }
+    $host = strtolower($text('referrer'));
+    $clean['referrer_host'] = preg_match('/^[a-z0-9.\-]{1,253}$/', $host) ? $host : null;
+    $path = $text('landing');
+    $clean['landing_path'] = preg_match('~^/[A-Za-z0-9_./\-]{0,99}$~', $path) ? $path : null;
+    return $clean;
+}
+
+// Наличие по каталогу на момент отправки письма; модели, пропавшей из каталога, — «нет данных».
+function stock_line(?array $product): string
+{
+    if ($product === null) {
+        return 'нет данных';
+    }
+    $stock = is_array($product['stock'] ?? null) ? $product['stock'] : [];
+    $parts = [];
+    foreach (BOUTIQUES as $id => $boutique) {
+        $count = (int) ($stock[$id] ?? 0);
+        if ($count > 0) {
+            $parts[] = str_replace('REFACED ', '', $boutique['name']) . " — {$count} шт.";
+        }
+    }
+    return $parts ? implode(', ', $parts) : 'нет';
 }
 
 function today(): DateTimeImmutable
@@ -266,7 +330,11 @@ function rate_limited(string $kind, int $limit, int $window): bool
     $db->prepare('DELETE FROM hits WHERE at < ?')->execute([$now - HIT_RETENTION]);
     $stmt = $db->prepare('SELECT COUNT(*) FROM hits WHERE ip_hash = ? AND kind = ? AND at >= ?');
     $stmt->execute([$hash, $kind, $now - $window]);
-    if ((int) $stmt->fetchColumn() >= $limit) {
+    $count = (int) $stmt->fetchColumn();
+    // Открытый курсор держит блокировку чтения: тогда INSERT ниже при параллельной записи сразу получает
+    // «database is locked», не дожидаясь busy_timeout.
+    $stmt->closeCursor();
+    if ($count >= $limit) {
         return true;
     }
     $db->prepare('INSERT INTO hits (ip_hash, kind, at) VALUES (?, ?, ?)')->execute([$hash, $kind, $now]);
@@ -313,11 +381,19 @@ function create_booking(array $input): array
         return [400, ['ok' => false, 'message' => 'Нужно согласие на обработку персональных данных.']];
     }
     $marketing = ($input['marketingConsent'] ?? false) === true;
+    // Неизвестная модель не мешает записи — запись просто без примерки.
+    $product = is_string($input['sku'] ?? null) && $input['sku'] !== '' ? catalog_product($input['sku']) : null;
+    $source = clean_source($input['source'] ?? null);
 
-    $stmt = db()->prepare('INSERT INTO bookings (boutique, date, time, name, phone, marketing_consent, consent_version, created_at, mail_next_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+    $stmt = db()->prepare('INSERT INTO bookings (boutique, date, time, name, phone, marketing_consent, consent_version, created_at, mail_next_at,
+        sku, sku_title, utm_source, utm_medium, utm_campaign, referrer_host, landing_path)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
     try {
-        $stmt->execute([$boutique, $date, $time, $name, $phone, $marketing ? 1 : 0, CONSENT_VERSION, date('Y-m-d H:i:s'), time()]);
+        $stmt->execute([
+            $boutique, $date, $time, $name, $phone, $marketing ? 1 : 0, CONSENT_VERSION, date('Y-m-d H:i:s'), time(),
+            $product['sku'] ?? null, $product['title'] ?? null,
+            $source['utm_source'], $source['utm_medium'], $source['utm_campaign'], $source['referrer_host'], $source['landing_path'],
+        ]);
     } catch (PDOException $e) {
         if (strpos($e->getMessage(), 'UNIQUE') !== false) {
             return [409, ['ok' => false, 'message' => 'Это время уже заняли. Выберите другое.']];
@@ -335,6 +411,8 @@ function create_booking(array $input): array
             'name' => $name,
             'phone' => $phone,
             'marketingConsent' => $marketing,
+            'sku' => $product['sku'] ?? null,
+            'title' => $product['title'] ?? null,
         ],
     ]];
 }
@@ -354,9 +432,24 @@ function booking_message(array $row): array
         'Имя: ' . $row['name'],
         'Телефон: ' . $row['phone'],
         'Согласие на рассылку: ' . ($row['marketing_consent'] ? 'да' : 'нет'),
-        'Создана: ' . ($created ? $created->format('d.m.Y H:i') : $row['created_at']) . ' (МСК)',
-        'Номер записи: ' . $row['id'],
     ];
+    if (!empty($row['sku_title'])) {
+        $lines[] = sprintf('Хочет примерить: %s (арт. %s), в наличии: %s', $row['sku_title'], $row['sku'], stock_line(catalog_product((string) $row['sku'])));
+    }
+    $source = [];
+    foreach (['utm_source', 'utm_medium', 'utm_campaign'] as $key) {
+        if (!empty($row[$key])) {
+            $source[] = "{$key}={$row[$key]}";
+        }
+    }
+    if (!empty($row['referrer_host'])) {
+        $source[] = 'с сайта ' . $row['referrer_host'];
+    }
+    if ($source) {
+        $lines[] = 'Откуда пришёл: ' . implode(', ', $source);
+    }
+    $lines[] = 'Создана: ' . ($created ? $created->format('d.m.Y H:i') : $row['created_at']) . ' (МСК)';
+    $lines[] = 'Номер записи: ' . $row['id'];
     return [$subject, implode("\r\n", $lines) . "\r\n"];
 }
 
