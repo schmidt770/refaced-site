@@ -1,9 +1,9 @@
 // Запись на диагностику: бутик → дата → время → имя/телефон.
 // Логика — из Mini App (optics-bot/webapp/static/booking.js), без Telegram.
 
-import { DEMO, getBoutiques, getSlots, createBooking, moscowToday } from "./booking-api.js?v=37";
-import { reachGoal, goalSent } from "./metrika.js?v=37";
-import { getSource } from "./source.js?v=37";
+import { DEMO, getBoutiques, getSlots, createBooking, moscowToday } from "./booking-api.js?v=38";
+import { reachGoal, goalSent } from "./metrika.js?v=38";
+import { getSource } from "./source.js?v=38";
 
 const WEEKDAYS = ["вс", "пн", "вт", "ср", "чт", "пт", "сб"];
 const MONTHS = [

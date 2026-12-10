@@ -425,6 +425,7 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
 /* ---------- обложка ---------- */
 
 .hero {
+  --hero-media-h: clamp(310px, 46svh, 390px);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -447,7 +448,7 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
 .hero__media {
   position: relative;
   width: 100%;
-  height: clamp(310px, 46svh, 390px);
+  height: var(--hero-media-h);
   flex-shrink: 0;
   overflow: hidden;
 }
@@ -612,6 +613,128 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
   }
   to {
     transform: translateY(100%);
+  }
+}
+
+/* ---------- бегущая строка акции на обложке ---------- */
+
+/* На телефоне и планшете строка лежит на нижнем крае видео (выше — лица моделей) и привязана
+   нижней границей: статичный текст в две строки растёт вверх, не наезжая на заголовок.
+   Лента — 10 одинаковых фраз, сдвиг ровно на половину даёт цикл без шва. */
+.hero-promo {
+  --promo-h: 38px;
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--hero-media-h) - 40px);
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  min-height: var(--promo-h);
+  padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  overflow: hidden;
+  border-top: 1px solid rgba(196, 162, 110, 0.28);
+  border-bottom: 1px solid rgba(196, 162, 110, 0.28);
+  background: rgba(24, 24, 26, 0.46);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: rgba(242, 237, 228, 0.9);
+  font: 500 11px/1 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  transform: translateY(-100%);
+  animation: promo-in 1.6s var(--ease) 1.2s both;
+}
+
+.hero-promo:focus {
+  outline: none;
+}
+
+.hero-promo:focus-visible {
+  -webkit-mask-image: none;
+  mask-image: none;
+  outline: 1px solid var(--brass);
+  outline-offset: -4px;
+}
+
+.hero-promo__track {
+  display: flex;
+  flex: none;
+  animation: promo-marquee 100s linear infinite;
+  will-change: transform;
+}
+
+.hero-promo:hover .hero-promo__track,
+.hero-promo:focus .hero-promo__track {
+  animation-play-state: paused;
+}
+
+.hero-promo__item {
+  flex: none;
+  margin: 0;
+}
+
+.hero-promo__item::after {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin: 0 3em;
+  border: 1px solid var(--brass);
+  vertical-align: 0.2em;
+  transform: rotate(45deg);
+}
+
+.hero-promo__item em {
+  margin-right: 0.08em;
+  color: var(--brass-light);
+  font-weight: 600;
+}
+
+.hero-promo__item span {
+  margin: 0 0.5em;
+  color: var(--brass);
+}
+
+@keyframes promo-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes promo-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-promo {
+    justify-content: center;
+    padding: 10px max(var(--gutter), env(safe-area-inset-right)) 10px max(var(--gutter), env(safe-area-inset-left));
+    line-height: 1.6;
+    text-align: center;
+    white-space: normal;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .hero-promo__track {
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+  }
+
+  .hero-promo__item {
+    flex: 0 1 auto;
+  }
+
+  .hero-promo__item[aria-hidden="true"],
+  .hero-promo__item::after {
+    display: none;
   }
 }
 
@@ -2755,6 +2878,18 @@ body.modal-open .cookie-banner {
   .hero[data-hero-mode="video"] .hero__media::after {
     display: block;
     background: linear-gradient(to bottom, rgba(40, 40, 43, 0.82) 0%, rgba(40, 40, 43, 0.32) 15%, rgba(40, 40, 43, 0) 28%);
+  }
+
+  .hero-promo {
+    --promo-h: 40px;
+    top: calc(var(--header-h) + 1px);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    transform: none;
+  }
+
+  .hero-promo__track {
+    animation-duration: 110s;
   }
 
   .about,

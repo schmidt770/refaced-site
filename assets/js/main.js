@@ -1,5 +1,5 @@
-import { mountBooking, selectBoutique, setFitting } from "./booking.js?v=37";
-import { reachGoal, viewProduct } from "./metrika.js?v=37";
+import { mountBooking, selectBoutique, setFitting } from "./booking.js?v=38";
+import { reachGoal, viewProduct } from "./metrika.js?v=38";
 
 const priceFormat = new Intl.NumberFormat("ru-RU");
 
@@ -254,7 +254,7 @@ function productHtml(product, order) {
     .map((b) => `<span class="product__badge">${escapeHtml(BOUTIQUE_NAMES[b] || b)}</span>`)
     .join("");
   const mediaInner = product.photo
-    ? `<img src="${escapeHtml(product.photo)}?v=11" alt="${escapeHtml(product.title)}" loading="lazy" />`
+    ? `<img src="${escapeHtml(product.photo)}?v=12" alt="${escapeHtml(product.title)}" loading="lazy" />`
     : fallbackSvgHtml(product);
 
   return `
@@ -306,7 +306,7 @@ async function initCatalog() {
   const byFamily = new Map();
 
   try {
-    const response = await fetch("assets/data/catalog.json?v=14");
+    const response = await fetch("assets/data/catalog.json?v=15");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     products = (await response.json()).products || [];
   } catch (error) {
@@ -736,7 +736,7 @@ async function initCatalog() {
     ].filter(([, val]) => val && String(val).trim() !== "");
 
     const mediaHtml = product.photo
-      ? `<img src="${escapeHtml(product.photo)}?v=11" alt="${escapeHtml(product.title)}" />`
+      ? `<img src="${escapeHtml(product.photo)}?v=12" alt="${escapeHtml(product.title)}" />`
       : fallbackSvgHtml(product);
 
     modalBody.innerHTML = `
