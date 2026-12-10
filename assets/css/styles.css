@@ -456,9 +456,20 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
   min-height: calc(100svh - var(--promo-h));
 }
 
-/* На телефоне постер на всю ширину: высота слота одна и для баннера, и для видео, чтобы кадр не прыгал. */
+/* На телефоне слот один для баннера и видео. Баннер — ровно 16:9 под шапкой, целиком, как на макете. */
 @media (max-width: 1079px) {
   .promo-on .hero__media {
+    aspect-ratio: auto;
+    height: calc(var(--header-h) + 56.25vw);
+  }
+
+  .hero[data-hero-mode="sale"] .hero__media {
+    background: #470101;
+  }
+
+  .hero__media-item--sale {
+    top: var(--header-h);
+    bottom: 0;
     height: auto;
   }
 
@@ -482,7 +493,7 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
   background:
     linear-gradient(rgba(243, 220, 176, 0.32), rgba(243, 220, 176, 0.32)) 0 5px / 100% 1px no-repeat,
     linear-gradient(rgba(243, 220, 176, 0.32), rgba(243, 220, 176, 0.32)) 0 calc(100% - 5px) / 100% 1px no-repeat,
-    #470103;
+    #470101;
   color: #f2ede4;
   font: 500 12px/1 var(--sans);
   letter-spacing: 0.16em;
@@ -503,12 +514,12 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
 
 .promo-bar::before {
   left: 0;
-  background: linear-gradient(90deg, #470103, rgba(71, 1, 3, 0));
+  background: linear-gradient(90deg, #470101, rgba(71, 1, 1, 0));
 }
 
 .promo-bar::after {
   right: 0;
-  background: linear-gradient(270deg, #470103, rgba(71, 1, 3, 0));
+  background: linear-gradient(270deg, #470101, rgba(71, 1, 1, 0));
 }
 
 .promo-bar:focus {
@@ -708,7 +719,7 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
   position: relative;
   width: 100%;
   height: auto;
-  aspect-ratio: 764 / 860;
+  aspect-ratio: 1024 / 576;
   flex-shrink: 0;
   overflow: hidden;
 }
@@ -735,28 +746,23 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
 .hero__media-item--sale {
   object-fit: contain;
   object-position: center;
-  background: #470103;
+  background: #470101;
   -webkit-mask-image: none;
   mask-image: none;
 }
 
-.hero__sale-note {
-  position: absolute;
-  z-index: 3;
-  left: 7%;
-  right: 7%;
-  bottom: 5%;
-  margin: 0;
-  color: #fff;
-  font: 500 12px/1.35 var(--sans);
-  text-align: left;
-  pointer-events: none;
-  transition: opacity 0.65s var(--ease);
+/* Ниже шапки, на всю ширину: кадр 16:9 совпадает с макетом, буквы не уезжают под логотип. */
+@media (max-width: 1079px) {
+  .hero__media-item--sale {
+    top: var(--header-h);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+  }
 }
 
-.hero[data-hero-mode="video"] .hero__sale-note {
-  opacity: 0;
-}
 
 .hero__media::after {
   content: "";
@@ -3036,27 +3042,31 @@ body.modal-open .cookie-banner {
   }
 
   .hero[data-hero-mode="sale"] .hero__media {
-    background: #470103;
+    background: #470101;
   }
 
-  /* Постер не доходит до плашки cookie: под строкой «оправы…» остаётся бордо для сноски. */
+  /* Баннер 16:9 целиком по центру панели, как на макете: текст не обрезается и не сдвигается. */
   .hero__media-item--sale {
-    top: 0;
-    right: 0;
-    bottom: auto;
-    left: 0;
+    inset: 0;
     width: 100%;
-    height: calc(100% - 300px);
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
     -webkit-mask-image: none;
     mask-image: none;
-    object-position: center bottom;
   }
 
-  .hero__sale-note {
-    left: 11%;
-    right: 9%;
-    bottom: 328px;
-    font-size: 13px;
+  /* Мягкий переход от серой колонки к бордо, не задевая «WINTER» (буквы начинаются с 18% кадра). */
+  .hero[data-hero-mode="sale"] .hero__media::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 14%;
+    background: linear-gradient(90deg, var(--ink) 0%, rgba(38, 38, 41, 0) 100%);
+    pointer-events: none;
   }
 
   .hero__media::after {
