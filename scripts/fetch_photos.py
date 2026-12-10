@@ -10,14 +10,18 @@
      Matsuda 2809H-V2-AG-BGN и 2809H-V2-SG-BRTM-BOR, Linda Farrow LFL-1131 C10 и C15,
      Kaleos C-002 и C-004, Cazal col.001 и col.003) НИКОГДА не получают общую фотографию
      без проверки кода цвета.
-2. Двухэтапный поиск:
-   - Этап 1: Пакетная выгрузка полных каталогов (`/products.json` и `/collections/<brand>/products.json`)
+2. Источники:
+   - Пакетная выгрузка полных каталогов (`/products.json` и `/collections/<brand>/products.json`)
      с официальных сайтов брендов и крупных мультибрендовых оптик с поддержкой `variants[].sku`,
      `variants[].title` и `variants[].featured_image.src` (локальный кэш `scripts/.shopify_catalog_cache.json`).
-   - Этап 2: Точечный поиск через `/search/suggest.json` + `/products/<handle>.js` и `mykita.com`
-     для редких и архивных моделей с обязательной проверкой кода цвета.
+   - `mykita.com` (--mykita-official) строго по коду col.XXX.
+   Поиска по HTML-выдаче магазинов и подбора по словесному цвету нет.
 3. Защита от дублей по MD5:
    - Если скачанное изображение по хэшу совпадает с фото другого цвета той же модели, оно отклоняется.
+4. Реестр происхождения `scripts/photo_sources.json` (см. photo_provenance.py):
+   - перед поиском уже лежащие фото перепроверяются: файл без записи или с чужим MD5 удаляется;
+   - каждое скачанное фото записывается со страницей, картинкой и текстом-доказательством
+     в статусе pending и на сайт не попадает, пока не подтверждено вручную (approve).
 """
 
 from __future__ import annotations
@@ -37,6 +41,18 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 from PIL import Image
+
+from photo_provenance import (
+    STATUS_PENDING,
+    STATUS_REJECTED,
+    add_pending,
+    frame_path,
+    load_sources,
+    prune_unverified_frames,
+    save_sources,
+    unverified_frames,
+    verified_photo,
+)
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 FRAMES_DIR = BASE_DIR / "assets" / "img" / "frames"
@@ -174,61 +190,13 @@ MULTIBRAND_COLLECTIONS: List[Tuple[str, str, int]] = [
     ("John Dalia", "https://www.leidmann.com/collections/john-dalia", 2),
 ]
 
-RU_TO_EN_COLORS: Dict[str, List[str]] = {
-    "черный": ["black", "blk", "noir", "001", "01a", "1ab"],
-    "золотой": ["gold", "gld", "champagne", "peony gold", "yellow gold", "antique gold", "brushed gold", "gp", "ag", "bg"],
-    "золотистый": ["gold", "gld", "champagne"],
-    "серебряный": ["silver", "slv", "palladium", "ruthenium", "platinum", "chrome", "as", "pw", "bs", "sls", "pp"],
-    "черепаховый": ["tortoise", "tort", "havana", "turtle", "demi", "tokyo tortoise"],
-    "гавана": ["havana", "tortoise", "tort"],
-    "коричневый": ["brown", "brn", "espresso", "coffee", "caramel", "cognac", "tan", "whiskey", "toffee", "chestnut", "brm"],
-    "кофейный": ["coffee", "brown", "espresso", "mocha"],
-    "серый": ["grey", "gray", "gry", "smoke", "graphite", "gunmetal", "gun", "pewter", "slate", "ash", "storm"],
-    "графитный": ["graphite", "gunmetal", "dark grey", "anthracite", "ruthenium"],
-    "синий": ["blue", "navy", "indigo", "cobalt", "denim", "ocean", "marine", "azure"],
-    "голубой": ["light blue", "sky", "azure", "blue", "ice", "aqua"],
-    "бирюзовый": ["turquoise", "aqua", "teal", "mint", "cyan", "green"],
-    "зеленый": ["green", "grn", "olive", "sage", "khaki", "emerald", "forest", "bottle green", "bgn", "menta"],
-    "хаки": ["khaki", "olive", "green", "moss", "military"],
-    "оливковый": ["olive", "khaki", "sage", "green"],
-    "розовый": ["pink", "rose", "blush", "peach", "coral", "fuchsia"],
-    "розовое золото": ["rose gold", "rg", "peony gold", "copper"],
-    "красный": ["red", "burgundy", "crimson", "bordeaux", "wine", "cherry", "scarlet", "bor"],
-    "бордовый": ["burgundy", "bordeaux", "wine", "maroon", "bor"],
-    "желтый": ["yellow", "amber", "honey", "ochre", "mustard", "citrine", "blonde"],
-    "оранжевый": ["orange", "mandarin", "mandarino", "amber", "terracotta", "coral"],
-    "фиолетовый": ["purple", "violet", "plum", "lavender", "lilac", "amethyst"],
-    "сиреневый": ["lilac", "lavender", "violet", "purple", "mauve"],
-    "белый": ["white", "ivory", "milk", "cream", "bone", "chalk"],
-    "молочный": ["milk", "cream", "ivory", "bone", "off-white"],
-    "бежевый": ["beige", "nude", "sand", "taupe", "champagne", "ecru", "stone"],
-    "шампань": ["champagne", "beige", "crystal", "gold", "glb"],
-    "прозрачный": ["clear", "crystal", "transparent", "trans", "ice"],
-    "бронзовый": ["bronze", "antique gold", "copper", "brown", "ag", "brm"],
-    "античный": ["antique", "ag", "as"],
-}
-
-
 def norm_alnum(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", (s or "").lower())
 
 
-def english_color_keywords(color_ru: str) -> List[str]:
-    kws: List[str] = []
-    for part in re.split(r"[,/;]+", (color_ru or "").lower()):
-        part = part.strip()
-        if not part:
-            continue
-        for ru_k, en_list in RU_TO_EN_COLORS.items():
-            if ru_k in part:
-                for e in en_list:
-                    if e not in kws:
-                        kws.append(e)
-    return kws
-
-
 def fetch_collection_entries(task: Tuple[str, str, int, bool]) -> List[Dict[str, Any]]:
     brand, base_url, max_pages, is_root = task
+    origin = "{0.scheme}://{0.netloc}".format(urllib.parse.urlparse(base_url))
     records: List[Dict[str, Any]] = []
     for page in range(1, max_pages + 1):
         url = f"{base_url}/products.json?limit=250&page={page}"
@@ -259,6 +227,7 @@ def fetch_collection_entries(task: Tuple[str, str, int, bool]) -> List[Dict[str,
             p_tags = " ".join(p.get("tags") or []) if isinstance(p.get("tags"), list) else str(p.get("tags") or "")
             p_imgs = [im.get("src") for im in (p.get("images") or []) if isinstance(im, dict) and im.get("src")]
             default_img = p_imgs[0] if p_imgs else ""
+            page_url = f"{origin}/products/{p_handle}"
 
             variants = p.get("variants") or []
             if not variants and default_img:
@@ -266,6 +235,7 @@ def fetch_collection_entries(task: Tuple[str, str, int, bool]) -> List[Dict[str,
                     {
                         "brand": brand,
                         "source": base_url,
+                        "page": page_url,
                         "title": p_title,
                         "handle": p_handle,
                         "vendor": p_vendor,
@@ -284,6 +254,8 @@ def fetch_collection_entries(task: Tuple[str, str, int, bool]) -> List[Dict[str,
                 isinstance(v.get("featured_image"), dict) and v["featured_image"].get("src")
                 for v in variants
             )
+            # Общая картинка товара с несколькими вариантами может показывать другой цвет — помечаем для проверки
+            img_is_per_variant = any_var_has_img or len(variants) == 1
             for v in variants:
                 v_sku = str(v.get("sku") or "").strip()
                 v_title = str(v.get("title") or "").strip()
@@ -297,6 +269,7 @@ def fetch_collection_entries(task: Tuple[str, str, int, bool]) -> List[Dict[str,
                     {
                         "brand": brand,
                         "source": base_url,
+                        "page": f"{page_url}?variant={v['id']}" if any_var_has_img and v.get("id") and len(variants) > 1 else page_url,
                         "title": p_title,
                         "handle": p_handle,
                         "vendor": p_vendor,
@@ -305,6 +278,7 @@ def fetch_collection_entries(task: Tuple[str, str, int, bool]) -> List[Dict[str,
                         "var_title": v_title,
                         "img": img_url,
                         "multi_variant": any_var_has_img,
+                        "shared_img": not img_is_per_variant,
                     }
                 )
         if len(prods) < 250:
@@ -505,17 +479,25 @@ def is_valid_brand_record(brand: str, r: Dict[str, Any]) -> bool:
     return True
 
 
-def match_record_for_item(item: Dict[str, Any], records: List[Dict[str, Any]]) -> Optional[str]:
+def record_page(r: Dict[str, Any]) -> str:
+    """URL страницы товара для реестра происхождения (у старых записей кэша поля page нет)."""
+    if r.get("page"):
+        return str(r["page"])
+    if not r.get("handle") or not r.get("source"):
+        return ""
+    return "{0.scheme}://{0.netloc}/products/{1}".format(urllib.parse.urlparse(str(r["source"])), r["handle"])
+
+
+def match_record_for_item(item: Dict[str, Any], records: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     """
-    Ищет 100% точное совпадение БРЕНДА, МОДЕЛИ И КОДА ЦВЕТА/ЛИНЗЫ в записях для данного бренда.
-    Никаких угадываний по словесному цвету при наличии артикула цвета и никаких частичных кодов.
+    Ищет 100% точное совпадение БРЕНДА, МОДЕЛИ И КОДА ЦВЕТА/ЛИНЗЫ в записях для данного бренда
+    и возвращает найденную запись (страница + картинка + текст-доказательство).
+    Никаких угадываний по словесному цвету и никаких частичных кодов.
     """
     brand = item["brand"].strip()
     b_low = brand.lower()
     model = item["model"].strip()
     m_up = model.upper()
-    color_ru = item.get("color", "")
-    en_colors = english_color_keywords(color_ru)
 
     valid_records = [r for r in records if is_valid_brand_record(brand, r)]
     if not valid_records:
@@ -531,15 +513,7 @@ def match_record_for_item(item: Dict[str, Any], records: List[Dict[str, Any]]) -
             code7 = m_sku.group(1)
             for r in valid_records:
                 if code7 in r["var_sku"] or code7 in r["handle"] or code7 in r["title"]:
-                    return r["img"]
-            return None
-        # Если 7-значного кода нет в названии модели (например, BANDWAGON, OUTTA LOVE), требуем точное имя модели + английский цвет
-        base_name = re.sub(r"\b\d+\b", "", m_up).strip().lower()
-        if len(base_name) >= 4 and en_colors:
-            for r in valid_records:
-                t_low = r["title"].lower()
-                if has_token(t_low, base_name) and any(has_token(t_low + " " + r["var_title"].lower(), c) for c in en_colors):
-                    return r["img"]
+                    return r
         return None
 
     # 2. Kaleos Eyehunters: "Unwin Big C-002" -> точное имя модели + SKU кончается на 2-значный код цвета ("02") или "c-002"
@@ -558,7 +532,7 @@ def match_record_for_item(item: Dict[str, Any], records: List[Dict[str, Any]]) -
                     if not t_low.startswith(m_name) or (len(t_low) > len(m_name) and t_low[len(m_name)].isalnum()):
                         continue
                     if (re.fullmatch(r"[a-z]\d{6}", sku_low) and sku_low.endswith(c_2d)) or has_token(rec_blob(r), c_code):
-                        return r["img"]
+                        return r
         return None
 
     # 3. RETROSUPERFUTURE: строго 3-символьный код варианта ("B3L Amata Black" -> var_sku == "B3L")
@@ -568,7 +542,7 @@ def match_record_for_item(item: Dict[str, Any], records: List[Dict[str, Any]]) -
             code3 = m_rsf.group(1).lower()
             for r in valid_records:
                 if r["var_sku"].strip().lower() == code3 or has_token(r["var_sku"].lower(), code3):
-                    return r["img"]
+                    return r
         return None
 
     # 4. Matsuda: "2809H-V2-AG-BGN", "M3169 SG AG", "M3123 SG RTM-MBK,55"
@@ -600,7 +574,7 @@ def match_record_for_item(item: Dict[str, Any], records: List[Dict[str, Any]]) -
             if is_rx and "sg" in blob and "rx" not in blob and "optical" not in blob:
                 continue
             if all(has_token(blob, tok) for tok in rest_tokens):
-                return r["img"]
+                return r
         return None
 
     # 5. Cazal: "Mod. 889 col. 002", "Mod. 757/3 col.002", "Mod. 683/3 col.003"
@@ -618,7 +592,7 @@ def match_record_for_item(item: Dict[str, Any], records: List[Dict[str, Any]]) -
                 if (has_token(t_blob, mod_num) or has_token(t_blob, f"0{mod_num}")) and (
                     has_token(v_blob, col_num) or f"{mod_num}{col_num}" in norm_alnum(v_blob)
                 ):
-                    return r["img"]
+                    return r
         return None
 
     # 6. Linda Farrow: "LFL-1131 C10", "LFL-1455 C01", "Vandergoot C2", "Kostich C4"
@@ -640,7 +614,7 @@ def match_record_for_item(item: Dict[str, Any], records: List[Dict[str, Any]]) -
                     or f"{base_part}c{c_num}" in sku_norm
                     or f"{base_part}c0{c_num}" in sku_norm
                 ):
-                    return r["img"]
+                    return r
         return None
 
     # 7. AHLEM: "Paris 02 Ruthenium", "Turbigo Peony Gold/Peach", "Bagnolet Champagne"
@@ -662,7 +636,7 @@ def match_record_for_item(item: Dict[str, Any], records: List[Dict[str, Any]]) -
             t_low = strip_accents(r["title"].lower())
             v_low = strip_accents(f"{r['var_title']} {r['title']}".lower())
             if has_token(t_low, m_name) and all(has_token(v_low, w) for w in color_words[:2]):
-                return r["img"]
+                return r
         return None
 
     # 8. Eyepetizer: "Colonial C.1-OP-26", "Odaiba C.1-65", "Odaiba C.6-OP-63" -> строго полный код C.1-65!
@@ -680,7 +654,7 @@ def match_record_for_item(item: Dict[str, Any], records: List[Dict[str, Any]]) -
                     or f"c {c_full}" in blob
                     or c_norm in norm_alnum(blob)
                 ):
-                    return r["img"]
+                    return r
         return None
 
     # 9. John Dalia: "Jared C107", "Jared C301", "Eddie C107"
@@ -691,7 +665,7 @@ def match_record_for_item(item: Dict[str, Any], records: List[Dict[str, Any]]) -
             for r in valid_records:
                 blob = rec_blob(r)
                 if has_token(blob, m_name) and has_token(blob, c_code):
-                    return r["img"]
+                    return r
         return None
 
     # 10. Cutler and Gross: "CGOP 1405-47-02", "CGSN 1396-52-02", "CGOP 1394-55-13", "GFSN 003-53-T5"
@@ -708,7 +682,7 @@ def match_record_for_item(item: Dict[str, Any], records: List[Dict[str, Any]]) -
                 if pref_cg and pref_cg.endswith("op") and ("sn-" in v_str or "sunglasses" in v_str):
                     continue
                 if re.search(r"\b0*" + re.escape(mod4) + r"[-\s]+\d{2}[-\s]+" + re.escape(col2) + r"\b", v_str):
-                    return r["img"]
+                    return r
         return None
 
     # 11. Kuboraum: "H80 SG RH", "H80 SG SI", "E21 BM", "P2 BS"
@@ -720,7 +694,7 @@ def match_record_for_item(item: Dict[str, Any], records: List[Dict[str, Any]]) -
             for r in valid_records:
                 blob = rec_blob(r)
                 if has_token(blob, mod_tok) and col_toks and all(has_token(blob, c) for c in col_toks[:2]):
-                    return r["img"]
+                    return r
         return None
 
     # 11b. Dita: "DTX506-50-02 RGD", "MACH EIGHT DTS400-A-02", "METAMAT DTS526-59-02 RGD"
@@ -735,7 +709,7 @@ def match_record_for_item(item: Dict[str, Any], records: List[Dict[str, Any]]) -
             for r in valid_records:
                 v_blob = f"{r['var_sku']} {r['handle']} {r['title']}".lower()
                 if base_d in norm_alnum(v_blob) and col_d and has_token(v_blob, col_d):
-                    return r["img"]
+                    return r
         return None
 
     # 11c. Leisure Society: "LEpine 12K Silver", "Meursault 12K WHT GOLD"
@@ -749,9 +723,9 @@ def match_record_for_item(item: Dict[str, Any], records: List[Dict[str, Any]]) -
                 v_blob = strip_accents(f"{r['var_title']} {r['var_sku']}".lower())
                 if m_name in t_norm:
                     if "12K" in rest_up and "SILVER" in rest_up and "12k" in v_blob and ("silver" in v_blob or "slv" in v_blob):
-                        return r["img"]
+                        return r
                     if "12K" in rest_up and "WHT" in rest_up and "12k" in v_blob and ("white gold" in v_blob or "whtgld" in v_blob):
-                        return r["img"]
+                        return r
         return None
 
     # 11d. Masunaga: "Orchid 41", "Empire 1 35", "Chord A 41", "GMS109 13"
@@ -761,7 +735,7 @@ def match_record_for_item(item: Dict[str, Any], records: List[Dict[str, Any]]) -
             for r in valid_records:
                 blob = rec_blob(r)
                 if all(has_token(blob, p) for p in parts):
-                    return r["img"]
+                    return r
         return None
 
     # 12. MYKITA: "CANYON, col.301", "CANYON, col.325", "Edison col. 255", "Reeves col.712" -> строго по коду col.XXX!
@@ -784,7 +758,7 @@ def match_record_for_item(item: Dict[str, Any], records: List[Dict[str, Any]]) -
                     or f"{norm_alnum(m_clean)}{col_padded}" in sku_norm
                     or f"{norm_alnum(m_clean)}c{col_padded}" in sku_norm
                 ):
-                    return r["img"]
+                    return r
         return None
 
     # 13. Cartier / Gucci / Saint Laurent / Tom Ford / Celine / Balenciaga / Montblanc / Max Mara / Tod's / ZILLI / Dior
@@ -828,7 +802,7 @@ def match_record_for_item(item: Dict[str, Any], records: List[Dict[str, Any]]) -
             blob_norm = norm_alnum(blob)
             if any(mc in blob_norm for mc in mod_codes):
                 if has_token(blob, col_code) or any(f"{mc}{norm_alnum(col_code)}" in blob_norm for mc in mod_codes):
-                    return r["img"]
+                    return r
         return None
 
     # 14. Prada & Miu Miu: "SPR C53 1BC-70B", "VPR A55 1AB-1O1", "SMU 54Y 1BC-10F"
@@ -864,7 +838,7 @@ def match_record_for_item(item: Dict[str, Any], records: List[Dict[str, Any]]) -
                     continue
                 if any(a in blob_norm or f"pr{code}" in blob_norm or f"mu{code}" in blob_norm for a in aliases):
                     if any(fc in blob or fc.replace("-", "") in blob_norm for fc in full_cols):
-                        return r["img"]
+                        return r
         return None
 
     # 15. Ray-Ban: "RB 3929 002/81", "RB 0316-S 6826/J5", "RB3447 col.919648 53", "RB2132 col.902-58 58"
@@ -885,17 +859,17 @@ def match_record_for_item(item: Dict[str, Any], records: List[Dict[str, Any]]) -
                     # чтобы размер оправы "902 58" (58мм) после склейки norm_alnum не превращался в "90258"
                     if col_lens.isdigit():
                         if f"{col_main}/{col_lens}" in blob or f"{col_main}-{col_lens}" in blob:
-                            return r["img"]
+                            return r
                     else:
                         if (
                             f"{col_main}/{col_lens}" in blob
                             or f"{col_main}-{col_lens}" in blob
                             or f"{col_main}{col_lens}" in blob_norm
                         ):
-                            return r["img"]
+                            return r
                 else:
                     if has_token(blob, col_main) or col_main in blob_norm:
-                        return r["img"]
+                        return r
         return None
 
     # 16. Gotti: "AMALIA GLB-PL", "DAGLEY GLT", "DABBIS GSB", "LANCE BLKM" -> строго весь код цвета!
@@ -910,7 +884,7 @@ def match_record_for_item(item: Dict[str, Any], records: List[Dict[str, Any]]) -
                     # Дополнительно проверяем, что после c_full в SKU нет дефиса с другим под-кодом (чтобы GLB не матчил GLB-PL, а BLKM — BLKM-GRA)
                     if "-" not in c_full and re.search(r"\b" + re.escape(c_full) + r"-[a-z0-9]+", blob):
                         continue
-                    return r["img"]
+                    return r
         return None
 
     # 17. Ic! Berlin: "Rast Large Gun Metal", "Basti S. Marine Blue RX-Clear", "Aurelie Bronze"
@@ -944,7 +918,7 @@ def match_record_for_item(item: Dict[str, Any], records: List[Dict[str, Any]]) -
                             ct0 = color_tokens[0]
                             if re.search(r"[a-z]+[-\s/]+" + re.escape(ct0) + r"|" + re.escape(ct0) + r"[-\s/]+(?:gold|silver|gun|teak|blue|green|red|orange|brown|pearl)", r["var_title"].lower()):
                                 continue
-                        return r["img"]
+                        return r
         return None
 
     if b_low == "haffmans & neumeister":
@@ -956,7 +930,7 @@ def match_record_for_item(item: Dict[str, Any], records: List[Dict[str, Any]]) -
                 t_low = r["title"].lower()
                 v_low = f"{r['var_title']} {r['var_sku']}".lower()
                 if has_token(t_low, m_name) and has_token(v_low, c_code):
-                    return r["img"]
+                    return r
         return None
 
     if b_low == "lunor":
@@ -970,7 +944,7 @@ def match_record_for_item(item: Dict[str, Any], records: List[Dict[str, Any]]) -
                 for r in valid_records:
                     blob = rec_blob(r)
                     if has_token(blob, mod_num) and has_token(blob, tail_col):
-                        return r["img"]
+                        return r
         return None
 
     if b_low == "paul smith":
@@ -990,7 +964,7 @@ def match_record_for_item(item: Dict[str, Any], records: List[Dict[str, Any]]) -
                 if ver == "v1" and "v2" in blob and "v1" not in blob:
                     continue
                 if has_token(blob, c_code) or has_token(blob, c_code.lstrip("0") or "0"):
-                    return r["img"]
+                    return r
         return None
 
     if b_low in ("silhouette", "andy wolf", "prodesign", "blackfin"):
@@ -1008,7 +982,7 @@ def match_record_for_item(item: Dict[str, Any], records: List[Dict[str, Any]]) -
                 for r in valid_records:
                     blob = rec_blob(r)
                     if all(has_token(blob, mt) for mt in mod_toks) and has_token(blob, c_code):
-                        return r["img"]
+                        return r
         else:
             clean_m = re.sub(r"\s+\d{2}/\d{2}$", "", m_up).strip()
             parts = [p for p in re.split(r"[\s._-]+", clean_m) if p]
@@ -1018,7 +992,7 @@ def match_record_for_item(item: Dict[str, Any], records: List[Dict[str, Any]]) -
                 for r in valid_records:
                     blob = rec_blob(r)
                     if has_token(blob, main_mod) and has_token(blob, c_code):
-                        return r["img"]
+                        return r
         return None
 
     if b_low == "oakley":
@@ -1030,7 +1004,7 @@ def match_record_for_item(item: Dict[str, Any], records: List[Dict[str, Any]]) -
                 blob = rec_blob(r)
                 blob_norm = norm_alnum(blob)
                 if has_token(blob, mod_code) and (has_token(blob, col4) or f"{mod_code}{col4}" in blob_norm):
-                    return r["img"]
+                    return r
         return None
 
     if b_low == "polaroid":
@@ -1040,338 +1014,14 @@ def match_record_for_item(item: Dict[str, Any], records: List[Dict[str, Any]]) -
             for r in valid_records:
                 blob = rec_blob(r)
                 if has_token(blob, mod_code) and has_token(blob, col3):
-                    return r["img"]
+                    return r
         return None
 
     return None
 
 
-SKIP_HTML_SEARCH_BRANDS = {
-    "refaced",
-    "avo",
-    "eyerepublic",
-    "фиксики",
-    "bosara",
-    "spine",
-    "brevno",
-    "dakota smith",
-    "inface",
-    "swissflex",
-    "trama",
-    "plus eyewear",
-    "avalanche",
-    "r.g.b",
-    "marcolin (винтаж)",
-    "silhouette (винтаж)",
-    "lespecs",
-    "gast",
-    "davidoff",
-    "hackett london bespoke",
-    "orgreen",
-    "kreuzbergkinder",
-    "versace",
-    "tavat",
-    "karen walker",
-    "retrosuperfuture",
-}
-
-
-def build_base_search_query(brand: str, model: str) -> Tuple[str, str]:
-    """Возвращает (короткий код модели для поиска, запрос с брендом)."""
-    b = brand.strip().lower()
-    m = model.strip()
-    if b == "lespecs":
-        base = re.sub(r"\b\d{6,8}\b", "", m).strip()
-        return base, f"Le Specs {base}"
-    if "kaleos" in b:
-        base = re.sub(r"\s+C-?0*\d+.*$", "", m, flags=re.I).strip()
-        return base, f"Kaleos {base}"
-    if b == "mykita":
-        base = re.sub(r",?\s*(?:col\.?|c\.)\s*[a-z0-9]+.*$", "", m, flags=re.I).strip()
-        return base, f"Mykita {base}"
-    if b in ("gucci", "saint laurent", "tom ford", "celine", "balenciaga", "montblanc", "max mara", "tod's", "zilli", "dior"):
-        m_t = re.sub(r"\s+(?:\d{2}(?:/\d{2})?|[SML])$", "", m).strip()
-        parts = m_t.split()
-        base = " ".join(parts[:-1]) if len(parts) >= 2 else m_t
-        if b == "gucci":
-            m_gg = re.search(r"(GG\s*\d{4}[SO]?)", base.upper())
-            if m_gg:
-                base = m_gg.group(1).replace(" ", "")
-        elif b == "saint laurent":
-            m_sl = re.search(r"(SL\s*[A-Z]?\d{2,4}[A-Z]?)", base.upper())
-            if m_sl:
-                base = m_sl.group(1)
-        elif b == "tom ford":
-            m_tf = re.search(r"(?:TF|FT)\s*0*(\d{3,4})", base.upper())
-            if m_tf:
-                base = f"TF{m_tf.group(1)}"
-        elif b == "celine":
-            m_cl = re.search(r"(CL\s*\d{4,5}[A-Z]*)", base.upper())
-            if m_cl:
-                base = m_cl.group(1).replace(" ", "")
-        return base, f"{brand} {base}"
-    if b in ("prada", "miu miu"):
-        m_pm = re.match(r"^([SV]?(?:PR|MU))\s*([A-Z0-9]{2,4})", m.upper())
-        if m_pm:
-            code2 = m_pm.group(2)
-            short_prefix = "PR" if b == "prada" else "MU"
-            raw_code = f"{short_prefix} {code2}"
-            return raw_code, f"{brand} {raw_code}"
-    if b == "ray-ban":
-        m_rb = re.match(r"^RB\s*0*(\d{3,4}[A-Z]?)(-?S)?", m.upper())
-        if m_rb:
-            s_flag = "S" if m_rb.group(2) else ""
-            code = f"RB {m_rb.group(1)}{s_flag}"
-            return code, f"Ray-Ban {code}"
-    if b == "cazal":
-        m_cz = re.search(r"(?:MOD\.?\s*)?(\d{3,4})", m.upper())
-        base = m_cz.group(1) if m_cz else m.split()[0]
-        return base, f"Cazal {base}"
-    if b == "silhouette":
-        m_s = re.search(r"\b([A-Z]?\d{3,4})\b", m.upper())
-        base = m_s.group(1) if m_s else m.split()[0]
-        return base, f"Silhouette {base}"
-    if b == "blackfin":
-        m_bf = re.search(r"BF\d{3,4}\s+([A-Z0-9-]+)", m.upper())
-        base = m_bf.group(1) if m_bf else m.split()[0]
-        return base, f"Blackfin {base}"
-    if b == "lunor":
-        m_l = re.search(r"Mod\.?\s*(\d{2,4})", m, flags=re.I)
-        base = m_l.group(1) if m_l else m.split()[0]
-        return base, f"Lunor {base}"
-    base = m.split()[0]
-    return base, f"{brand} {base}"
-
-
-def extract_variants_from_shopify_product_html(html: str, brand: str, store_url: str, expected_handle: str) -> List[Dict[str, Any]]:
-    records: List[Dict[str, Any]] = []
-    title_m = re.search(r"<title>([^<]+)</title>", html, flags=re.I)
-    page_title = title_m.group(1).split("|")[0].split("–")[0].strip() if title_m else expected_handle
-
-    # 1. Скрипты <script type="application/json"> с объектом товара (FashionEyewear и др.)
-    for m in re.finditer(r'<script[^>]*type="application/json"[^>]*>([\s\S]*?)</script>', html):
-        txt = m.group(1).strip()
-        if '"variants"' not in txt or '"handle"' not in txt:
-            continue
-        try:
-            obj = json.loads(txt)
-            if not isinstance(obj, dict) or "variants" not in obj:
-                continue
-            p_title = str(obj.get("title") or page_title)
-            p_handle = str(obj.get("handle") or expected_handle)
-            for v in obj.get("variants") or []:
-                if not isinstance(v, dict):
-                    continue
-                f_img = ""
-                if isinstance(v.get("featured_image"), dict):
-                    f_img = str(v["featured_image"].get("src") or "")
-                if f_img:
-                    if f_img.startswith("//"):
-                        f_img = "https:" + f_img
-                    records.append(
-                        {
-                            "brand": brand,
-                            "source": store_url,
-                            "title": p_title,
-                            "handle": p_handle,
-                            "vendor": brand,
-                            "tags": "",
-                            "var_sku": str(v.get("sku") or ""),
-                            "var_title": str(v.get("title") or ""),
-                            "img": f_img,
-                            "multi_variant": True,
-                        }
-                    )
-        except Exception:
-            pass
-
-    # 2. Встроенный массив вариантов Web Pixels (только если SKU/картинка подтверждают принадлежность к expected_handle, без блока рекомендаций!)
-    pat = r'\{"id":"?\d+"?,"image":\{"src":"([^"]+)"\},"price":\{[^}]+\},"sku":"([^"]*)"\s*,"title":"([^"]*)"'
-    for raw_img, raw_sku, raw_vtitle in re.findall(pat, html):
-        img = raw_img.replace("\\/", "/").strip()
-        if img.startswith("//"):
-            img = "https:" + img
-        sku = raw_sku.replace("\\/", "/").strip()
-        vtitle = raw_vtitle.replace("\\/", "/").strip()
-        if img:
-            rec = {
-                "brand": brand,
-                "source": store_url,
-                "title": page_title,
-                "handle": expected_handle,
-                "vendor": brand,
-                "tags": "",
-                "var_sku": sku,
-                "var_title": vtitle,
-                "img": img,
-                "multi_variant": True,
-            }
-            if is_valid_brand_record(brand, rec):
-                records.append(rec)
-    return records
-
-
-def search_html_stores_for_query(brand: str, short_q: str, full_q: str) -> List[Dict[str, Any]]:
-    b_low = brand.lower()
-    recs: List[Dict[str, Any]] = []
-
-    # A. Visiofactory (отлично для Gucci, Ray-Ban, Oakley, Cazal, Saint Laurent, Polaroid)
-    if b_low in ("gucci", "ray-ban", "oakley", "cazal", "saint laurent", "polaroid", "tom ford", "prada", "miu miu"):
-        vf_url = f"https://www.visiofactory.com/en/recherche?controller=search&s={urllib.parse.quote(short_q)}"
-        try:
-            req = urllib.request.Request(vf_url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=10, context=SSL_CTX) as resp:
-                html = resp.read().decode("utf-8", errors="ignore")
-            for src, alt in re.findall(
-                r'src="(https://cdn\d*\.visiofactory\.com/\d+-thickbox/[^"]+\.jpg)"\s+alt="([^"]+)"',
-                html,
-            ):
-                recs.append(
-                    {
-                        "brand": brand,
-                        "source": "https://www.visiofactory.com",
-                        "title": alt.strip(),
-                        "handle": norm_alnum(alt),
-                        "vendor": brand,
-                        "tags": "",
-                        "var_sku": alt.strip(),
-                        "var_title": alt.strip(),
-                        "img": src,
-                        "multi_variant": False,
-                    }
-                )
-        except Exception:
-            pass
-
-    # A2. Pretavoir HTML search (внутри HTML встроен JSON массив результатов по всему каталогу 74,000+ товаров)
-    if b_low in ("gucci", "saint laurent", "prada", "miu miu", "ray-ban", "tom ford", "dior", "celine", "montblanc", "max mara", "oakley", "polaroid", "cazal", "cutler and gross", "linda farrow", "dita", "silhouette", "balenciaga", "cartier"):
-        pr_url = f"https://pretavoir.co.uk/search?q={urllib.parse.quote(short_q)}&type=product"
-        try:
-            req = urllib.request.Request(pr_url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=10, context=SSL_CTX) as resp:
-                html = resp.read().decode("utf-8", errors="ignore")
-            for p_title, p_handle, raw_img, p_vendor in re.findall(
-                r'\{"title":"([^"]+)","id":\d+,"handle":"([^"]+)","price":\d+,"image":"([^"]+)","vendor":"([^"]+)"',
-                html,
-            ):
-                img = raw_img.replace("\\/", "/").strip()
-                if img.startswith("//"):
-                    img = "https:" + img
-                img = re.sub(r"_(?:small|medium|large|compact|grande)\.", ".", img)
-                recs.append(
-                    {
-                        "brand": brand,
-                        "source": "https://pretavoir.co.uk",
-                        "title": p_title,
-                        "handle": p_handle,
-                        "vendor": p_vendor,
-                        "tags": "",
-                        "var_sku": p_title,
-                        "var_title": p_title,
-                        "img": img,
-                        "multi_variant": False,
-                    }
-                )
-        except Exception:
-            pass
-
-    # B. Paris Lunetier HTML search (карточки сразу содержат картинку и артикул цвета в URL/title)
-    if b_low in ("gucci", "saint laurent", "prada", "miu miu", "ray-ban", "tom ford", "dior", "celine", "montblanc", "balenciaga", "mykita", "cazal", "john dalia", "masunaga"):
-        pl_url = f"https://parislunetier.com/search?q={urllib.parse.quote(short_q)}&type=product"
-        try:
-            req = urllib.request.Request(pl_url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=10, context=SSL_CTX) as resp:
-                html = resp.read().decode("utf-8", errors="ignore")
-            for m in re.finditer(r'href="(/products/([^"?#]+))"', html):
-                handle = m.group(2)
-                s = max(0, m.start() - 600)
-                e = min(len(html), m.end() + 600)
-                chunk = html[s:e]
-                img_m = re.search(r'(//parislunetier\.com/cdn/shop/(?:files|products)/[^\s",]+?\.(?:jpg|png|webp))', chunk)
-                if img_m:
-                    img = "https:" + re.sub(r"_\d+x\.", "_1080x.", img_m.group(1))
-                    recs.append(
-                        {
-                            "brand": brand,
-                            "source": "https://parislunetier.com",
-                            "title": handle.replace("-", " "),
-                            "handle": handle,
-                            "vendor": brand,
-                            "tags": "",
-                            "var_sku": handle,
-                            "var_title": handle.replace("-", " "),
-                            "img": img,
-                            "multi_variant": False,
-                        }
-                    )
-        except Exception:
-            pass
-
-    # B2. GoodSeeCo HTML search (карточки содержат alt="Brand - Model (Color)" и src="//www.goodseeco.com/cdn/shop/...")
-    if b_low in ("gucci", "saint laurent", "cartier", "dita", "matsuda", "jacques marie mage", "ahlem", "kuboraum", "cutler and gross", "mykita", "tom ford", "celine", "prada", "miu miu", "gotti", "linda farrow", "leisuresociety"):
-        gs_url = f"https://www.goodseeco.com/search?q={urllib.parse.quote(short_q)}&type=product"
-        try:
-            req = urllib.request.Request(gs_url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=10, context=SSL_CTX) as resp:
-                html = resp.read().decode("utf-8", errors="ignore")
-            for m in re.finditer(r'<img[^>]+src="([^"]+cdn/shop/(?:files|products)/[^"]+)"[^>]*alt="([^"]+)"', html):
-                raw_src, alt = m.group(1), m.group(2).strip()
-                if "logo" in raw_src.lower():
-                    continue
-                img = ("https:" + raw_src if raw_src.startswith("//") else raw_src).replace("{width}", "900")
-                img = re.sub(r"_\d+x\.", "_900x.", img)
-                recs.append(
-                    {
-                        "brand": brand,
-                        "source": "https://www.goodseeco.com",
-                        "title": alt,
-                        "handle": norm_alnum(alt),
-                        "vendor": brand,
-                        "tags": "",
-                        "var_sku": alt,
-                        "var_title": alt,
-                        "img": img,
-                        "multi_variant": False,
-                    }
-                )
-        except Exception:
-            pass
-
-    # C. EuroOptica / FashionEyewear HTML search -> переход на страницу модели /products/<handle>
-    target_stores: List[str] = []
-    if b_low in ("gotti", "andy wolf", "blackfin", "silhouette", "prodesign", "paul smith", "mykita", "ic! berlin", "cazal", "anne & valentin", "masunaga", "cutler and gross", "linda farrow", "matsuda"):
-        target_stores.append("https://www.eurooptica.com")
-    if b_low in ("gucci", "saint laurent", "prada", "miu miu", "ray-ban", "tom ford", "dior", "celine", "montblanc", "max mara", "oakley", "paul smith", "gotti", "andy wolf", "silhouette"):
-        target_stores.append("https://www.fashioneyewear.com")
-
-    b_slug = re.sub(r"[^a-z0-9]+", "-", b_low).strip("-")[:4]
-    q_slug = norm_alnum(short_q)[:4]
-
-    for store in target_stores:
-        s_url = f"{store}/search?q={urllib.parse.quote(full_q)}&type=product"
-        try:
-            req = urllib.request.Request(s_url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=10, context=SSL_CTX) as resp:
-                s_html = resp.read().decode("utf-8", errors="ignore")
-            handles = list(dict.fromkeys(re.findall(r"/products/([a-z0-9-]+)", s_html)))
-            good_handles = [
-                h for h in handles
-                if h not in ("gift-card", "e-gift-card") and (b_slug in h or (q_slug and q_slug in norm_alnum(h)))
-            ][:2]
-            for h in good_handles:
-                p_url = f"{store}/products/{h}"
-                req_p = urllib.request.Request(p_url, headers={"User-Agent": UA})
-                with urllib.request.urlopen(req_p, timeout=10, context=SSL_CTX) as resp_p:
-                    p_html = resp_p.read().decode("utf-8", errors="ignore")
-                recs.extend(extract_variants_from_shopify_product_html(p_html, brand, store, h))
-        except Exception:
-            pass
-
-    return [r for r in recs if is_valid_brand_record(brand, r)]
-
-
-def search_mykita_official(item: Dict[str, Any]) -> Optional[str]:
-    """Ищет конкретный цвет модели MYKITA напрямую на mykita.com/en/search?q=<model> строго по коду col.XXX."""
+def search_mykita_official(item: Dict[str, Any]) -> Optional[Tuple[str, str, str]]:
+    """Ищет цвет модели MYKITA на mykita.com строго по коду col.XXX; возвращает (картинка, страница, alt-текст)."""
     model = item["model"].strip()
     m_clean = re.sub(r",?\s*(?:col\.?|c\.)\s*([a-z0-9]+).*$", "", model, flags=re.I).strip()
     m_col = re.search(r"(?:col\.?|c\.)\s*([a-z0-9]+)", model, flags=re.I)
@@ -1385,6 +1035,7 @@ def search_mykita_official(item: Dict[str, Any]) -> Optional[str]:
         req = urllib.request.Request(url, headers={"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=10, context=SSL_CTX) as resp:
             html = resp.read().decode("utf-8", errors="ignore")
+            page_url = resp.geturl()
     except Exception:
         return None
 
@@ -1394,7 +1045,8 @@ def search_mykita_official(item: Dict[str, Any]) -> Optional[str]:
         good_links = [lnk for lnk in links if m_slug in lnk.lower()]
         if good_links:
             try:
-                req2 = urllib.request.Request("https://mykita.com" + good_links[0], headers={"User-Agent": UA})
+                page_url = "https://mykita.com" + good_links[0]
+                req2 = urllib.request.Request(page_url, headers={"User-Agent": UA})
                 with urllib.request.urlopen(req2, timeout=10, context=SSL_CTX) as resp2:
                     html = resp2.read().decode("utf-8", errors="ignore")
             except Exception:
@@ -1414,7 +1066,8 @@ def search_mykita_official(item: Dict[str, Any]) -> Optional[str]:
             or has_token(alt_text, f"C{col_code}")
             or has_token(alt_text, f"C{col_padded}")
         ):
-            return "https:" + re.sub(r"/ri-s\d+/(?:tiny|small|bigger)/1x/", "/ri-s4/extra/1x/", img_src)
+            img = "https:" + re.sub(r"/ri-s\d+/(?:tiny|small|bigger)/1x/", "/ri-s4/extra/1x/", img_src)
+            return img, page_url, alt_text.strip()
     return None
 
 
@@ -1485,6 +1138,13 @@ EUROOPTICA_AND_EXTRA_COLLECTIONS: List[Tuple[str, str, int]] = [
     ("LeSpecs", "https://lespecs.com", 3),
 ]
 
+# Записи кэша принимаются только из перечисленных выше выгрузок (в старом кэше остались результаты
+# удалённого HTML-поиска с выдуманными страницами — они игнорируются)
+CONFIGURED_SOURCES: Set[str] = {
+    url
+    for _, url, _ in OFFICIAL_BRAND_STORES + MULTIBRAND_COLLECTIONS + PRETAVOIR_COLLECTIONS + EUROOPTICA_AND_EXTRA_COLLECTIONS
+} | {"https://mykita.com"}
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Загрузка точных фото по моделям и кодам цветов")
@@ -1492,7 +1152,6 @@ def main() -> int:
     parser.add_argument("--pretavoir", action="store_true", help="Догрузить брендовые коллекции с pretavoir.co.uk")
     parser.add_argument("--eurooptica-fix", action="store_true", help="Догрузить точные коллекции с eurooptica.com, fashioneyewear.com и lespecs")
     parser.add_argument("--mykita-official", action="store_true", help="Догрузить цвета MYKITA напрямую с mykita.com")
-    parser.add_argument("--html-search", action="store_true", help="Дополнительно опросить HTML-поиск мультибрендовых магазинов по ненайденным моделям")
     parser.add_argument("--dry-run", action="store_true", help="Только проверить количество совпадений без скачивания")
     parser.add_argument("--limit", type=int, default=0, help="Ограничить число скачиваний")
     args = parser.parse_args()
@@ -1501,10 +1160,36 @@ def main() -> int:
         print("Не найден scripts/missing_photos.json — сначала запустите sync_itigris.py")
         return 1
 
-    missing_items: List[Dict[str, Any]] = json.loads(MISSING_JSON.read_text(encoding="utf-8"))
-    print(f"Позиций в очереди на поиск фото: {len(missing_items)}", flush=True)
+    # Перепроверка уже лежащих фото: файл без записи в реестре или с чужим MD5 удаляется
+    photo_sources = load_sources()
+    FRAMES_DIR.mkdir(parents=True, exist_ok=True)
+    stray = unverified_frames(photo_sources)
+    if stray:
+        print(f"Фото без подтверждённой записи в photo_sources.json: {len(stray)}", flush=True)
+        for path in stray:
+            print(f"  {path.name}", flush=True)
+        if not args.dry_run:
+            prune_unverified_frames(photo_sources)
+            print("  удалены", flush=True)
 
-    catalog_by_brand = load_or_build_catalog_cache(force_refresh=args.refresh_cache)
+    missing_items: List[Dict[str, Any]] = json.loads(MISSING_JSON.read_text(encoding="utf-8"))
+    awaiting = {
+        it["sku"]
+        for it in missing_items
+        if photo_sources.get(it["sku"], {}).get("status") == STATUS_PENDING and frame_path(it["sku"]).is_file()
+    }
+    rejected = {it["sku"] for it in missing_items if photo_sources.get(it["sku"], {}).get("status") == STATUS_REJECTED}
+    missing_items = [it for it in missing_items if it["sku"] not in awaiting and it["sku"] not in rejected]
+    print(
+        f"Позиций в очереди на поиск фото: {len(missing_items)} "
+        f"(ждут проверки: {len(awaiting)}, отклонены вручную: {len(rejected)})",
+        flush=True,
+    )
+
+    catalog_by_brand = {
+        b: [r for r in recs if r.get("source") in CONFIGURED_SOURCES]
+        for b, recs in load_or_build_catalog_cache(force_refresh=args.refresh_cache).items()
+    }
 
     if args.eurooptica_fix:
         print(f"Загрузка {len(EUROOPTICA_AND_EXTRA_COLLECTIONS)} коллекций с EuroOptica / FashionEyewear / LeSpecs...", flush=True)
@@ -1544,18 +1229,20 @@ def main() -> int:
             recs = catalog_by_brand.get("mykita", [])
             if recs and match_record_for_item(it, recs):
                 continue
-            hi_url = search_mykita_official(it)
-            if hi_url:
+            found = search_mykita_official(it)
+            if found:
+                hi_url, page_url, alt_text = found
                 catalog_by_brand.setdefault("mykita", []).append(
                     {
                         "brand": "MYKITA",
                         "source": "https://mykita.com",
-                        "title": it["model"],
-                        "handle": norm_alnum(it["model"]),
+                        "page": page_url,
+                        "title": alt_text,
+                        "handle": norm_alnum(alt_text),
                         "vendor": "MYKITA",
                         "tags": "",
-                        "var_sku": it["model"],
-                        "var_title": it["model"],
+                        "var_sku": "",
+                        "var_title": alt_text,
                         "img": hi_url,
                         "multi_variant": False,
                     }
@@ -1566,43 +1253,7 @@ def main() -> int:
             CACHE_JSON.write_text(json.dumps(catalog_by_brand, ensure_ascii=False), encoding="utf-8")
             print(f"Найдено {added_mk} точных цветов на mykita.com", flush=True)
 
-    if args.html_search:
-        # Собираем уникальные запросы (бренд + базовая модель) для позиций, не найденных в текущем кэше
-        queries_map: Dict[Tuple[str, str], Tuple[str, str, str]] = {}
-        for item in missing_items:
-            b = item["brand"].strip()
-            b_low = b.lower()
-            if b_low in SKIP_HTML_SEARCH_BRANDS:
-                continue
-            recs = catalog_by_brand.get(b_low, [])
-            if recs and match_record_for_item(item, recs):
-                continue
-            short_q, full_q = build_base_search_query(b, item["model"])
-            if len(norm_alnum(short_q)) < 2:
-                continue
-            key = (b_low, short_q.upper())
-            if key not in queries_map:
-                queries_map[key] = (b, short_q, full_q)
-
-        q_list = list(queries_map.values())
-        print(f"Запуск HTML-поиска по {len(q_list)} уникальным моделям...", flush=True)
-
-        added_recs = 0
-        with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
-            for idx, ((b, sq, fq), new_recs) in enumerate(zip(q_list, ex.map(lambda t: search_html_stores_for_query(*t), q_list)), 1):
-                if new_recs:
-                    b_low = b.lower()
-                    catalog_by_brand.setdefault(b_low, []).extend(new_recs)
-                    added_recs += len(new_recs)
-                if idx % 40 == 0 or idx == len(q_list):
-                    print(f"  HTML-поиск [{idx}/{len(q_list)}] (+{added_recs} вариантов)", flush=True)
-
-        if added_recs > 0:
-            CACHE_JSON.write_text(json.dumps(catalog_by_brand, ensure_ascii=False), encoding="utf-8")
-            print(f"В кэш добавлено {added_recs} новых вариантов из HTML-поиска", flush=True)
-
-    # Индексируем существующие MD5 фото в папке assets/img/frames, чтобы исключить дублирование картинки между цветами
-    FRAMES_DIR.mkdir(parents=True, exist_ok=True)
+    # MD5 всех фото в папке, чтобы одна картинка не досталась двум разным цветам
     used_hashes: Set[str] = set()
     for p in FRAMES_DIR.glob("*.jpg"):
         try:
@@ -1610,15 +1261,17 @@ def main() -> int:
         except Exception:
             pass
 
-    matched_tasks: List[Tuple[Dict[str, Any], str]] = []
+    matched_tasks: List[Tuple[Dict[str, Any], Dict[str, Any]]] = []
     by_brand_matched: Dict[str, int] = {}
 
     for item in missing_items:
+        if verified_photo(item["sku"], photo_sources):
+            continue
         b_low = item["brand"].strip().lower()
         recs = catalog_by_brand.get(b_low, [])
-        img_url = match_record_for_item(item, recs) if recs else None
-        if img_url:
-            matched_tasks.append((item, img_url))
+        rec = match_record_for_item(item, recs) if recs else None
+        if rec and record_page(rec):
+            matched_tasks.append((item, {**rec, "page": record_page(rec)}))
             by_brand_matched[item["brand"]] = by_brand_matched.get(item["brand"], 0) + 1
 
     print(f"\nНайдено точных совпадений (модель + код цвета) в кэше Shopify: {len(matched_tasks)}", flush=True)
@@ -1635,13 +1288,13 @@ def main() -> int:
     skipped_dup = 0
     failed = 0
 
-    def download_worker(pair: Tuple[Dict[str, Any], str]) -> Tuple[str, Optional[bytes]]:
-        it, u = pair
-        return it["sku"], download_bytes(u)
+    def download_worker(pair: Tuple[Dict[str, Any], Dict[str, Any]]) -> Tuple[str, Optional[bytes]]:
+        it, r = pair
+        return it["sku"], download_bytes(r["img"])
 
     print(f"\nСкачивание {len(matched_tasks)} изображений (в 12 потоков)...", flush=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
-        for (item, img_url), (_, raw_bytes) in zip(matched_tasks, ex.map(download_worker, matched_tasks)):
+        for (item, rec), (_, raw_bytes) in zip(matched_tasks, ex.map(download_worker, matched_tasks)):
             if not raw_bytes:
                 failed += 1
                 continue
@@ -1658,11 +1311,34 @@ def main() -> int:
                 continue
             used_hashes.add(md5)
             tmp.replace(dst)
+            proof = " | ".join(
+                str(rec.get(k) or "").strip() for k in ("vendor", "title", "handle", "var_title", "var_sku") if rec.get(k)
+            )
+            host = urllib.parse.urlparse(rec["page"]).netloc
+            add_pending(
+                photo_sources,
+                item["sku"],
+                page=rec["page"],
+                image=rec["img"],
+                proof=proof,
+                method=f"fetch_photos:{host}" + (":shared-product-image" if rec.get("shared_img") else ""),
+                md5=md5,
+            )
             saved += 1
             if saved % 25 == 0:
                 print(f"  [+{saved}] сохранено: {item['brand']} {item['model']} -> {dst.name}", flush=True)
 
-    print(f"\nИтог этапа 1: сохранено уникальных фото={saved}, отклонено дублей={skipped_dup}, ошибок={failed}", flush=True)
+    save_sources(photo_sources)
+    print(f"\nИтог: сохранено уникальных фото={saved}, отклонено дублей={skipped_dup}, ошибок={failed}", flush=True)
+    if saved:
+        print(
+            "Новые фото записаны в photo_sources.json со статусом pending и на сайт НЕ попадут,\n"
+            "пока каждое не сверено глазами со страницей (модель + код цвета):\n"
+            "  python3 scripts/photo_provenance.py check\n"
+            "  python3 scripts/photo_provenance.py approve SKU [SKU ...]\n"
+            "  python3 scripts/sync_itigris.py --offline",
+            flush=True,
+        )
     return 0
 
 

@@ -3,8 +3,8 @@
 
 Забирает полный XLS-отчёт «Остатки товара» (Оправы + Солнцезащитные очки)
 по бутикам «Мойка, 58» и «Петровский, 22», объединяет остатки между бутиками,
-сопоставляет фотографии из assets/img/frames/ (и при наличии подтягивает
-исходники из ../optics-bot/data/frames/), сохраняет:
+прикрепляет фото assets/img/frames/<sku>.jpg только при подтверждённой записи
+в scripts/photo_sources.json (см. photo_provenance.py), сохраняет:
   - assets/data/catalog.json — каталог для фронтенда сайта
   - scripts/missing_photos.json — список позиций без фото для автопоиска
 """
@@ -23,14 +23,13 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 import xlrd
-from PIL import Image
+
+from photo_provenance import load_sources, prune_unverified_frames, save_sources, verified_photo
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 ENV_PATH = BASE_DIR / ".env"
-FRAMES_DIR = BASE_DIR / "assets" / "img" / "frames"
 CATALOG_JSON = BASE_DIR / "assets" / "data" / "catalog.json"
 MISSING_JSON = BASE_DIR / "scripts" / "missing_photos.json"
-OPTICS_BOT_FRAMES = BASE_DIR.parent / "optics-bot" / "data" / "frames"
 
 # Департаменты бутиков в ITigris Optima
 DEPARTMENTS = {
@@ -579,43 +578,41 @@ def parse_report_sheet(book: xlrd.Book, report_type: str) -> List[Dict[str, Any]
     return rows
 
 
-def sync_seed_photos_from_optics_bot() -> int:
-    """Конвертирует готовые студийные PNG из ../optics-bot/data/frames в assets/img/frames/*.jpg."""
-    if not OPTICS_BOT_FRAMES.is_dir():
-        return 0
-    FRAMES_DIR.mkdir(parents=True, exist_ok=True)
-    added = 0
-    for src in sorted(OPTICS_BOT_FRAMES.glob("*.png")):
-        dst = FRAMES_DIR / f"{src.stem}.jpg"
-        if dst.is_file():
-            continue
-        with Image.open(src) as im:
-            rgb = im.convert("RGB")
-            rgb = rgb.resize((640, 800), Image.Resampling.LANCZOS)
-            rgb.save(dst, "JPEG", quality=88, optimize=True)
-            added += 1
-    return added
+def sort_products(products: List[Dict[str, Any]]) -> None:
+    """Сначала модели с фото, затем по числу бутиков, цене по убыванию и бренду."""
+    products.sort(
+        key=lambda x: (
+            0 if x["photo"] else 1,
+            -len(x["boutiques"]),
+            -(x["price"] or 0),
+            x["brand"].lower(),
+            x["model"].lower(),
+        )
+    )
 
 
-def index_local_photos() -> Tuple[Dict[str, str], Dict[str, str]]:
-    """Возвращает (по norm_sku_key -> отн. путь, по точному stem -> отн. путь)."""
-    FRAMES_DIR.mkdir(parents=True, exist_ok=True)
-    by_norm: Dict[str, str] = {}
-    by_stem: Dict[str, str] = {}
-    for p in sorted(FRAMES_DIR.iterdir()):
-        if p.suffix.lower() not in (".jpg", ".jpeg", ".png", ".webp"):
-            continue
-        rel = f"assets/img/frames/{p.name}"
-        by_stem[p.stem.lower()] = rel
-        by_norm[norm_sku_key("", p.stem)] = rel
-    return by_norm, by_stem
+def build_missing(products: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    return [
+        {
+            "sku": p["sku"],
+            "brand": p["brand"],
+            "model": p["model"],
+            "modelRaw": p["modelRaw"],
+            "type": p["type"],
+            "color": p["color"],
+            "price": p["price"],
+            "boutiques": p["boutiques"],
+        }
+        for p in products
+        if not p["photo"]
+    ]
 
 
 def merge_inventory(
     raw_rows: List[Dict[str, Any]],
     excluded_brands: set[str],
 ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
-    by_norm_photo, by_stem_photo = index_local_photos()
+    photo_sources = load_sources()
     grouped: Dict[Tuple[str, str, str, str, str], Dict[str, Any]] = {}
     sun_keys = {
         (r["brand"].lower(), norm_sku_key(r["brand"], r["model_raw"]))
@@ -640,11 +637,7 @@ def merge_inventory(
             if has_sun_twin and not sku.upper().endswith("_OPT"):
                 sku = f"{sku}_OPT"
             display_model = clean_display_model(row["model_raw"])
-            photo = (
-                by_stem_photo.get(sku.lower())
-                or ("" if has_sun_twin else by_norm_photo.get(key_norm))
-                or ""
-            )
+            photo = verified_photo(sku, photo_sources)
             shapes = [
                 s.strip()
                 for s in row["design"].split(",")
@@ -687,55 +680,32 @@ def merge_inventory(
             b for b in ("moyka", "petrovsky") if b in item["boutiques"]
         ]
 
-    # Сортировка: сначала модели с фото, затем по ценности/бренду и цене по убыванию
-    products.sort(
-        key=lambda x: (
-            0 if x["photo"] else 1,
-            -len(x["boutiques"]),
-            -(x["price"] or 0),
-            x["brand"].lower(),
-            x["model"].lower(),
-        )
-    )
-
-    missing = [
-        {
-            "sku": p["sku"],
-            "brand": p["brand"],
-            "model": p["model"],
-            "modelRaw": p["modelRaw"],
-            "type": p["type"],
-            "color": p["color"],
-            "price": p["price"],
-            "boutiques": p["boutiques"],
-        }
-        for p in products
-        if not p["photo"]
-    ]
-    return products, missing
+    sort_products(products)
+    return products, build_missing(products)
 
 
 def apply_exclusions_offline(excluded: set[str]) -> int:
-    """Убирает исключённые бренды из готового catalog.json и удаляет их фото, которые больше никому не нужны."""
+    """Без ITigris: убирает исключённые бренды из catalog.json и заново прикрепляет фото по реестру."""
     catalog = json.loads(CATALOG_JSON.read_text(encoding="utf-8"))
     products = catalog["products"]
     kept = [p for p in products if not is_excluded_brand(p["brand"], excluded)]
     removed = [p for p in products if is_excluded_brand(p["brand"], excluded)]
 
-    kept_photos = {p["photo"] for p in kept if p["photo"]}
-    deleted_photos = 0
-    for p in removed:
-        if p["photo"] and p["photo"] not in kept_photos:
-            path = BASE_DIR / p["photo"]
-            if path.is_file():
-                path.unlink()
-                deleted_photos += 1
+    photo_sources = load_sources()
+    kept_skus = {p["sku"] for p in kept}
+    dropped = [p["sku"] for p in removed if p["sku"] in photo_sources and p["sku"] not in kept_skus]
+    for sku in dropped:
+        del photo_sources[sku]
+    if dropped:
+        save_sources(photo_sources)
 
     note_prefix = "В комплекте: "
     for p in kept:
         p["color"] = ru_display(p["color"])
         if p["note"].startswith(note_prefix):
             p["note"] = note_prefix + ru_display(p["note"][len(note_prefix):])
+        p["photo"] = verified_photo(p["sku"], photo_sources)
+    sort_products(kept)
 
     catalog["products"] = kept
     catalog["totalProducts"] = len(kept)
@@ -745,16 +715,14 @@ def apply_exclusions_offline(excluded: set[str]) -> int:
         encoding="utf-8",
     )
 
-    if MISSING_JSON.is_file():
-        missing = json.loads(MISSING_JSON.read_text(encoding="utf-8"))
-        missing = [m for m in missing if not is_excluded_brand(m["brand"], excluded)]
-        MISSING_JSON.write_text(
-            json.dumps(missing, ensure_ascii=False, indent=2),
-            encoding="utf-8",
-        )
+    MISSING_JSON.write_text(
+        json.dumps(build_missing(kept), ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    pruned = prune_unverified_frames(photo_sources)
 
     print(
-        f"Убрано карточек: {len(removed)}, удалено фото: {deleted_photos}. "
+        f"Убрано карточек: {len(removed)}, удалено фото без подтверждения: {len(pruned)}. "
         f"В каталоге: {len(kept)} (с фото: {catalog['withPhotoCount']})"
     )
     return 0
@@ -771,7 +739,7 @@ def main() -> int:
     parser.add_argument(
         "--offline",
         action="store_true",
-        help="Не обращаться к ITigris: только убрать исключённые бренды из текущего catalog.json",
+        help="Не обращаться к ITigris: убрать исключённые бренды и обновить фото по реестру в текущем catalog.json",
     )
     args = parser.parse_args()
 
@@ -789,10 +757,6 @@ def main() -> int:
     if not login or not password:
         print("ОШИБКА: не заданы ITIGRIS_LOGIN / ITIGRIS_PASSWORD в .env", file=sys.stderr)
         return 1
-
-    seeded = sync_seed_photos_from_optics_bot()
-    if seeded:
-        print(f"Импортировано готовых фото из optics-bot: {seeded}")
 
     print(f"Подключение к {base_url} под учётной записью «{login}»...")
     client = ItigrisClient(base_url, login, password)
@@ -833,11 +797,14 @@ def main() -> int:
         json.dumps(missing, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
+    pruned = prune_unverified_frames(load_sources())
 
     print(
         f"\nГотово! Уникальных моделей в каталоге: {len(products)} "
         f"(с фото: {with_photo}, без фото: {len(missing)})"
     )
+    if pruned:
+        print(f"Удалено фото без подтверждённой записи в photo_sources.json: {len(pruned)}")
     print(f"Каталог сохранён: {CATALOG_JSON}")
     print(f"Очередь на поиск фото: {MISSING_JSON}")
     return 0
