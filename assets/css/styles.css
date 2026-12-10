@@ -3022,6 +3022,16 @@ body.modal-open .cookie-banner {
     padding-bottom: clamp(36px, 6vw, 72px);
   }
 
+  .hero__title {
+    max-width: calc(100vw - min(58vw, (100svh - var(--promo-h, 0px)) * 0.8) - max(0px, (100vw - var(--wrap)) / 2) - var(--gutter) - 48px);
+    font-size: clamp(30px, 2.55vw, 46px);
+  }
+
+  .hero__title span {
+    display: block;
+    white-space: nowrap;
+  }
+
   .hero__lead {
     margin-top: 22px;
   }
