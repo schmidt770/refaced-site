@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Акция: полоса «Скидка 30%*» и отступы под неё включаются классом promo-on; без класса полосы нет -->
+<!-- Акция: полоса и отступы под неё включаются классом promo-on; без класса полосы нет -->
 <html lang="ru" class="promo-on">
 <head>
   <meta charset="UTF-8" />
@@ -21,8 +21,8 @@
   <link rel="preload" href="assets/fonts/montserrat-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/montserrat-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/montserrat-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/img/hero-video-poster.jpg" as="image" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=39" />
+  <link rel="preload" href="assets/img/hero-sale.jpg" as="image" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=40" />
   <script>
     document.documentElement.classList.add("js");
     try {
@@ -95,11 +95,16 @@
 <body>
   <header class="header" id="header">
     <div class="promo-bar" role="region" aria-label="Акция" tabindex="0">
-      <div class="promo-bar__track">
-        <p class="promo-bar__item">Скидка <em>30%*</em> на&nbsp;оправы и&nbsp;солнцезащитные очки <span class="promo-bar__rule"></span> <small>*На&nbsp;отдельные бренды действует другая скидка. Подробности&nbsp;— в&nbsp;бутиках REFACED</small></p>
-        <p class="promo-bar__item" aria-hidden="true">Скидка <em>30%*</em> на&nbsp;оправы и&nbsp;солнцезащитные очки <span class="promo-bar__rule"></span> <small>*На&nbsp;отдельные бренды действует другая скидка. Подробности&nbsp;— в&nbsp;бутиках REFACED</small></p>
-        <p class="promo-bar__item" aria-hidden="true">Скидка <em>30%*</em> на&nbsp;оправы и&nbsp;солнцезащитные очки <span class="promo-bar__rule"></span> <small>*На&nbsp;отдельные бренды действует другая скидка. Подробности&nbsp;— в&nbsp;бутиках REFACED</small></p>
-        <p class="promo-bar__item" aria-hidden="true">Скидка <em>30%*</em> на&nbsp;оправы и&nbsp;солнцезащитные очки <span class="promo-bar__rule"></span> <small>*На&nbsp;отдельные бренды действует другая скидка. Подробности&nbsp;— в&nbsp;бутиках REFACED</small></p>
+      <p class="promo-bar__full">Winter Sale: скидка 30% на&nbsp;оправы, солнцезащитные очки и&nbsp;линзы, на&nbsp;все бренды. Акция не&nbsp;распространяется на&nbsp;бренды Cartier и&nbsp;Matsuda. Подробности&nbsp;— в&nbsp;бутиках REFACED.</p>
+      <div class="promo-bar__track" aria-hidden="true">
+        <p class="promo-bar__item">Winter Sale <em>−30%*</em> на&nbsp;все: оправы, очки и&nbsp;линзы <span class="promo-bar__rule"></span> на&nbsp;все бренды</p>
+        <p class="promo-bar__item">Winter Sale <em>−30%*</em> на&nbsp;все: оправы, очки и&nbsp;линзы <span class="promo-bar__rule"></span> на&nbsp;все бренды</p>
+        <p class="promo-bar__item">Winter Sale <em>−30%*</em> на&nbsp;все: оправы, очки и&nbsp;линзы <span class="promo-bar__rule"></span> на&nbsp;все бренды</p>
+        <p class="promo-bar__item">Winter Sale <em>−30%*</em> на&nbsp;все: оправы, очки и&nbsp;линзы <span class="promo-bar__rule"></span> на&nbsp;все бренды</p>
+        <p class="promo-bar__item">Winter Sale <em>−30%*</em> на&nbsp;все: оправы, очки и&nbsp;линзы <span class="promo-bar__rule"></span> на&nbsp;все бренды</p>
+        <p class="promo-bar__item">Winter Sale <em>−30%*</em> на&nbsp;все: оправы, очки и&nbsp;линзы <span class="promo-bar__rule"></span> на&nbsp;все бренды</p>
+        <p class="promo-bar__item">Winter Sale <em>−30%*</em> на&nbsp;все: оправы, очки и&nbsp;линзы <span class="promo-bar__rule"></span> на&nbsp;все бренды</p>
+        <p class="promo-bar__item">Winter Sale <em>−30%*</em> на&nbsp;все: оправы, очки и&nbsp;линзы <span class="promo-bar__rule"></span> на&nbsp;все бренды</p>
       </div>
     </div>
     <div class="wrap header__inner">
@@ -139,16 +144,24 @@
 
   <main id="top">
     <!-- ОБЛОЖКА -->
-    <section class="hero" data-hero-mode="video">
+    <section class="hero" data-hero-mode="sale">
       <div class="hero__media">
+        <img
+          class="hero__media-item hero__media-item--sale is-active"
+          data-hero-item="sale"
+          src="assets/img/hero-sale.jpg"
+          alt="Winter Sale −30% на все: оправы, солнцезащитные очки и линзы."
+          width="764"
+          height="860"
+        />
+        <p class="hero__sale-note">Акция не&nbsp;распространяется на&nbsp;бренды Cartier и&nbsp;Matsuda.<br />Подробности&nbsp;— в&nbsp;бутиках REFACED.</p>
         <video
-          class="hero__media-item is-active"
+          class="hero__media-item"
           data-hero-item="video"
           src="assets/img/hero-video.mp4"
           poster="assets/img/hero-video-poster.jpg"
           width="864"
           height="1080"
-          autoplay
           muted
           loop
           playsinline
@@ -1015,6 +1028,6 @@
 
   <script type="module" src="assets/js/source.js?v=39"></script>
   <script type="module" src="assets/js/cookie-consent.js?v=39"></script>
-  <script type="module" src="assets/js/main.js?v=39"></script>
+  <script type="module" src="assets/js/main.js?v=40"></script>
 </body>
 </html>

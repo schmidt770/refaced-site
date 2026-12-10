@@ -426,9 +426,10 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
 
 /* Полоса — первая строка фиксированной шапки, поэтому видна при любой прокрутке. Всё, что от неё
    зависит (высота, сдвиг страницы, меню, точки прокрутки), включается только классом promo-on
-   у <html> в index.html. Лента — 4 одинаковые фразы, сдвиг ровно на половину даёт цикл без шва;
-   половина ленты шире самого широкого экрана. Красный фон: латунь на нём не проходит по контрасту
-   (3,3:1), поэтому акцент и линии — светлое шампанское #f3dcb0 (6:1), текст — #f2ede4 (6,9:1). */
+   у <html> в index.html. Лента — 8 одинаковых фраз, сдвиг ровно на половину даёт цикл без шва;
+   половина ленты шире самого широкого экрана. Расшифровка звёздочки — в обложке и в скрытой
+   фразе для чтения с экрана, в бегущей строке её нет. Красный фон: латунь на нём не проходит
+   по контрасту (3,3:1), поэтому акцент и линии — светлое шампанское #f3dcb0 (6:1), текст — #f2ede4 (6,9:1). */
 .promo-bar {
   display: none;
 }
@@ -455,10 +456,19 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
   min-height: calc(100svh - var(--promo-h));
 }
 
-/* Фото обложки ниже на высоту полосы — кнопки первого экрана остаются там же, где были без неё. */
+/* На телефоне постер на всю ширину: высота слота одна и для баннера, и для видео, чтобы кадр не прыгал. */
 @media (max-width: 1079px) {
   .promo-on .hero__media {
-    height: calc(clamp(310px, 46svh, 390px) - var(--promo-h));
+    height: auto;
+  }
+
+  .hero[data-hero-mode="sale"] .hero__media::after {
+    display: none;
+  }
+
+  /* Заголовок не заезжает на сноску баннера. У видео отступ прежний, кадры кроссфейдятся. */
+  .hero[data-hero-mode="sale"] .hero__inner {
+    margin-top: 10px;
   }
 }
 
@@ -510,10 +520,24 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
   outline-offset: -3px;
 }
 
+.promo-bar__full {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
 .promo-bar__track {
   display: flex;
   flex: none;
-  animation: promo-marquee 56s linear infinite;
+  animation: promo-marquee 72s linear infinite;
   will-change: transform;
 }
 
@@ -576,7 +600,7 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
   }
 
   .promo-bar__track {
-    animation-duration: 62s;
+    animation-duration: 80s;
   }
 
   .promo-on .hero__media {
@@ -588,10 +612,10 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
   }
 }
 
-/* Без анимации — неподвижный текст: условие и сноска отдельными строками по центру. */
+/* Без анимации — неподвижная короткая фраза по центру, с переносом на узком экране. */
 @media (prefers-reduced-motion: reduce) {
   .promo-on {
-    --promo-h: 76px;
+    --promo-h: 56px;
   }
 
   .promo-on .promo-bar {
@@ -616,6 +640,10 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
     justify-content: center;
   }
 
+  .promo-bar__item:not(:first-child) {
+    display: none;
+  }
+
   .promo-bar__item {
     flex: 0 1 auto;
     font-weight: 600;
@@ -631,7 +659,7 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
 
 @media (prefers-reduced-motion: reduce) and (max-width: 374px) {
   .promo-on {
-    --promo-h: 92px;
+    --promo-h: 64px;
   }
 
   .promo-on .promo-bar {
@@ -641,7 +669,7 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
 
 @media (prefers-reduced-motion: reduce) and (min-width: 760px) {
   .promo-on {
-    --promo-h: 60px;
+    --promo-h: 52px;
   }
 
   .promo-bar__item {
@@ -679,7 +707,8 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
 .hero__media {
   position: relative;
   width: 100%;
-  height: clamp(310px, 46svh, 390px);
+  height: auto;
+  aspect-ratio: 764 / 860;
   flex-shrink: 0;
   overflow: hidden;
 }
@@ -700,7 +729,33 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
 
 .hero__media-item.is-active {
   opacity: 1;
-  animation: hero-in 2.4s var(--ease) both;
+}
+
+/* Постер акции — целиком, без маски и затемнения: иначе срез съедает «WINTER SALE». */
+.hero__media-item--sale {
+  object-fit: contain;
+  object-position: center;
+  background: #470103;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.hero__sale-note {
+  position: absolute;
+  z-index: 3;
+  left: 7%;
+  right: 7%;
+  bottom: 5%;
+  margin: 0;
+  color: #fff;
+  font: 500 12px/1.35 var(--sans);
+  text-align: left;
+  pointer-events: none;
+  transition: opacity 0.65s var(--ease);
+}
+
+.hero[data-hero-mode="video"] .hero__sale-note {
+  opacity: 0;
 }
 
 .hero__media::after {
@@ -2978,6 +3033,30 @@ body.modal-open .cookie-banner {
       linear-gradient(90deg, transparent 0%, #000 34%),
       linear-gradient(to top, transparent 0%, #000 26%);
     mask-composite: intersect;
+  }
+
+  .hero[data-hero-mode="sale"] .hero__media {
+    background: #470103;
+  }
+
+  /* Постер не доходит до плашки cookie: под строкой «оправы…» остаётся бордо для сноски. */
+  .hero__media-item--sale {
+    top: 0;
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 300px);
+    -webkit-mask-image: none;
+    mask-image: none;
+    object-position: center bottom;
+  }
+
+  .hero__sale-note {
+    left: 11%;
+    right: 9%;
+    bottom: 328px;
+    font-size: 13px;
   }
 
   .hero__media::after {
