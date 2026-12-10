@@ -464,7 +464,7 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
   }
 
   .hero[data-hero-mode="sale"] .hero__media {
-    background: #470101;
+    background: #4b0003;
   }
 
   .hero__media-item--sale {
@@ -742,13 +742,24 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
   opacity: 1;
 }
 
-/* Постер акции — целиком, без маски и затемнения: иначе срез съедает «WINTER SALE». */
+/* Постер акции: на телефоне широкий макет, на компьютере высокий. Картинка целиком, без маски. */
 .hero__media-item--sale {
-  object-fit: contain;
-  object-position: center;
-  background: #470101;
+  background: #4b0003;
   -webkit-mask-image: none;
   mask-image: none;
+}
+
+.hero__media-item--sale img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.hero__sale-desktop {
+  display: none;
 }
 
 /* Ниже шапки, на всю ширину: кадр 16:9 совпадает с макетом, буквы не уезжают под логотип. */
@@ -3042,21 +3053,36 @@ body.modal-open .cookie-banner {
   }
 
   .hero[data-hero-mode="sale"] .hero__media {
-    background: #470101;
+    background: #470103;
   }
 
-  /* Баннер 16:9 целиком по центру панели, как на макете: текст не обрезается и не сдвигается. */
+  /* Высокий макет на всю панель, но не под плашку cookie: сноска остаётся над ней. */
   .hero__media-item--sale {
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: contain;
-    object-position: center;
+    background: #470103;
     -webkit-mask-image: none;
     mask-image: none;
   }
 
-  /* Мягкий переход от серой колонки к бордо, не задевая «WINTER» (буквы начинаются с 18% кадра). */
+  .hero__sale-mobile {
+    display: none;
+  }
+
+  .hero__media-item--sale .hero__sale-desktop {
+    display: block;
+    top: 0;
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 230px);
+    object-fit: contain;
+    object-position: center bottom;
+  }
+
+  /* Переход от серой колонки к бордо. Буквы высокого макета начинаются левее, чем у широкого. */
   .hero[data-hero-mode="sale"] .hero__media::before {
     content: "";
     position: absolute;
@@ -3064,7 +3090,7 @@ body.modal-open .cookie-banner {
     top: 0;
     bottom: 0;
     left: 0;
-    width: 14%;
+    width: 18%;
     background: linear-gradient(90deg, var(--ink) 0%, rgba(38, 38, 41, 0) 100%);
     pointer-events: none;
   }

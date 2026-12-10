@@ -21,8 +21,9 @@
   <link rel="preload" href="assets/fonts/montserrat-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/montserrat-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/montserrat-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/img/hero-sale.jpg" as="image" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=42" />
+  <link rel="preload" href="assets/img/hero-sale-mobile.jpg" as="image" media="(max-width: 1079px)" />
+  <link rel="preload" href="assets/img/hero-sale-desktop.jpg" as="image" media="(min-width: 1080px)" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=43" />
   <script>
     document.documentElement.classList.add("js");
     try {
@@ -146,14 +147,22 @@
     <!-- ОБЛОЖКА -->
     <section class="hero" data-hero-mode="sale">
       <div class="hero__media">
-        <img
-          class="hero__media-item hero__media-item--sale is-active"
-          data-hero-item="sale"
-          src="assets/img/hero-sale.jpg"
-          alt="Winter Sale −30% на все: оправы, солнцезащитные очки и линзы. Акция не распространяется на бренды Cartier и Matsuda. Подробности — в бутиках REFACED."
-          width="1024"
-          height="576"
-        />
+        <div class="hero__media-item hero__media-item--sale is-active" data-hero-item="sale">
+          <img
+            class="hero__sale-desktop"
+            src="assets/img/hero-sale-desktop.jpg"
+            alt="Winter Sale −30% на все: оправы, солнцезащитные очки и линзы. Акция не распространяется на бренды Cartier и Matsuda. Подробности — в бутиках REFACED."
+            width="764"
+            height="1024"
+          />
+          <img
+            class="hero__sale-mobile"
+            src="assets/img/hero-sale-mobile.jpg"
+            alt="Winter Sale −30% на все: оправы, солнцезащитные очки и линзы. Акция не распространяется на бренды Cartier и Matsuda. Подробности — в бутиках REFACED."
+            width="1024"
+            height="576"
+          />
+        </div>
         <video
           class="hero__media-item"
           data-hero-item="video"
