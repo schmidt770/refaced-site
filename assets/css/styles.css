@@ -422,10 +422,241 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
   text-transform: uppercase;
 }
 
+/* ---------- полоса акции в шапке ---------- */
+
+/* Полоса — первая строка фиксированной шапки, поэтому видна при любой прокрутке. Всё, что от неё
+   зависит (высота, сдвиг страницы, меню, точки прокрутки), включается только классом promo-on
+   у <html> в index.html. Лента — 4 одинаковые фразы, сдвиг ровно на половину даёт цикл без шва;
+   половина ленты шире самого широкого экрана. Красный фон: латунь на нём не проходит по контрасту
+   (3,3:1), поэтому акцент и линии — светлое шампанское #f3dcb0 (6:1), текст — #f2ede4 (6,9:1). */
+.promo-bar {
+  display: none;
+}
+
+.promo-on {
+  --promo-h: 48px;
+}
+
+.promo-on body {
+  padding-top: var(--promo-h);
+}
+
+.promo-on [id] {
+  scroll-margin-top: calc(64px + var(--promo-h));
+}
+
+.promo-on .menu {
+  padding-top: calc(var(--header-h) + 24px + var(--promo-h));
+  overflow-y: auto;
+}
+
+.promo-on .hero {
+  min-height: calc(100vh - var(--promo-h));
+  min-height: calc(100svh - var(--promo-h));
+}
+
+/* Фото обложки ниже на высоту полосы — кнопки первого экрана остаются там же, где были без неё. */
+@media (max-width: 1079px) {
+  .promo-on .hero__media {
+    height: calc(clamp(310px, 46svh, 390px) - var(--promo-h));
+  }
+}
+
+.promo-on .promo-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--promo-h);
+  padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(243, 220, 176, 0.32), rgba(243, 220, 176, 0.32)) 0 5px / 100% 1px no-repeat,
+    linear-gradient(rgba(243, 220, 176, 0.32), rgba(243, 220, 176, 0.32)) 0 calc(100% - 5px) / 100% 1px no-repeat,
+    #a60000;
+  color: #f2ede4;
+  font: 500 12px/1 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.promo-bar::before,
+.promo-bar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: clamp(28px, 7vw, 120px);
+  pointer-events: none;
+}
+
+.promo-bar::before {
+  left: 0;
+  background: linear-gradient(90deg, #a60000, rgba(166, 0, 0, 0));
+}
+
+.promo-bar::after {
+  right: 0;
+  background: linear-gradient(270deg, #a60000, rgba(166, 0, 0, 0));
+}
+
+.promo-bar:focus {
+  outline: none;
+}
+
+.promo-bar:focus-visible {
+  outline: 1px solid #f2ede4;
+  outline-offset: -3px;
+}
+
+.promo-bar__track {
+  display: flex;
+  flex: none;
+  animation: promo-marquee 56s linear infinite;
+  will-change: transform;
+}
+
+.promo-bar:hover .promo-bar__track,
+.promo-bar:focus .promo-bar__track {
+  animation-play-state: paused;
+}
+
+.promo-bar__item {
+  flex: none;
+  margin: 0;
+}
+
+.promo-bar__item::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 3.4em;
+  border: 1px solid #f3dcb0;
+  vertical-align: 0.18em;
+  transform: rotate(45deg);
+}
+
+.promo-bar__item em {
+  color: #f3dcb0;
+  font-weight: 700;
+}
+
+.promo-bar__rule {
+  display: inline-block;
+  width: 1px;
+  height: 1.5em;
+  margin: 0 1.3em;
+  background: rgba(243, 220, 176, 0.6);
+  vertical-align: -0.42em;
+}
+
+.promo-bar__item small {
+  font-size: inherit;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: none;
+}
+
+@keyframes promo-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (min-width: 1080px) {
+  .promo-on {
+    --promo-h: 52px;
+  }
+
+  .promo-on .promo-bar {
+    font-size: 13px;
+    letter-spacing: 0.18em;
+  }
+
+  .promo-bar__track {
+    animation-duration: 62s;
+  }
+
+  .promo-on .hero__media {
+    width: min(58vw, (100svh - var(--promo-h)) * 0.8);
+  }
+
+  .promo-on .booking-intro {
+    top: calc(120px + var(--promo-h));
+  }
+}
+
+/* Без анимации — неподвижный текст: условие и сноска отдельными строками по центру. */
+@media (prefers-reduced-motion: reduce) {
+  .promo-on {
+    --promo-h: 76px;
+  }
+
+  .promo-on .promo-bar {
+    justify-content: center;
+    padding: 0 max(var(--gutter), env(safe-area-inset-right)) 0 max(var(--gutter), env(safe-area-inset-left));
+    line-height: 1.4;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .promo-bar::before,
+  .promo-bar::after,
+  .promo-bar__rule,
+  .promo-bar__item::after,
+  .promo-bar__item[aria-hidden="true"] {
+    display: none;
+  }
+
+  .promo-bar__track {
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+  }
+
+  .promo-bar__item {
+    flex: 0 1 auto;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: none;
+  }
+
+  .promo-bar__item small {
+    display: block;
+    margin-top: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 374px) {
+  .promo-on {
+    --promo-h: 92px;
+  }
+
+  .promo-on .promo-bar {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (min-width: 760px) {
+  .promo-on {
+    --promo-h: 60px;
+  }
+
+  .promo-bar__item {
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .promo-bar__item small {
+    letter-spacing: 0.05em;
+  }
+}
+
 /* ---------- обложка ---------- */
 
 .hero {
-  --hero-media-h: clamp(310px, 46svh, 390px);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -448,7 +679,7 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
 .hero__media {
   position: relative;
   width: 100%;
-  height: var(--hero-media-h);
+  height: clamp(310px, 46svh, 390px);
   flex-shrink: 0;
   overflow: hidden;
 }
@@ -613,128 +844,6 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
   }
   to {
     transform: translateY(100%);
-  }
-}
-
-/* ---------- бегущая строка акции на обложке ---------- */
-
-/* На телефоне и планшете строка лежит на нижнем крае видео (выше — лица моделей) и привязана
-   нижней границей: статичный текст в две строки растёт вверх, не наезжая на заголовок.
-   Лента — 10 одинаковых фраз, сдвиг ровно на половину даёт цикл без шва. */
-.hero-promo {
-  --promo-h: 38px;
-  position: absolute;
-  z-index: 3;
-  top: calc(var(--hero-media-h) - 40px);
-  right: 0;
-  left: 0;
-  display: flex;
-  align-items: center;
-  min-height: var(--promo-h);
-  padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
-  overflow: hidden;
-  border-top: 1px solid rgba(196, 162, 110, 0.28);
-  border-bottom: 1px solid rgba(196, 162, 110, 0.28);
-  background: rgba(24, 24, 26, 0.46);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  color: rgba(242, 237, 228, 0.9);
-  font: 500 11px/1 var(--sans);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-  transform: translateY(-100%);
-  animation: promo-in 1.6s var(--ease) 1.2s both;
-}
-
-.hero-promo:focus {
-  outline: none;
-}
-
-.hero-promo:focus-visible {
-  -webkit-mask-image: none;
-  mask-image: none;
-  outline: 1px solid var(--brass);
-  outline-offset: -4px;
-}
-
-.hero-promo__track {
-  display: flex;
-  flex: none;
-  animation: promo-marquee 100s linear infinite;
-  will-change: transform;
-}
-
-.hero-promo:hover .hero-promo__track,
-.hero-promo:focus .hero-promo__track {
-  animation-play-state: paused;
-}
-
-.hero-promo__item {
-  flex: none;
-  margin: 0;
-}
-
-.hero-promo__item::after {
-  content: "";
-  display: inline-block;
-  width: 5px;
-  height: 5px;
-  margin: 0 3em;
-  border: 1px solid var(--brass);
-  vertical-align: 0.2em;
-  transform: rotate(45deg);
-}
-
-.hero-promo__item em {
-  margin-right: 0.08em;
-  color: var(--brass-light);
-  font-weight: 600;
-}
-
-.hero-promo__item span {
-  margin: 0 0.5em;
-  color: var(--brass);
-}
-
-@keyframes promo-in {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes promo-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-promo {
-    justify-content: center;
-    padding: 10px max(var(--gutter), env(safe-area-inset-right)) 10px max(var(--gutter), env(safe-area-inset-left));
-    line-height: 1.6;
-    text-align: center;
-    white-space: normal;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-
-  .hero-promo__track {
-    flex: 1;
-    min-width: 0;
-    justify-content: center;
-  }
-
-  .hero-promo__item {
-    flex: 0 1 auto;
-  }
-
-  .hero-promo__item[aria-hidden="true"],
-  .hero-promo__item::after {
-    display: none;
   }
 }
 
@@ -2878,18 +2987,6 @@ body.modal-open .cookie-banner {
   .hero[data-hero-mode="video"] .hero__media::after {
     display: block;
     background: linear-gradient(to bottom, rgba(40, 40, 43, 0.82) 0%, rgba(40, 40, 43, 0.32) 15%, rgba(40, 40, 43, 0) 28%);
-  }
-
-  .hero-promo {
-    --promo-h: 40px;
-    top: calc(var(--header-h) + 1px);
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    transform: none;
-  }
-
-  .hero-promo__track {
-    animation-duration: 110s;
   }
 
   .about,

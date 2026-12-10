@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="ru">
+<!-- Акция: полоса «Скидка 30%*» и отступы под неё включаются классом promo-on; без класса полосы нет -->
+<html lang="ru" class="promo-on">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -21,7 +22,7 @@
   <link rel="preload" href="assets/fonts/montserrat-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/montserrat-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/img/hero-video-poster.jpg" as="image" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=38" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=39" />
   <script>
     document.documentElement.classList.add("js");
     try {
@@ -93,6 +94,14 @@
 </head>
 <body>
   <header class="header" id="header">
+    <div class="promo-bar" role="region" aria-label="Акция" tabindex="0">
+      <div class="promo-bar__track">
+        <p class="promo-bar__item">Скидка <em>30%*</em> на&nbsp;оправы и&nbsp;солнцезащитные очки <span class="promo-bar__rule"></span> <small>*На&nbsp;отдельные бренды действует другая скидка. Подробности&nbsp;— в&nbsp;бутиках REFACED</small></p>
+        <p class="promo-bar__item" aria-hidden="true">Скидка <em>30%*</em> на&nbsp;оправы и&nbsp;солнцезащитные очки <span class="promo-bar__rule"></span> <small>*На&nbsp;отдельные бренды действует другая скидка. Подробности&nbsp;— в&nbsp;бутиках REFACED</small></p>
+        <p class="promo-bar__item" aria-hidden="true">Скидка <em>30%*</em> на&nbsp;оправы и&nbsp;солнцезащитные очки <span class="promo-bar__rule"></span> <small>*На&nbsp;отдельные бренды действует другая скидка. Подробности&nbsp;— в&nbsp;бутиках REFACED</small></p>
+        <p class="promo-bar__item" aria-hidden="true">Скидка <em>30%*</em> на&nbsp;оправы и&nbsp;солнцезащитные очки <span class="promo-bar__rule"></span> <small>*На&nbsp;отдельные бренды действует другая скидка. Подробности&nbsp;— в&nbsp;бутиках REFACED</small></p>
+      </div>
+    </div>
     <div class="wrap header__inner">
       <a class="header__logo" href="#top" aria-label="REFACED — наверх">
         <img src="assets/img/logo.png" alt="REFACED" width="600" height="76" />
@@ -164,20 +173,6 @@
           </ul>
         </div>
       </div>
-      <aside class="hero-promo" aria-label="Акция" tabindex="0">
-        <div class="hero-promo__track">
-          <p class="hero-promo__item">Скидка <em>30%</em> на&nbsp;все оправы и&nbsp;солнцезащитные очки <span>·</span> Подробности&nbsp;— в&nbsp;бутиках REFACED</p>
-          <p class="hero-promo__item" aria-hidden="true">Скидка <em>30%</em> на&nbsp;все оправы и&nbsp;солнцезащитные очки <span>·</span> Подробности&nbsp;— в&nbsp;бутиках REFACED</p>
-          <p class="hero-promo__item" aria-hidden="true">Скидка <em>30%</em> на&nbsp;все оправы и&nbsp;солнцезащитные очки <span>·</span> Подробности&nbsp;— в&nbsp;бутиках REFACED</p>
-          <p class="hero-promo__item" aria-hidden="true">Скидка <em>30%</em> на&nbsp;все оправы и&nbsp;солнцезащитные очки <span>·</span> Подробности&nbsp;— в&nbsp;бутиках REFACED</p>
-          <p class="hero-promo__item" aria-hidden="true">Скидка <em>30%</em> на&nbsp;все оправы и&nbsp;солнцезащитные очки <span>·</span> Подробности&nbsp;— в&nbsp;бутиках REFACED</p>
-          <p class="hero-promo__item" aria-hidden="true">Скидка <em>30%</em> на&nbsp;все оправы и&nbsp;солнцезащитные очки <span>·</span> Подробности&nbsp;— в&nbsp;бутиках REFACED</p>
-          <p class="hero-promo__item" aria-hidden="true">Скидка <em>30%</em> на&nbsp;все оправы и&nbsp;солнцезащитные очки <span>·</span> Подробности&nbsp;— в&nbsp;бутиках REFACED</p>
-          <p class="hero-promo__item" aria-hidden="true">Скидка <em>30%</em> на&nbsp;все оправы и&nbsp;солнцезащитные очки <span>·</span> Подробности&nbsp;— в&nbsp;бутиках REFACED</p>
-          <p class="hero-promo__item" aria-hidden="true">Скидка <em>30%</em> на&nbsp;все оправы и&nbsp;солнцезащитные очки <span>·</span> Подробности&nbsp;— в&nbsp;бутиках REFACED</p>
-          <p class="hero-promo__item" aria-hidden="true">Скидка <em>30%</em> на&nbsp;все оправы и&nbsp;солнцезащитные очки <span>·</span> Подробности&nbsp;— в&nbsp;бутиках REFACED</p>
-        </div>
-      </aside>
       <a class="hero__scroll" href="#about" aria-label="Листать вниз"><i></i></a>
     </section>
 
@@ -1018,8 +1013,8 @@
     </div>
   </div>
 
-  <script type="module" src="assets/js/source.js?v=38"></script>
-  <script type="module" src="assets/js/cookie-consent.js?v=38"></script>
-  <script type="module" src="assets/js/main.js?v=38"></script>
+  <script type="module" src="assets/js/source.js?v=39"></script>
+  <script type="module" src="assets/js/cookie-consent.js?v=39"></script>
+  <script type="module" src="assets/js/main.js?v=39"></script>
 </body>
 </html>
