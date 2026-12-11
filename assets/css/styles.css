@@ -3041,9 +3041,10 @@ body.modal-open .cookie-banner {
     position: absolute;
     z-index: 2;
     top: anchor(--hero-title top);
-    left: calc(0px - max(0px, (100vw - var(--wrap)) / 2));
-    width: var(--sale-w);
-    padding: 0 16px 0 14px;
+    /* Блок по центру сплошного бордо, правее градиент его не задевает. */
+    left: calc(var(--sale-w) * 0.03 - max(0px, (100vw - var(--wrap)) / 2));
+    width: calc(var(--sale-w) * 0.74);
+    padding: 0 4px;
     text-align: center;
     pointer-events: none;
   }
@@ -3054,8 +3055,8 @@ body.modal-open .cookie-banner {
     z-index: 3;
     top: 0;
     bottom: 0;
-    left: calc(var(--sale-w) * 0.74);
-    width: calc(var(--sale-w) * 0.26);
+    left: calc(var(--sale-w) * 0.8);
+    width: calc(var(--sale-w) * 0.2);
     background: linear-gradient(90deg, rgba(38, 38, 41, 0) 0%, var(--ink) 100%);
     pointer-events: none;
   }
