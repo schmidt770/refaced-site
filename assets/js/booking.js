@@ -2,7 +2,7 @@
 // Логика — из Mini App (optics-bot/webapp/static/booking.js), без Telegram.
 
 import { DEMO, getBoutiques, getSlots, createBooking, moscowToday } from "./booking-api.js?v=39";
-import { reachGoal, goalSent } from "./metrika.js?v=39";
+import { reachGoal, goalSent } from "./metrika.js?v=45";
 import { getSource } from "./source.js?v=39";
 
 const WEEKDAYS = ["вс", "пн", "вт", "ср", "чт", "пт", "сб"];

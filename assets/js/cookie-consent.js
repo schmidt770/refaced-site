@@ -2,7 +2,7 @@
 // загружается только после «Принять». Выбор хранится в localStorage (privacy.html, пп. 9.3–9.4).
 // Класс cookie-open на <html> до отрисовки ставит скрипт в <head>: по нему CSS заранее оставляет
 // место под уведомление, и при его появлении страница не сдвигается.
-import { initMetrika, metrikaStarted } from "./metrika.js?v=39";
+import { initMetrika, metrikaStarted } from "./metrika.js?v=45";
 
 const KEY = "refaced-cookie-consent";
 const CHOICES = ["accepted", "rejected"];
