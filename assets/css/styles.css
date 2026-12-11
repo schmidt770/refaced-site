@@ -600,9 +600,9 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
 @media (min-width: 1080px) {
   .promo-on {
     --promo-h: 52px;
-    --sale-w: clamp(200px, 17vw, 260px);
+    /* Чуть уже прежней колонки. Если серого поля слева хватает, заголовок остаётся на старом месте. */
+    --sale-w: clamp(170px, 14vw, 210px);
     --poster-w: var(--sale-w);
-    --hero-media: min(46vw, calc((100svh - var(--promo-h)) * 0.66));
   }
 
   .promo-on .promo-bar {
@@ -615,7 +615,7 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
   }
 
   .promo-on .hero__media {
-    width: var(--hero-media);
+    width: min(58vw, (100svh - var(--promo-h)) * 0.8);
   }
 
   .promo-on .booking-intro {
@@ -3008,13 +3008,14 @@ body.modal-open .cookie-banner {
   }
 
   .hero__inner {
-    justify-content: flex-end;
-    gap: 28px;
+    gap: 44px;
     margin-top: 0;
-    padding-top: calc(var(--header-h) + 28px);
-    padding-left: max(var(--gutter), calc(12px + var(--poster-w) + clamp(40px, 40px + (100vw - 1080px) * 0.09, 72px) - max(0px, (100vw - var(--wrap)) / 2)));
-    padding-right: max(var(--gutter), calc(var(--hero-media) - max(0px, (100vw - var(--wrap)) / 2) + 36px));
+    padding-top: calc(var(--header-h) + 40px);
     padding-bottom: clamp(36px, 6vw, 72px);
+  }
+
+  .promo-on .hero__inner {
+    padding-left: max(var(--gutter), calc(12px + var(--sale-w) + 44px - max(0px, (100vw - var(--wrap)) / 2)));
   }
 
   /* Узкая бордовая колонка слева от заголовка. Серый фон заголовка не закрашивается. */
@@ -3083,8 +3084,8 @@ body.modal-open .cookie-banner {
   }
 
   .hero__title {
-    max-width: calc(100vw - var(--hero-media) - var(--poster-w) - 76px);
-    font-size: clamp(20px, 1.7vw, 36px);
+    max-width: calc(100vw - min(58vw, (100svh - var(--promo-h, 0px)) * 0.8) - max(0px, (100vw - var(--wrap)) / 2) - var(--gutter) - 48px);
+    font-size: clamp(24px, 2.05vw, 42px);
   }
 
   .hero__title span {
@@ -3107,7 +3108,7 @@ body.modal-open .cookie-banner {
     right: 0;
     left: auto;
     height: 100%;
-    width: var(--hero-media);
+    width: min(58vw, 100svh * 0.8);
   }
 
   .hero__media-item {
