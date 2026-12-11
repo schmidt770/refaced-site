@@ -600,7 +600,7 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
 @media (min-width: 1080px) {
   .promo-on {
     --promo-h: 52px;
-    --sale-w: clamp(200px, 17vw, 260px);
+    --sale-w: clamp(150px, 12vw, 190px);
     --poster-w: var(--sale-w);
     --hero-media: min(46vw, calc((100svh - var(--promo-h)) * 0.66));
   }
