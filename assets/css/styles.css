@@ -3049,6 +3049,11 @@ body.modal-open .cookie-banner {
     pointer-events: none;
   }
 
+  /* Логотип на одной линии с текстом баннера. Без promo-on шапка сама возвращается в сетку. */
+  .promo-on .header__logo {
+    margin-left: calc(var(--sale-w) * 0.087 + 3px - max(0px, (100vw - var(--wrap)) / 2) - var(--gutter));
+  }
+
   .promo-on .hero::before {
     content: "";
     position: absolute;
