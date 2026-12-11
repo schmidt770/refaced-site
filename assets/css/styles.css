@@ -597,6 +597,8 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
 @media (min-width: 1080px) {
   .promo-on {
     --promo-h: 52px;
+    --hero-media: min(46vw, calc((100svh - var(--promo-h)) * 0.66));
+    --poster-w: clamp(190px, 17vw, 280px);
   }
 
   .promo-on .promo-bar {
@@ -2992,61 +2994,36 @@ body.modal-open .cookie-banner {
 
   .hero {
     flex-direction: row;
-    /* Левая колонка не уже самого плаката, иначе буквы уменьшаются. */
-    --hero-media: max(300px, min(52vw, calc(100vw - (100svh - var(--promo-h, 0px)) * 764 / 1024 - 24px)));
   }
 
   .hero__inner {
-    justify-content: flex-start;
+    justify-content: flex-end;
     gap: 28px;
     margin-top: 0;
     padding-top: calc(var(--header-h) + 28px);
+    padding-left: max(var(--gutter), calc(20px + var(--poster-w) + 32px - max(0px, (100vw - var(--wrap)) / 2)));
     padding-right: max(var(--gutter), calc(var(--hero-media) - max(0px, (100vw - var(--wrap)) / 2) + 36px));
-    padding-bottom: 28px;
+    padding-bottom: clamp(36px, 6vw, 72px);
   }
 
-  /* Плакат на всю левую часть, целиком, без обрезки букв. */
+  /* Плакат между левым краем экрана и заголовком. Серый фон вокруг не закрашивается. */
   .hero__sale-desktop {
     display: block;
     position: absolute;
-    z-index: -1;
-    top: 0;
-    left: calc((100% - 100vw) / 2);
-    width: calc(100vw - var(--hero-media));
-    height: 100%;
-    box-sizing: border-box;
-    padding-top: calc((100svh - var(--promo-h, 0px)) * 0.12);
+    z-index: 2;
+    top: var(--header-h);
+    left: 20px;
+    width: auto;
+    height: calc(100% - var(--header-h) - 28px);
+    max-width: var(--poster-w);
     object-fit: contain;
-    object-position: center bottom;
-    background: #470103;
+    object-position: left center;
     pointer-events: none;
   }
 
   .hero__title {
-    max-width: calc(100vw - var(--hero-media) - max(0px, (100vw - var(--wrap)) / 2) - var(--gutter) - 36px);
-    font-size: clamp(26px, 2.05vw, 36px);
-  }
-
-  /* Кнопки и адреса — в пустом месте плаката, под строкой «оправы…» и над сноской. */
-  .hero__actions {
-    position: absolute;
-    left: var(--gutter);
-    top: 71.5%;
-    z-index: 2;
-    margin-top: 0;
-  }
-
-  .hero__foot {
-    position: absolute;
-    left: var(--gutter);
-    right: max(var(--gutter), calc(var(--hero-media) - max(0px, (100vw - var(--wrap)) / 2) + 36px));
-    top: calc(71.5% + 56px);
-    bottom: auto;
-    z-index: 2;
-    width: auto;
-    margin: 0;
-    padding-top: 0;
-    border-top: 0;
+    max-width: calc(100vw - var(--hero-media) - 20px - var(--poster-w) - 56px);
+    font-size: clamp(20px, 1.7vw, 36px);
   }
 
   .hero__title span {
@@ -3060,6 +3037,7 @@ body.modal-open .cookie-banner {
 
   .hero__actions {
     gap: 18px 34px;
+    margin-top: 34px;
   }
 
   .hero__media {
@@ -3074,25 +3052,13 @@ body.modal-open .cookie-banner {
   .hero__media-item {
     object-position: 50% 20%;
     -webkit-mask-image:
-      linear-gradient(90deg, transparent 0%, #000 14%),
-      linear-gradient(to top, transparent 0%, #000 22%);
+      linear-gradient(90deg, transparent 0%, #000 34%),
+      linear-gradient(to top, transparent 0%, #000 26%);
     -webkit-mask-composite: source-in;
     mask-image:
-      linear-gradient(90deg, transparent 0%, #000 14%),
-      linear-gradient(to top, transparent 0%, #000 22%);
+      linear-gradient(90deg, transparent 0%, #000 34%),
+      linear-gradient(to top, transparent 0%, #000 26%);
     mask-composite: intersect;
-  }
-
-  .hero__media::before {
-    content: "";
-    position: absolute;
-    z-index: 2;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 16%;
-    background: linear-gradient(90deg, #470103 0%, rgba(71, 1, 3, 0) 100%);
-    pointer-events: none;
   }
 
   .hero__sale-mobile {
