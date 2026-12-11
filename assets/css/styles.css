@@ -763,8 +763,7 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
 }
 
 .hero__sale,
-.hero__sale-desktop,
-.hero__sale-copy {
+.hero__sale-desktop {
   display: none;
 }
 
@@ -3018,15 +3017,23 @@ body.modal-open .cookie-banner {
     padding-bottom: clamp(36px, 6vw, 72px);
   }
 
-  /* Баннер, не колонка на всю высоту: серый отступ слева и сверху, в серое растворяется только правый край. */
+  /* Баннер в сером поле: слева столько отступа, сколько остаётся до заголовка. Сетка заголовка не сдвигается. */
   .promo-on .hero__sale {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
     position: absolute;
     z-index: 2;
     top: var(--header-h);
-    left: 12px;
+    left: max(12px, calc(
+      max(0px, (100vw - var(--wrap)) / 2)
+      + max(var(--gutter), 12px + var(--sale-w) + 28px - max(0px, (100vw - var(--wrap)) / 2))
+      - var(--sale-w) - 28px
+    ));
     bottom: 8px;
     width: var(--sale-w);
+    padding: 0 14px 20%;
+    text-align: center;
     background: #470103;
     pointer-events: none;
   }
@@ -3042,27 +3049,9 @@ body.modal-open .cookie-banner {
     pointer-events: none;
   }
 
-  /* «WINTER SALE» начинается на одной высоте с «Бутики». */
-  .hero__title {
-    anchor-name: --hero-title;
-  }
-
-  .promo-on .hero__sale-copy {
-    display: block;
-    position: absolute;
-    z-index: 2;
-    top: anchor(--hero-title top);
-    left: calc(26px - max(0px, (100vw - var(--wrap)) / 2));
-    width: calc(var(--sale-w) - 28px);
-    padding: 0;
-    overflow: hidden;
-    text-align: center;
-    pointer-events: none;
-  }
-
-  .promo-on .hero__sale-desktop {
-    /* 42.6% высоты плаката — начало слова WINTER. Процент поля считается от ширины. */
-    margin-top: -57.1%;
+  .hero__sale-mid {
+    flex: none;
+    min-height: 0;
   }
 
   .promo-on .hero__sale-desktop {
@@ -3071,17 +3060,15 @@ body.modal-open .cookie-banner {
     width: 100%;
     height: auto;
     object-fit: fill;
-    /* Нижние 38% — мелкая строка про очки и сноска про бренды. Пишем их ниже, крупнее. */
-    clip-path: inset(0 0 38% 0);
-    margin-bottom: -50.94%;
+    /* Нижние 39% плаката — мелкая строка «оправы» и сноска. Их закрываем и пишем заново одним размером. */
+    clip-path: inset(0 0 39% 0);
+    margin-bottom: -52.27%;
   }
 
   .hero__sale-line,
   .hero__sale-note {
-    position: relative;
-    z-index: 2;
-    display: block;
-    margin: 16px 0 0;
+    margin: 10px 0 0;
+    padding: 0 6px;
     color: rgba(242, 237, 228, 0.88);
     font-size: 12px;
     font-weight: 400;
