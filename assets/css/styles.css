@@ -597,8 +597,9 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
 @media (min-width: 1080px) {
   .promo-on {
     --promo-h: 52px;
-    --hero-media: min(46vw, calc((100svh - var(--promo-h)) * 0.66));
-    --poster-w: clamp(190px, 17vw, 280px);
+    --poster-h: calc(100svh - var(--promo-h) - var(--header-h) - 8px);
+    --poster-w: min(calc(var(--poster-h) * 764 / 1024), calc(100vw - 640px));
+    --hero-media: max(220px, calc(100vw - var(--poster-w) - 420px));
   }
 
   .promo-on .promo-bar {
@@ -3001,7 +3002,7 @@ body.modal-open .cookie-banner {
     gap: 28px;
     margin-top: 0;
     padding-top: calc(var(--header-h) + 28px);
-    padding-left: max(var(--gutter), calc(20px + var(--poster-w) + 32px - max(0px, (100vw - var(--wrap)) / 2)));
+    padding-left: max(var(--gutter), calc(12px + var(--poster-w) + 28px - max(0px, (100vw - var(--wrap)) / 2)));
     padding-right: max(var(--gutter), calc(var(--hero-media) - max(0px, (100vw - var(--wrap)) / 2) + 36px));
     padding-bottom: clamp(36px, 6vw, 72px);
   }
@@ -3012,18 +3013,17 @@ body.modal-open .cookie-banner {
     position: absolute;
     z-index: 2;
     top: var(--header-h);
-    left: 20px;
-    width: auto;
-    height: calc(100% - var(--header-h) - 28px);
-    max-width: var(--poster-w);
-    object-fit: contain;
-    object-position: left center;
+    left: 12px;
+    width: var(--poster-w);
+    height: calc(var(--poster-w) * 1024 / 764);
+    object-fit: fill;
+    object-position: left top;
     pointer-events: none;
   }
 
   .hero__title {
-    max-width: calc(100vw - var(--hero-media) - 20px - var(--poster-w) - 56px);
-    font-size: clamp(20px, 1.7vw, 36px);
+    max-width: calc(100vw - var(--hero-media) - var(--poster-w) - 56px);
+    font-size: clamp(20px, 1.5vw, 23px);
   }
 
   .hero__title span {
