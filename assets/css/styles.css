@@ -597,9 +597,9 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
 @media (min-width: 1080px) {
   .promo-on {
     --promo-h: 52px;
-    --poster-h: calc(100svh - var(--promo-h) - var(--header-h) - 8px);
-    --poster-w: min(calc(var(--poster-h) * 764 / 1024), calc(100vw - 640px));
-    --hero-media: max(220px, calc(100vw - var(--poster-w) - 420px));
+    --sale-w: clamp(200px, 17vw, 260px);
+    --poster-w: var(--sale-w);
+    --hero-media: min(46vw, calc((100svh - var(--promo-h)) * 0.66));
   }
 
   .promo-on .promo-bar {
@@ -753,6 +753,7 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
   background: #4b0003;
 }
 
+.hero__sale,
 .hero__sale-desktop {
   display: none;
 }
@@ -3007,23 +3008,63 @@ body.modal-open .cookie-banner {
     padding-bottom: clamp(36px, 6vw, 72px);
   }
 
-  /* Плакат между левым краем экрана и заголовком. Серый фон вокруг не закрашивается. */
-  .hero__sale-desktop {
-    display: block;
+  /* Узкая бордовая колонка слева от заголовка. Серый фон заголовка не закрашивается. */
+  .promo-on .hero__sale {
+    display: flex;
+    flex-direction: column;
     position: absolute;
     z-index: 2;
     top: var(--header-h);
     left: 12px;
-    width: var(--poster-w);
-    height: calc(var(--poster-w) * 1024 / 764);
-    object-fit: fill;
-    object-position: left top;
+    bottom: 8px;
+    width: var(--sale-w);
+    background: #470103;
     pointer-events: none;
   }
 
+  .hero__sale-mid {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+  }
+
+  .promo-on .hero__sale-desktop {
+    display: block;
+    position: static;
+    width: 100%;
+    height: auto;
+    object-fit: fill;
+    /* Нижние 39% плаката — мелкая строка «оправы» и сноска. Их закрываем и пишем заново одним размером. */
+    clip-path: inset(0 0 39% 0);
+    margin-bottom: -52.27%;
+  }
+
+  .hero__sale-line,
+  .hero__sale-note {
+    margin: 0;
+    padding: 0 16px;
+    color: #f2ede4;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+  }
+
+  .hero__sale-line {
+    margin-top: 10px;
+  }
+
+  .hero__sale-note {
+    flex: none;
+    padding-bottom: 20px;
+    margin-top: 14px;
+  }
+
   .hero__title {
-    max-width: calc(100vw - var(--hero-media) - var(--poster-w) - 56px);
-    font-size: clamp(20px, 1.5vw, 23px);
+    max-width: calc(100vw - var(--hero-media) - var(--poster-w) - 76px);
+    font-size: clamp(20px, 1.7vw, 36px);
   }
 
   .hero__title span {
