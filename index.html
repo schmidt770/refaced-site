@@ -23,7 +23,7 @@
   <link rel="preload" href="assets/fonts/montserrat-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/img/hero-sale-mobile.jpg" as="image" media="(max-width: 1079px)" />
   <link rel="preload" href="assets/img/hero-sale-desktop.jpg" as="image" media="(min-width: 1080px)" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=44" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=46" />
   <script>
     document.documentElement.classList.add("js");
     try {
@@ -145,38 +145,36 @@
 
   <main id="top">
     <!-- ОБЛОЖКА -->
-    <section class="hero" data-hero-mode="sale">
+    <section class="hero" data-hero-mode="video">
       <div class="hero__media">
-        <div class="hero__media-item hero__media-item--sale is-active" data-hero-item="sale">
-          <img
-            class="hero__sale-desktop"
-            src="assets/img/hero-sale-desktop.jpg"
-            alt="Winter Sale −30% на все: оправы, солнцезащитные очки и линзы. Акция не распространяется на бренды Cartier и Matsuda. Подробности — в бутиках REFACED."
-            width="764"
-            height="1024"
-          />
-          <img
-            class="hero__sale-mobile"
-            src="assets/img/hero-sale-mobile.jpg"
-            alt="Winter Sale −30% на все: оправы, солнцезащитные очки и линзы. Акция не распространяется на бренды Cartier и Matsuda. Подробности — в бутиках REFACED."
-            width="1024"
-            height="576"
-          />
-        </div>
+        <img
+          class="hero__sale-mobile"
+          src="assets/img/hero-sale-mobile.jpg"
+          alt="Winter Sale −30% на все: оправы, солнцезащитные очки и линзы. Акция не распространяется на бренды Cartier и Matsuda. Подробности — в бутиках REFACED."
+          width="1024"
+          height="576"
+        />
         <video
-          class="hero__media-item"
-          data-hero-item="video"
+          class="hero__media-item is-active"
           src="assets/img/hero-video.mp4"
           poster="assets/img/hero-video-poster.jpg"
           width="864"
           height="1080"
+          autoplay
           muted
           loop
           playsinline
-          preload="auto"
+          preload="metadata"
         ></video>
       </div>
       <div class="wrap hero__inner">
+        <img
+          class="hero__sale-desktop"
+          src="assets/img/hero-sale-desktop.jpg"
+          alt="Winter Sale −30% на все: оправы, солнцезащитные очки и линзы. Акция не распространяется на бренды Cartier и Matsuda. Подробности — в бутиках REFACED."
+          width="764"
+          height="1024"
+        />
         <div class="hero__main">
           <p class="eyebrow hero__eyebrow">REFACED · Санкт-Петербург</p>
           <h1 class="hero__title"><span>Бутики премиальной оптики</span> <span>в&nbsp;Санкт-Петербурге</span> <span>с&nbsp;12-летней историей</span></h1>
@@ -1036,6 +1034,6 @@
 
   <script type="module" src="assets/js/source.js?v=39"></script>
   <script type="module" src="assets/js/cookie-consent.js?v=45"></script>
-  <script type="module" src="assets/js/main.js?v=45"></script>
+  <script type="module" src="assets/js/main.js?v=46"></script>
 </body>
 </html>

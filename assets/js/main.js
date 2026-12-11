@@ -36,57 +36,17 @@ function escapeHtml(value) {
     .replace(/"/g, "&quot;");
 }
 
-// Обложка: баннер акции, затем видео. Баннер дольше — это текущее сообщение.
-// Без анимации остаётся баннер: расшифровка звёздочки должна быть на экране.
+// Справа на обложке только видео. На телефоне его нет: там широкий баннер.
 function initHero() {
-  const hero = document.querySelector(".hero[data-hero-mode]");
-  if (!hero) return;
-  const items = [...hero.querySelectorAll("[data-hero-item]")];
-  const note = hero.querySelector(".hero__sale-note");
-  if (items.length < 2) return;
-  const hold = { sale: 10000, video: 6000 };
-  let index = Math.max(0, items.findIndex((item) => item.classList.contains("is-active")));
-  let timer = 0;
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  const show = (next) => {
-    items.forEach((item, i) => {
-      const on = i === next;
-      item.classList.toggle("is-active", on);
-      if (item.tagName === "VIDEO") {
-        if (on) item.play().catch(() => {});
-        else item.pause();
-      }
-    });
-    const mode = items[next].dataset.heroItem;
-    hero.dataset.heroMode = mode;
-    if (note) note.setAttribute("aria-hidden", mode === "sale" ? "false" : "true");
-    index = next;
+  const video = document.querySelector(".hero__media video");
+  if (!video) return;
+  const desktop = window.matchMedia("(min-width: 1080px)");
+  const sync = () => {
+    if (desktop.matches) video.play().catch(() => {});
+    else video.pause();
   };
-
-  const schedule = () => {
-    clearTimeout(timer);
-    if (reduced) return;
-    const mode = items[index].dataset.heroItem;
-    timer = setTimeout(() => {
-      if (document.hidden) return;
-      show((index + 1) % items.length);
-      schedule();
-    }, hold[mode] || 8000);
-  };
-
-  const saleIndex = items.findIndex((item) => item.dataset.heroItem === "sale");
-  show(reduced && saleIndex >= 0 ? saleIndex : index);
-  schedule();
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) clearTimeout(timer);
-    else schedule();
-  });
-
-  const media = hero.querySelector(".hero__media");
-  media.addEventListener("mouseenter", () => clearTimeout(timer));
-  media.addEventListener("mouseleave", schedule);
+  sync();
+  desktop.addEventListener("change", sync);
 }
 
 function initHeader() {

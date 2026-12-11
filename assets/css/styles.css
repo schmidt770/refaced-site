@@ -456,29 +456,23 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
   min-height: calc(100svh - var(--promo-h));
 }
 
-/* На телефоне слот один для баннера и видео. Баннер — ровно 16:9 под шапкой, целиком, как на макете. */
+/* На телефоне сверху широкий баннер, видео скрыто. */
 @media (max-width: 1079px) {
   .promo-on .hero__media {
     aspect-ratio: auto;
     height: calc(var(--header-h) + 56.25vw);
-  }
-
-  .hero[data-hero-mode="sale"] .hero__media {
     background: #4b0003;
   }
 
-  .hero__media-item--sale {
-    top: var(--header-h);
-    bottom: 0;
-    height: auto;
-  }
-
-  .hero[data-hero-mode="sale"] .hero__media::after {
+  .hero__media video {
     display: none;
   }
 
-  /* Заголовок не заезжает на сноску баннера. У видео отступ прежний, кадры кроссфейдятся. */
-  .hero[data-hero-mode="sale"] .hero__inner {
+  .hero__media::after {
+    display: none;
+  }
+
+  .hero__inner {
     margin-top: 10px;
   }
 }
@@ -615,7 +609,7 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
   }
 
   .promo-on .hero__media {
-    width: min(58vw, (100svh - var(--promo-h)) * 0.8);
+    width: var(--hero-media);
   }
 
   .promo-on .booking-intro {
@@ -742,36 +736,22 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
   opacity: 1;
 }
 
-/* Постер акции: на телефоне широкий макет, на компьютере высокий. Картинка целиком, без маски. */
-.hero__media-item--sale {
-  background: #4b0003;
-  -webkit-mask-image: none;
-  mask-image: none;
-}
-
-.hero__media-item--sale img {
+/* Баннер акции: на телефоне — широкий кадр вверху, на компьютере — узкий плакат слева от заголовка. */
+.hero__sale-mobile {
   position: absolute;
-  inset: 0;
+  top: var(--header-h);
+  right: 0;
+  bottom: 0;
+  left: 0;
   width: 100%;
-  height: 100%;
+  height: auto;
   object-fit: contain;
   object-position: center;
+  background: #4b0003;
 }
 
 .hero__sale-desktop {
   display: none;
-}
-
-/* Ниже шапки, на всю ширину: кадр 16:9 совпадает с макетом, буквы не уезжают под логотип. */
-@media (max-width: 1079px) {
-  .hero__media-item--sale {
-    top: var(--header-h);
-    right: 0;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: auto;
-  }
 }
 
 
@@ -3010,21 +2990,47 @@ body.modal-open .cookie-banner {
     display: none;
   }
 
-  /* Ширина = высота × 0,8 (кадр 4:5), чтобы фото 819×1024 не растягивалось на 1440×900. */
   .hero {
     flex-direction: row;
+    --hero-media: min(40vw, (100svh - var(--promo-h, 0px)) * 0.58);
+    --sale-col: clamp(168px, 18vw, 280px);
   }
 
   .hero__inner {
-    gap: 44px;
+    display: grid;
+    grid-template-columns: var(--sale-col) minmax(0, 1fr);
+    column-gap: 28px;
+    row-gap: 36px;
+    align-content: end;
+    align-items: center;
     margin-top: 0;
     padding-top: calc(var(--header-h) + 40px);
+    padding-right: max(var(--gutter), calc(var(--hero-media) - max(0px, (100vw - var(--wrap)) / 2) + 28px));
     padding-bottom: clamp(36px, 6vw, 72px);
   }
 
+  .hero__sale-desktop {
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    height: auto;
+    align-self: center;
+  }
+
+  .hero__main {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .hero__foot {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
   .hero__title {
-    max-width: calc(100vw - min(58vw, (100svh - var(--promo-h, 0px)) * 0.8) - max(0px, (100vw - var(--wrap)) / 2) - var(--gutter) - 48px);
-    font-size: clamp(30px, 2.55vw, 46px);
+    max-width: none;
+    font-size: clamp(23px, 2vw, 40px);
   }
 
   .hero__title span {
@@ -3047,7 +3053,7 @@ body.modal-open .cookie-banner {
     right: 0;
     left: auto;
     height: 100%;
-    width: min(58vw, 100svh * 0.8);
+    width: var(--hero-media);
   }
 
   .hero__media-item {
@@ -3062,47 +3068,8 @@ body.modal-open .cookie-banner {
     mask-composite: intersect;
   }
 
-  .hero[data-hero-mode="sale"] .hero__media {
-    background: #470103;
-  }
-
-  /* Высокий макет на всю панель, но не под плашку cookie: сноска остаётся над ней. */
-  .hero__media-item--sale {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    background: #470103;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-
   .hero__sale-mobile {
     display: none;
-  }
-
-  .hero__media-item--sale .hero__sale-desktop {
-    display: block;
-    top: 0;
-    right: 0;
-    bottom: auto;
-    left: 0;
-    width: 100%;
-    height: calc(100% - 230px);
-    object-fit: contain;
-    object-position: center bottom;
-  }
-
-  /* Переход от серой колонки к бордо. Буквы высокого макета начинаются левее, чем у широкого. */
-  .hero[data-hero-mode="sale"] .hero__media::before {
-    content: "";
-    position: absolute;
-    z-index: 2;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 18%;
-    background: linear-gradient(90deg, var(--ink) 0%, rgba(38, 38, 41, 0) 100%);
-    pointer-events: none;
   }
 
   .hero__media::after {
