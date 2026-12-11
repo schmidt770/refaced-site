@@ -763,7 +763,8 @@ body.menu-open .menu__nav a:nth-child(7) { transition-delay: 0.3s; }
 }
 
 .hero__sale,
-.hero__sale-desktop {
+.hero__sale-desktop,
+.hero__sale-copy {
   display: none;
 }
 
@@ -3019,19 +3020,49 @@ body.modal-open .cookie-banner {
 
   /* Тот же приём, что был у баннера справа: сам плакат, переход серого в бордо с внутреннего края, низ растворяется. Ширина — левой колонки. */
   .promo-on .hero__sale {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    display: block;
     position: absolute;
     z-index: 1;
     top: 0;
     left: 0;
     bottom: 0;
     width: var(--sale-w);
-    padding: 18% 20px 16%;
-    text-align: center;
     background: #470103;
     pointer-events: none;
+  }
+
+  /* «WINTER SALE» начинается на одной высоте с «Бутики». */
+  .hero__title {
+    anchor-name: --hero-title;
+  }
+
+  .promo-on .hero__sale-copy {
+    display: block;
+    position: absolute;
+    z-index: 2;
+    top: anchor(--hero-title top);
+    left: calc(0px - max(0px, (100vw - var(--wrap)) / 2));
+    width: var(--sale-w);
+    padding: 0 16px 0 14px;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .promo-on .hero::before {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--sale-w) * 0.74);
+    width: calc(var(--sale-w) * 0.26);
+    background: linear-gradient(90deg, rgba(38, 38, 41, 0) 0%, var(--ink) 100%);
+    pointer-events: none;
+  }
+
+  .promo-on .hero__sale-desktop {
+    /* 42.6% высоты плаката — начало слова WINTER. Процент поля считается от ширины. */
+    margin-top: -57.1%;
   }
 
   .promo-on .hero__sale-desktop {
@@ -3043,18 +3074,6 @@ body.modal-open .cookie-banner {
     /* Нижние 38% — мелкая строка про очки и сноска про бренды. Пишем их ниже, крупнее. */
     clip-path: inset(0 0 38% 0);
     margin-bottom: -50.94%;
-  }
-
-  .promo-on .hero__sale::after {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: 26%;
-    background: linear-gradient(90deg, rgba(38, 38, 41, 0) 0%, var(--ink) 100%);
-    pointer-events: none;
   }
 
   .hero__sale-line,
