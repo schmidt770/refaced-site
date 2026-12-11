@@ -3012,7 +3012,7 @@ body.modal-open .cookie-banner {
     gap: 28px;
     margin-top: 0;
     padding-top: calc(var(--header-h) + 28px);
-    padding-left: max(var(--gutter), calc(12px + var(--poster-w) + 28px - max(0px, (100vw - var(--wrap)) / 2)));
+    padding-left: max(var(--gutter), calc(12px + var(--poster-w) + clamp(40px, 40px + (100vw - 1080px) * 0.09, 72px) - max(0px, (100vw - var(--wrap)) / 2)));
     padding-right: max(var(--gutter), calc(var(--hero-media) - max(0px, (100vw - var(--wrap)) / 2) + 36px));
     padding-bottom: clamp(36px, 6vw, 72px);
   }
