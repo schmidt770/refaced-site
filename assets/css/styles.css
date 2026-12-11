@@ -3021,14 +3021,15 @@ body.modal-open .cookie-banner {
   .promo-on .hero__sale {
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
+    justify-content: center;
     position: absolute;
     z-index: 1;
     top: 0;
     left: 0;
     bottom: 0;
     width: var(--sale-w);
-    padding: 0 18px 20% 14px;
+    padding: 18% 20px 16%;
+    text-align: center;
     background: #470103;
     pointer-events: none;
   }
@@ -3061,15 +3062,19 @@ body.modal-open .cookie-banner {
     position: relative;
     z-index: 2;
     display: block;
-    margin: 0;
-    color: #f2ede4;
-    font-size: 15px;
-    font-weight: 500;
-    line-height: 1.35;
+    margin: 16px 0 0;
+    color: rgba(242, 237, 228, 0.88);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.45;
+    letter-spacing: 0.02em;
   }
 
   .hero__sale-note {
-    margin-top: 10px;
+    margin-top: 12px;
+    color: rgba(242, 237, 228, 0.62);
+    font-size: 11px;
+    line-height: 1.4;
   }
 
   .hero__title {
