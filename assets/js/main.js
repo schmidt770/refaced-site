@@ -38,15 +38,61 @@ function escapeHtml(value) {
 
 // Справа на обложке только видео. На телефоне его нет: там широкий баннер.
 function initHero() {
-  const video = document.querySelector(".hero__media video");
-  if (!video) return;
+  const hero = document.querySelector(".hero[data-hero-mode]");
+  const video = hero?.querySelector(".hero__media video");
+  if (!hero || !video) return;
   const desktop = window.matchMedia("(min-width: 1080px)");
-  const sync = () => {
-    if (desktop.matches) video.play().catch(() => {});
-    else video.pause();
+  const items = [...hero.querySelectorAll("[data-hero-item]")];
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hold = { sale: 10000, video: 6000 };
+  let index = Math.max(0, items.findIndex((item) => item.classList.contains("is-active")));
+  let timer = 0;
+
+  const show = (next) => {
+    if (next < 0) return;
+    items.forEach((item, i) => {
+      const on = i === next;
+      item.classList.toggle("is-active", on);
+      if (item.tagName === "VIDEO") {
+        if (on && !desktop.matches) item.play().catch(() => {});
+        else if (!on) item.pause();
+      }
+    });
+    hero.dataset.heroMode = items[next].dataset.heroItem;
+    index = next;
   };
+
+  const schedule = () => {
+    clearTimeout(timer);
+    if (reduced || desktop.matches || items.length < 2) return;
+    const mode = items[index]?.dataset.heroItem;
+    timer = setTimeout(() => {
+      if (document.hidden) return;
+      show((index + 1) % items.length);
+      schedule();
+    }, hold[mode] || 8000);
+  };
+
+  const sync = () => {
+    clearTimeout(timer);
+    if (desktop.matches) {
+      video.play().catch(() => {});
+      hero.dataset.heroMode = "video";
+      return;
+    }
+    video.pause();
+    const saleIndex = items.findIndex((item) => item.dataset.heroItem === "sale");
+    show(reduced ? saleIndex : index);
+    schedule();
+  };
+
   sync();
   desktop.addEventListener("change", sync);
+  document.addEventListener("visibilitychange", () => {
+    if (desktop.matches) return;
+    if (document.hidden) clearTimeout(timer);
+    else schedule();
+  });
 }
 
 function initHeader() {
