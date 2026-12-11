@@ -3021,7 +3021,6 @@ body.modal-open .cookie-banner {
   .promo-on .hero__sale {
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
     position: absolute;
     z-index: 2;
     top: var(--header-h);
@@ -3032,7 +3031,7 @@ body.modal-open .cookie-banner {
     ));
     bottom: 8px;
     width: var(--sale-w);
-    padding: 0 14px 20%;
+    padding: 0 14px 18px;
     text-align: center;
     background: #470103;
     pointer-events: none;
@@ -3050,7 +3049,10 @@ body.modal-open .cookie-banner {
   }
 
   .hero__sale-mid {
-    flex: none;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     min-height: 0;
   }
 
@@ -3077,10 +3079,11 @@ body.modal-open .cookie-banner {
   }
 
   .hero__sale-note {
-    margin-top: 12px;
-    color: rgba(242, 237, 228, 0.62);
-    font-size: 11px;
-    line-height: 1.4;
+    flex: none;
+    margin-top: 0;
+    color: rgba(242, 237, 228, 0.88);
+    font-size: 12px;
+    line-height: 1.45;
   }
 
   .hero__title {
