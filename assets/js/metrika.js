@@ -4,6 +4,9 @@
 // (кроме поискового запроса без цифр телефона и e-mail — catalog_search_empty в main.js).
 
 const COUNTER_ID = 114999865;
+// Пять целей из рекомендации. В кабинете Метрики их нужно завести как «JavaScript-событие»
+// с этими идентификаторами: phone_click, telegram_click (Telegram и WhatsApp),
+// booking_open, contacts_view, boutique_open.
 // Демо на GitHub Pages и локальный просмотр не пишут статистику в счётчик сайта.
 const HOSTS = ["refaced.ru", "www.refaced.ru"];
 
@@ -63,7 +66,7 @@ function linkGoal(node) {
   const href = node.getAttribute("href") || "";
   if (href.startsWith("tel:")) return "phone_click";
   if (href.startsWith("mailto:")) return "email_click";
-  if (href.startsWith("https://t.me/")) return "telegram_click";
+  if (/^https:\/\/(t\.me\/|wa\.me\/|api\.whatsapp\.com\/)/.test(href)) return "telegram_click";
   if (/^https:\/\/(yandex\.ru\/maps|2gis\.ru)\//.test(href)) return "map_click";
   return null;
 }
@@ -90,9 +93,28 @@ function bindGoals() {
       const params = goalParams(node);
       reachGoal(goal, params);
       if (LEAD_VIA[goal]) reachGoal("lead", { via: LEAD_VIA[goal], place: params.place });
+      if (goal === "map_click" && params.boutique) {
+        reachGoal("boutique_open", { boutique: params.boutique, place: params.place });
+      }
     },
     true
   );
 }
 
+// Просмотр блока бутиков — один раз за визит. В Метрике это цель contacts_view.
+function watchContacts() {
+  const section = document.querySelector("#boutiques");
+  if (!section || !("IntersectionObserver" in window)) return;
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      reachGoal("contacts_view", { place: "boutiques" });
+      observer.disconnect();
+    },
+    { threshold: 0.3 }
+  );
+  observer.observe(section);
+}
+
 bindGoals();
+watchContacts();

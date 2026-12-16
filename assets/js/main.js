@@ -1,5 +1,5 @@
-import { mountBooking, selectBoutique, setFitting } from "./booking.js?v=45";
-import { reachGoal, viewProduct } from "./metrika.js?v=45";
+import { mountBooking, selectBoutique, setFitting } from "./booking.js?v=46";
+import { reachGoal, viewProduct } from "./metrika.js?v=46";
 
 const priceFormat = new Intl.NumberFormat("ru-RU");
 
