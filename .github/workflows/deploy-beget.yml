@@ -36,5 +36,6 @@ jobs:
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
           rsync -rlz --checksum --delete --chmod=D755,F644 \
+            --exclude='/assets/data/catalog.json' --exclude='/assets/img/frames/' \
             --exclude='.git*' --exclude='.env*' --exclude='.DS_Store' --exclude='scripts/' --exclude='.well-known/' \
             ./ "$USER@$HOST:$TARGET"
