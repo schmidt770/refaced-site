@@ -1,4 +1,4 @@
-import { mountBooking, selectBoutique, setFitting } from "./booking.js?v=46";
+import { mountBooking, selectBoutique, setFitting } from "./booking.js?v=47";
 import { reachGoal, viewProduct } from "./metrika.js?v=46";
 
 const priceFormat = new Intl.NumberFormat("ru-RU");
@@ -307,7 +307,48 @@ function fallbackSvgHtml(product) {
     </div>`;
 }
 
-function productHtml(product, order) {
+function pricesFor(product, state = {}) {
+  if (!product.pricesByBoutique) return [product.price || 0];
+  const options = state.boutique
+    ? product.pricesByBoutique[state.boutique] || []
+    : Object.values(product.pricesByBoutique).flat();
+  return [...new Set(options)].filter(price =>
+    (state.priceMin == null || price >= state.priceMin) &&
+    (state.priceMax == null || price <= state.priceMax)
+  ).sort((a, b) => a - b);
+}
+
+function priceLabel(product, state) {
+  const values = pricesFor(product, state);
+  if (!values.length) return priceFormat.format(product.price) + " ₽";
+  return (values.length > 1 ? "от " : "") + priceFormat.format(values[0]) + " ₽";
+}
+
+function boutiquePrices(product, id) {
+  const values = product.pricesByBoutique?.[id];
+  return values?.length ? "<p>" + values.map(value => priceFormat.format(value) + " ₽").join(" / ") + "</p>" : "";
+}
+
+async function currentCatalog() {
+  // A short status request also wakes the daily job if the scheduled check was missed.
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 1800);
+  let version = Math.floor(Date.now() / 3600000);
+  try {
+    const status = await fetch("api/catalog.php", { cache: "no-store", signal: controller.signal, credentials: "omit" });
+    if (status.ok && status.headers.get("content-type")?.includes("application/json")) {
+      const data = await status.json();
+      if (/^\d+-\d+$/.test(data.version)) version = data.version;
+    }
+  } catch {
+    // The last validated static file remains available when PHP is offline.
+  } finally {
+    clearTimeout(timer);
+  }
+  return fetch("assets/data/catalog.json?v=" + version, { cache: "no-cache" });
+}
+
+function productHtml(product, order, state) {
   const delay = Math.min(order, 11) * 0.04;
   const boutiques = (product.boutiques || [])
     .map((b) => `<span class="product__badge">${escapeHtml(BOUTIQUE_NAMES[b] || b)}</span>`)
@@ -333,7 +374,7 @@ function productHtml(product, order) {
       <h3 class="product__title">${escapeHtml(product.model || product.title.replace(product.brand, "").trim())}</h3>
       <div class="product__meta">
         <span>${escapeHtml(product.type)}</span>
-        ${product.price ? `<b>${priceFormat.format(product.price)} ₽</b>` : ""}
+        ${product.price ? `<b>${priceLabel(product, state)}</b>` : ""}
       </div>
     </article>`;
 }
@@ -365,7 +406,7 @@ async function initCatalog() {
   const byFamily = new Map();
 
   try {
-    const response = await fetch("assets/data/catalog.json?v=15");
+    const response = await currentCatalog();
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     products = (await response.json()).products || [];
   } catch (error) {
@@ -394,7 +435,7 @@ async function initCatalog() {
       if (key) shapeCounts.set(key, (shapeCounts.get(key) || 0) + 1);
     });
     if (p.price && p.price > 0) {
-      if (p.price < catalogMinPrice) catalogMinPrice = p.price;
+      catalogMinPrice = Math.min(catalogMinPrice, ...pricesFor(p));
       if (p.price > catalogMaxPrice) catalogMaxPrice = p.price;
     }
   });
@@ -479,9 +520,10 @@ async function initCatalog() {
 
   function matchesFilters(item, ignoreType = false) {
     if (!ignoreType && state.type && item.type !== state.type) return false;
-    const price = item.price || 0;
-    if (state.priceMin !== null && price < state.priceMin) return false;
-    if (state.priceMax !== null && price > state.priceMax) return false;
+    if (!pricesFor(item, state).some(price =>
+      (state.priceMin == null || price >= state.priceMin) &&
+      (state.priceMax == null || price <= state.priceMax)
+    )) return false;
     if (state.boutique && !(item.boutiques || []).includes(state.boutique)) return false;
     if (state.brand && item.brand !== state.brand) return false;
     if (state.shape) {
@@ -568,11 +610,11 @@ async function initCatalog() {
       const bHasPhoto = b.photo ? 0 : 1;
       if (state.sort === "price-desc") {
         if (aHasPhoto !== bHasPhoto && !state.brand && !state.q) return aHasPhoto - bHasPhoto;
-        return (b.price || 0) - (a.price || 0);
+        return pricesFor(b, state)[0] - pricesFor(a, state)[0];
       }
       if (state.sort === "price-asc") {
         if (aHasPhoto !== bHasPhoto && !state.brand && !state.q) return aHasPhoto - bHasPhoto;
-        return (a.price || 0) - (b.price || 0);
+        return pricesFor(a, state)[0] - pricesFor(b, state)[0];
       }
       if (state.sort === "brand-asc") {
         if (aHasPhoto !== bHasPhoto && !state.brand && !state.q) return aHasPhoto - bHasPhoto;
@@ -585,7 +627,7 @@ async function initCatalog() {
       const bBout = (b.boutiques || []).length;
       const aBout = (a.boutiques || []).length;
       if (bBout !== aBout) return bBout - aBout;
-      return (b.price || 0) - (a.price || 0);
+      return pricesFor(b, state)[0] - pricesFor(a, state)[0];
     });
 
     const total = filtered.length;
@@ -608,7 +650,7 @@ async function initCatalog() {
       const emptyReset = grid.querySelector("[data-empty-reset]");
       if (emptyReset) emptyReset.addEventListener("click", resetAllFilters);
     } else {
-      grid.innerHTML = slice.map(productHtml).join("");
+      grid.innerHTML = slice.map((item, order) => productHtml(item, order, state)).join("");
     }
 
     if (moreWrap && moreBtn) {
@@ -772,10 +814,10 @@ async function initCatalog() {
       sku: product.sku,
       brand: product.brand,
       type: product.type,
-      price_band: priceBand(product.price),
+      price_band: priceBand(pricesFor(product, state)[0] || product.price),
       availability: availability(product)
     });
-    viewProduct({ id: product.sku, name: product.title, brand: product.brand, category: product.type, price: product.price });
+    viewProduct({ id: product.sku, name: product.title, brand: product.brand, category: product.type, price: pricesFor(product, state)[0] || product.price });
 
     const fam = getBaseModelFamily(product);
     const siblings = (byFamily.get(fam) || []).filter((s) => s.model !== product.model || s.sku === product.sku);
@@ -807,7 +849,7 @@ async function initCatalog() {
         <div class="pm__body">
           <p class="pm__brand">${escapeHtml(product.brand)}</p>
           <h2 class="pm__title" id="pm-title">${escapeHtml(product.title)}</h2>
-          ${product.price ? `<p class="pm__price">${priceFormat.format(product.price)} ₽</p>` : ""}
+          ${product.price ? `<p class="pm__price">${priceLabel(product, state)}</p>` : ""}
 
           <p class="pm__section-label">Наличие в бутиках Санкт-Петербурга</p>
           <div class="pm__boutiques">
@@ -818,6 +860,7 @@ async function initCatalog() {
               </div>
               <p>наб. реки Мойки, 58</p>
               <span class="pm__boutique-status">${hasMoyka ? "В наличии" : "Нет в наличии"}</span>
+              ${boutiquePrices(product, "moyka")}
             </div>
             <div class="pm__boutique ${hasPetrovsky ? "is-available" : ""}">
               <div class="pm__boutique-head">
@@ -826,6 +869,7 @@ async function initCatalog() {
               </div>
               <p>Петровский пр., 22, корп. 2</p>
               <span class="pm__boutique-status">${hasPetrovsky ? "В наличии" : "Нет в наличии"}</span>
+              ${boutiquePrices(product, "petrovsky")}
             </div>
           </div>
 

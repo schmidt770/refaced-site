@@ -149,6 +149,42 @@
     "md5": "0af51ef31831468b3905ccfe08e35c83",
     "verified_at": "2026-12-10"
   },
+  "6YD_Lunettes_25": {
+    "status": "verified",
+    "page": "https://retrosuperfuture.com/products/i70o",
+    "image": "https://cdn.shopify.com/s/files/1/0072/4672/files/E007_6YD.jpg?v=1789742000",
+    "proof": "MM6 | Lunettes 25 Optiques Noires | REGULAR / R ( 55 ) | 6YD | Color_BLACK Material_Acetate",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "e39b64e4e9593db0b1aa3c78dbc82950",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
+  "82O_Numero_145": {
+    "status": "verified",
+    "page": "https://retrosuperfuture.com/products/i1y7",
+    "image": "https://cdn.shopify.com/s/files/1/0072/4672/files/01_E007_82O.jpg?v=1754553055",
+    "proof": "RETROSUPERFUTURE | Numero 145 Nero | REGULAR / R ( 53 ) | 82O | Material_Acetate",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "a3c6b89e641076ff7392d911b1199a6a",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
+  "8K8_Numero_153_3627": {
+    "status": "verified",
+    "page": "https://retrosuperfuture.com/products/i85d",
+    "image": "https://cdn.shopify.com/s/files/1/0072/4672/files/E007_8K8.jpg?v=1769679647",
+    "proof": "RETROSUPERFUTURE | Numero 153 3627 | REGULAR / R ( 55 ) | 8K8 | Color_HAVANA",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "47c05e5337b7e81c691ded7697eb31e3",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
   "8WU_Amata_Estate_Menta": {
     "status": "verified",
     "page": "https://retrosuperfuture.com/products/iilj",
@@ -158,6 +194,18 @@
     "method": "identical-to-reference",
     "md5": "da37a3600118d3be8c2190af28e267af",
     "verified_at": "2026-12-10"
+  },
+  "97O_Lunettes_9_Havana": {
+    "status": "verified",
+    "page": "https://retrosuperfuture.com/products/is1j",
+    "image": "https://cdn.shopify.com/s/files/1/0072/4672/files/E007_97O.jpg?v=1769587227",
+    "proof": "MM6 | Lunettes 9 Optiques Écailles | REGULAR / R ( 54 ) | 97O | Color_HAVANA Material_Acetate",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "6a42f8246f768826c933369b37f87ec0",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
   },
   "9I2_America_Refined_52": {
     "status": "verified",
@@ -701,6 +749,18 @@
     "md5": "9c23e2afb303e5ce600770d2ff834f30",
     "verified_at": "2026-12-10"
   },
+  "D5J_Lunettes_14_Greay": {
+    "status": "verified",
+    "page": "https://retrosuperfuture.com/products/ieyo",
+    "image": "https://cdn.shopify.com/s/files/1/0072/4672/files/E007_D5J.jpg?v=1769587707",
+    "proof": "MM6 | Lunettes 14 Optiques Grises | REGULAR / R ( 55 ) | D5J | Color_GREY Material_Acetate",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "f75fba82e9a9c6ecfc966d5ca2c20749",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
   "DABBIS_GLS": {
     "status": "verified",
     "page": "https://www.eurooptica.com/products/gotti-dabbis-eyeglasses?variant=43665434214643",
@@ -1115,6 +1175,30 @@
     "md5": "7de3d3adf146495b0436931f1fce5d02",
     "verified_at": "2026-12-10"
   },
+  "H81_SG_GD": {
+    "status": "verified",
+    "page": "https://www.kuboraum.com/masks/h81-gold/",
+    "image": "https://www.kuboraum.com/wp-content/uploads/2026/10/H81-GD-1-lenti.jpg",
+    "proof": "Kuboraum | H81 GOLD | CODE: H81 GD | MATERIAL: METAL + ACETATE TEMPLE TIPS | COLOR: LIGHT GOLD | LENS: 24H LIGHT GREEN | LENS WIDTH: 44 mm | H81 GD",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "1569c4b7bcef304f13d36ab300ce68a2",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
+  "H83_SG_RH": {
+    "status": "verified",
+    "page": "https://www.kuboraum.com/masks/h83-gun-metal/",
+    "image": "https://www.kuboraum.com/wp-content/uploads/2026/10/H83-RH-1.jpg",
+    "proof": "Kuboraum | H83 GUN METAL | CODE: H83 RH | MATERIAL: METAL + ACETATE TEMPLE TIPS | COLOR: GUN METAL | LENS: 24H LIGHT GREEN | LENS WIDTH: 40 mm | H83 RH",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "5855865a85caf796bf51a0b4949cd3da",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
   "Hamlin_C-003": {
     "status": "verified",
     "page": "https://kaleoscollection.com/products/hamlin-silver",
@@ -1154,6 +1238,42 @@
     "method": "downloaded-from-reference",
     "md5": "6cfd0ac1572cf17e20a54b11d8ea7b61",
     "verified_at": "2026-12-10"
+  },
+  "I01_BSB": {
+    "status": "verified",
+    "page": "https://www.kuboraum.com/masks/i01-black-shine-2/",
+    "image": "https://www.kuboraum.com/wp-content/uploads/2026/10/I01-BSB-1.jpg",
+    "proof": "Kuboraum | I01 BLACK SHINE | CODE: I01 BSB | MATERIAL: ACETATE | COLOR: BLACK SHINE | TEMPLES COLOR: TRANSPARENT DARK GREY + CARAMEL + TRANSPARENT BROWN + TRANSPARENT GREEN | LENS: CLEAR | LENS WIDTH: 51 mm | I01 BSB",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "244af73e50a29e6c0b8c9575ae572e62",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
+  "I03_BM": {
+    "status": "verified",
+    "page": "https://www.kuboraum.com/masks/i03-black-matt/",
+    "image": "https://www.kuboraum.com/wp-content/uploads/2026/10/I03-BM-1.jpg",
+    "proof": "Kuboraum | I03 BLACK MATT | CODE: I03 BM | MATERIAL: ACETATE | COLOR: BLACK MATT | TEMPLES COLOR: TRANSPARENT GREY + TRANSPARENT BLUE + CHAMPAGNE + TRANSPARENT MILITARY GREEN | LENS: CLEAR | LENS WIDTH: 51 mm | I03 BM",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "0b16ed4dcb4226069ef909935d3a8710",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
+  "I05_BS": {
+    "status": "verified",
+    "page": "https://www.kuboraum.com/masks/i05-black-shine/",
+    "image": "https://www.kuboraum.com/wp-content/uploads/2026/10/I05-BS-1.jpg",
+    "proof": "Kuboraum | I05 BLACK SHINE | CODE: I05 BS | MATERIAL: ACETATE | COLOR: BLACK SHINE | TEMPLES COLOR: TRANSPARENT BROWN + TRANSPARENT FUCHSIA + TRANSPARENT YELLOW + TRANSPARENT GREY | LENS: CLEAR | LENS WIDTH: 50 mm | I05 BS",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "a20dcf09a15b3b43642f7b0ad8316697",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
   },
   "JENSON_BLKM": {
     "status": "verified",
@@ -1201,6 +1321,30 @@
     "removed_md5": "e78b9f024bd6e470069be0d952350085",
     "rejected_at": "2026-12-10"
   },
+  "K50_SG_BB": {
+    "status": "verified",
+    "page": "https://www.kuboraum.com/masks/k50-black-shine-gun-metal/",
+    "image": "https://www.kuboraum.com/wp-content/uploads/2026/10/K50-BB-1.jpg",
+    "proof": "Kuboraum | K50 BLACK SHINE + GUN METAL | CODE: K50 BB | MATERIAL: ACETATE & METAL | COLOR: BLACK SHINE, GUN METAL | TEMPLES COLOR: BLACK SHINE | LENS: 24H LIGHT GREY | LENS WIDTH: 37 mm | K50 BB",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "fc113037c3c654a88d133d582e55cd78",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
+  "K62_BS_NE": {
+    "status": "verified",
+    "page": "https://www.kuboraum.com/masks/k62-noir-eclipse/",
+    "image": "https://www.kuboraum.com/wp-content/uploads/2026/10/K62-BS-1.jpg",
+    "proof": "Kuboraum | K62 NOIR ECLIPSE | CODE: K62 BS NE | MATERIAL: ACETATE | COLOR: BLACK SHINE, HANDCRAFT FINISHING | LENS: CLEAR | LENS WIDTH: 51 mm | K62 BS NE",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "82a5d77a75f7e6629954c0f80644b056",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
   "Kiki_Aubergine": {
     "status": "verified",
     "page": "https://www.eurooptica.com/products/ic-berlin-kiki-eyeglasses?variant=46300240806131",
@@ -1230,6 +1374,54 @@
     "method": "downloaded-from-reference",
     "md5": "6407c117424f286525fd35868c3a497e",
     "verified_at": "2026-12-10"
+  },
+  "L10_BS": {
+    "status": "verified",
+    "page": "https://www.kuboraum.com/masks/l10-black-shine/",
+    "image": "https://www.kuboraum.com/wp-content/uploads/2026/03/L10-BS-1.jpg",
+    "proof": "Kuboraum | L10 BLACK SHINE | CODE: L10 BS | MATERIAL: HIGH DENSITY ACETATE | COLOR: BLACK SHINE | LENS: CLEAR | LENS WIDTH: 58 mm | L10 BS",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "89f0fd4301d4ca47fb531df9f7fbf80f",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
+  "L11_BS": {
+    "status": "verified",
+    "page": "https://www.kuboraum.com/masks/l11-black-shine/",
+    "image": "https://www.kuboraum.com/wp-content/uploads/2026/03/L11-BS-1.jpg",
+    "proof": "Kuboraum | L11 BLACK SHINE | CODE: L11 BS | MATERIAL: HIGH DENSITY ACETATE | COLOR: BLACK SHINE | LENS: CLEAR | LENS WIDTH: 49 mm | L11 BS",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "fdd89cf408e45c598e183820300f7da2",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
+  "L14_BL": {
+    "status": "verified",
+    "page": "https://www.kuboraum.com/masks/l14-dark-blue/",
+    "image": "https://www.kuboraum.com/wp-content/uploads/2026/10/L14-BL-1.jpg",
+    "proof": "Kuboraum | L14 DARK BLUE | CODE: L14 BL | MATERIAL: HIGH DENSITY ACETATE | COLOR: DARK BLUE | LENS: CLEAR | LENS WIDTH: 50 mm | L14 BL",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "eecda22a72eb11727a8e52c65565589a",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
+  "L15_BM": {
+    "status": "verified",
+    "page": "https://www.kuboraum.com/masks/l15-black-matt/",
+    "image": "https://www.kuboraum.com/wp-content/uploads/2026/10/L15-BM-1.jpg",
+    "proof": "Kuboraum | L15 BLACK MATT | CODE: L15 BM | MATERIAL: HIGH DENSITY ACETATE | COLOR: BLACK MATT | LENS: CLEAR | LENS WIDTH: 48 mm | L15 BM",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "51d9da056e1ad340f52523dc0937409b",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
   },
   "L3Q_Numero_135_Black": {
     "status": "verified",
@@ -1477,6 +1669,30 @@
     "md5": "bbdcb649530ddf2c91c1d7d0946b61e4",
     "verified_at": "2026-12-10"
   },
+  "M1035_DTO": {
+    "status": "verified",
+    "page": "https://www.matsuda.com/products/m1035-rx",
+    "image": "https://cdn.shopify.com/s/files/1/2804/9252/files/b30cdea00e356da5a961889896f68320_03157bb2-fbe0-4691-9697-3071d66d061d.jpg?v=1728337367",
+    "proof": "Matsuda | M1035 | Dark Tortoise / Clear Lens / 54-20-145 | M1035.RX.DTO.54",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "71fd7fb40667fc84c50d232440b8522d",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
+  "M1040_BLK": {
+    "status": "verified",
+    "page": "https://www.matsuda.com/products/m1040-sg",
+    "image": "https://cdn.shopify.com/s/files/1/2804/9252/files/matsuda-sunglass-m1040-blk-54-front_56ca5ef7-8de4-41cc-b9a9-4be69f7a79db.jpg?v=1756226685",
+    "proof": "Matsuda | M1040 | Black / Cobalt Blue / 54-20-145 | M1040.SG.BLK.54 | ",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "f1f7491d0a78766d57a1c1dd1f287d49",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
   "M1041_MBK-BLK": {
     "status": "verified",
     "page": "https://www.matsuda.com/products/m1041-rx?variant=48521893019898",
@@ -1707,6 +1923,42 @@
     "md5": "38259e0e9c7231a72935218b263d2f07",
     "verified_at": "2026-12-10"
   },
+  "M3169_SG_PW": {
+    "status": "verified",
+    "page": "https://www.matsuda.com/products/m3169-sg",
+    "image": "https://cdn.shopify.com/s/files/1/2804/9252/files/matsuda-sunglass-m3169-pw-50-front.jpg?v=1769191106",
+    "proof": "Matsuda | M3169 | Palladium White / Grey Gradient / 50-22-145 | M3169.SG.PW.50 | ",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "69bfb9938b16afe6d4ff9461bd71c125",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
+  "M5002_PW": {
+    "status": "verified",
+    "page": "https://www.matsuda.com/products/m5002-rx",
+    "image": "https://cdn.shopify.com/s/files/1/2804/9252/files/matsuda-eyewear-m5002-pw-47-front.jpg?v=1762284126",
+    "proof": "Matsuda | M5002 | Palladium White / Clear  Lens / 47-22-145 | M5002.RX.PW.47 | ",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "2ce31528c00ca32ccd7b312f15d75736",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
+  "M5002_PW2": {
+    "status": "verified",
+    "page": "https://www.matsuda.com/products/m5002-sg",
+    "image": "https://cdn.shopify.com/s/files/1/2804/9252/files/matsuda-sunglass-m5002-pw2-47-front.jpg?v=1762374632",
+    "proof": "Matsuda | M5002 | Palladium White / Café Violet Gradient / 47-22-145 | M5002.SG.PW2.47 | ",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "6117151393b6228336b0fb8c9ba65ca7",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
   "M5009_AG-DTO": {
     "status": "verified",
     "page": "https://www.eurooptica.com/products/matsuda-m5009-eyeglasses?variant=49377187496179",
@@ -1726,6 +1978,18 @@
     "method": "identical-to-reference",
     "md5": "990f31620da13294d628379810675dea",
     "verified_at": "2026-12-10"
+  },
+  "M5009_RTM-MBK": {
+    "status": "verified",
+    "page": "https://www.matsuda.com/products/m5009-rx",
+    "image": "https://cdn.shopify.com/s/files/1/2804/9252/files/aff44159c8b21b9f56423c9fce04bcd9.jpg?v=1776805278",
+    "proof": "Matsuda | M5009 | Ruthenium - Matte Black / Geometric Clear Lens / 52-22-145 | M5009.RX.RTM-MBK.52 | ",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "8bbf2bc10865b08bd9f0e06c83bf9ee9",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
   },
   "M5010_SG_BS-BLK": {
     "status": "verified",
@@ -1756,6 +2020,18 @@
     "method": "identical-to-reference",
     "md5": "9c84d188d1f2af9319e8ff30f6879008",
     "verified_at": "2026-12-10"
+  },
+  "MHB_Lunettes_29": {
+    "status": "verified",
+    "page": "https://retrosuperfuture.com/products/i9rt",
+    "image": "https://cdn.shopify.com/s/files/1/0072/4672/files/E007_MHB.jpg?v=1789742160",
+    "proof": "MM6 | Lunettes 29 Optiques Noires | REGULAR / R ( 54 ) | MHB | Color_BLACK Material_Acetate",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "f805dcef47f6c306ab8053c686a8fc3e",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
   },
   "MIDNIGHT_SPECIAL_12K_Gold_DRX-2010D-60": {
     "status": "verified",
@@ -2267,6 +2543,18 @@
     "md5": "2e9f25c2acd9a50fe0bedf3eba6f8999",
     "verified_at": "2026-12-10"
   },
+  "Mod_7120_col_003": {
+    "status": "verified",
+    "page": "https://www.cazal-eyewear.com/products/mod-7120",
+    "image": "https://cdn.shopify.com/s/files/1/0783/7453/5469/files/11-7120003.front.jpg?v=1775013770",
+    "proof": "op Couture Brillen GmbH | MOD 7120 | 003 khaki-gunmetal | 11-71200035519 | ",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "1aa0d94812e4b5185678fddf0dd2d698",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
   "Mod_725_3_col_001": {
     "status": "verified",
     "page": "https://www.eurooptica.com/products/cazal-725-3-sunglasses?variant=43659611701491",
@@ -2366,6 +2654,54 @@
     "method": "identical-to-reference",
     "md5": "40c7f6c723a56d3f0a97b8ece854b4ac",
     "verified_at": "2026-12-10"
+  },
+  "Mod_9115_col_002": {
+    "status": "verified",
+    "page": "https://www.cazal-eyewear.com/products/mod-9115",
+    "image": "https://cdn.shopify.com/s/files/1/0783/7453/5469/files/11-9115002.front.jpg?v=1786417578",
+    "proof": "op Couture Brillen GmbH | MOD 9115 | 002 khaki-gold | 11-91150026312 | ",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "ad96a4a2ae59b7bc1046e9470213b985",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
+  "Mod_9115_col_003": {
+    "status": "verified",
+    "page": "https://www.cazal-eyewear.com/products/mod-9115",
+    "image": "https://cdn.shopify.com/s/files/1/0783/7453/5469/files/11-9115003.front.jpg?v=1786417578",
+    "proof": "op Couture Brillen GmbH | MOD 9115 | 003 black-gunmetal | 11-91150036312 | ",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "44c91c20a8475cc29c97f3f0e81a5891",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
+  "Mod_9117_col_003": {
+    "status": "verified",
+    "page": "https://www.cazal-eyewear.com/products/mod-9117",
+    "image": "https://cdn.shopify.com/s/files/1/0783/7453/5469/files/11-9117003.front.jpg?v=1786417640",
+    "proof": "op Couture Brillen GmbH | MOD 9117 | 003 khaki-gunmetal | 11-91170036313 | ",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "8a2978dace7ee7dc9678ee3a543aee50",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
+  "Mod_9511_col_003": {
+    "status": "verified",
+    "page": "https://www.cazal-eyewear.com/products/mod-9511",
+    "image": "https://cdn.shopify.com/s/files/1/0783/7453/5469/files/11-9511003.front.jpg?v=1775618307",
+    "proof": "op Couture Brillen GmbH | MOD 9511 | 003 silver | 11-95110035714 | ",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "da49b919c5aea4aa211ade98bb60049f",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
   },
   "Mod_955_col_011": {
     "status": "verified",
@@ -2546,6 +2882,138 @@
     "method": "identical-to-reference",
     "md5": "8a4e1c7f6c55b727739ae58f786c7179",
     "verified_at": "2026-12-10"
+  },
+  "P27_BS": {
+    "status": "verified",
+    "page": "https://www.kuboraum.com/masks/p27-black-shine/",
+    "image": "https://www.kuboraum.com/wp-content/uploads/2026/10/P27-BS-1.jpg",
+    "proof": "Kuboraum | P27 BLACK SHINE | CODE: P27 BS | MATERIAL: ACETATE | COLOR: BLACK SHINE | TEMPLES COLOR: BLACK SHINE + LIGHT HAVANA | LENS: CLEAR | LENS WIDTH: 48 mm | P27 BS",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "087d53bbe0c973d629f6f59a80b9e6e1",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
+  "P2_SG_GRY": {
+    "status": "verified",
+    "page": "https://www.kuboraum.com/masks/p2-transparent-dark-grey/",
+    "image": "https://www.kuboraum.com/wp-content/uploads/2026/03/P2-GRY-1.jpg",
+    "proof": "Kuboraum | P2 TRANSPARENT DARK GREY | CODE: P2 GRY | MATERIAL: ACETATE | COLOR: TRANSPARENT DARK GREY | TEMPLES COLOR: BLACK SHINE + LIGHT TORTOISE | LENS: 24H LIGHT ORANGE | LENS WIDTH: 50 mm | P2 GRY",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "fbeb4ee66ecee4b7e008a1c1b1a9c8de",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
+  "P32_MG": {
+    "status": "verified",
+    "page": "https://www.kuboraum.com/masks/p32-transparent-military-green/",
+    "image": "https://www.kuboraum.com/wp-content/uploads/2026/10/P32-MG-1.jpg",
+    "proof": "Kuboraum | P32 TRANSPARENT MILITARY GREEN | CODE: P32 MG | MATERIAL: ACETATE | COLOR: TRANSPARENT MILITARY GREEN | TEMPLES COLOR: TRANSPARENT MILITARY GREEN + BLACK SHINE | LENS: CLEAR | LENS WIDTH: 54 mm | P32 MG",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "47ed4d078db93d7e62af6c7d3a9097f5",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
+  "P55_SI_BT": {
+    "status": "verified",
+    "page": "https://www.kuboraum.com/masks/p55-silver/",
+    "image": "https://www.kuboraum.com/wp-content/uploads/2026/10/P55-SI-BT-1.jpg",
+    "proof": "Kuboraum | P55 SILVER | CODE: P55 SI BT | MATERIAL: ACETATE & METAL | COLOR: SILVER | TEMPLES COLOR: TRANSPARENT BLUE + TORTOISE | LENS: CLEAR | LENS WIDTH: 57 mm | P55 SI BT",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "3c1b33ef29b2e722e833e9aada41c78e",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
+  "P56_GD_XT": {
+    "status": "verified",
+    "page": "https://www.kuboraum.com/masks/p56-gold/",
+    "image": "https://www.kuboraum.com/wp-content/uploads/2026/10/P56-GD-XT-1.jpg",
+    "proof": "Kuboraum | P56 GOLD | CODE: P56 GD XT | MATERIAL: ACETATE & METAL | COLOR: GOLD | TEMPLES COLOR: BLACK SHINE + LIGHT HAVANA | LENS: CLEAR | LENS WIDTH: 54 mm | P56 GD XT",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "676ffc2f8a29a9e2287f9cdcd99b5c58",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
+  "P56_SI_GW": {
+    "status": "verified",
+    "page": "https://www.kuboraum.com/masks/p56-silver/",
+    "image": "https://www.kuboraum.com/wp-content/uploads/2026/10/P56-SI-GW-1-.jpg",
+    "proof": "Kuboraum | P56 SILVER | CODE: P56 SI GW | MATERIAL: ACETATE & METAL | COLOR: SILVER | TEMPLES COLOR: HAVANA + BROWN | LENS: CLEAR | LENS WIDTH: 54 mm | P56 SI GW",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "c049da4a6a6aff4036640f5b64f8478a",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
+  "P60_SG_SI_TB": {
+    "status": "verified",
+    "page": "https://www.kuboraum.com/masks/p60-silver/",
+    "image": "https://www.kuboraum.com/wp-content/uploads/2026/10/P60-SI-TB-1.jpg",
+    "proof": "Kuboraum | P60 SILVER | CODE: P60 SI TB | MATERIAL: ACETATE & METAL | COLOR: SILVER | TEMPLES COLOR: BLACK SHINE + TORTOISE | LENS: 24H LIGHT GREY | LENS WIDTH: 52 mm | P60 SI TB",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "5255142d4c1fe0e2a20a6dc4668fd762",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
+  "P8_SG_BKG": {
+    "status": "verified",
+    "page": "https://www.kuboraum.com/masks/p8-gradient-black/",
+    "image": "https://www.kuboraum.com/wp-content/uploads/2026/10/P8-BKG-1.jpg",
+    "proof": "Kuboraum | P8 GRADIENT BLACK | CODE: P8 BKG | MATERIAL: ACETATE | COLOR: GRADIENT BLACK | TEMPLES COLOR: BLACK SHINE + TORTOISE | LENS: 24H GRADIENT GREY YELLOW | LENS WIDTH: 53 mm | P8 BKG",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "0ed04a1c643009e920b1779ab87471dd",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
+  "PBQ_Numero_140_havana": {
+    "status": "verified",
+    "page": "https://retrosuperfuture.com/products/ioj6",
+    "image": "https://cdn.shopify.com/s/files/1/0072/4672/files/E007_PBQ.jpg?v=1770209189",
+    "proof": "RETROSUPERFUTURE | Numero 140 Havana | REGULAR / R ( 49 ) | PBQ | Material_Acetate",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "16dc384e361c1a54412f2c7c9b2bdbc4",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
+  "PCK_Numero_143": {
+    "status": "verified",
+    "page": "https://retrosuperfuture.com/products/iwp2",
+    "image": "https://cdn.shopify.com/s/files/1/0072/4672/files/01_E007_PCK.jpg?v=1754552689",
+    "proof": "RETROSUPERFUTURE | Numero 143 Nero | REGULAR / R ( 52 ) | PCK | Material_Acetate",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "9c65f3e1bfa3ed83bb0cda6abf968967",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
+  "PUG_Lunettes_14_Black": {
+    "status": "verified",
+    "page": "https://retrosuperfuture.com/products/irhz",
+    "image": "https://cdn.shopify.com/s/files/1/0072/4672/files/E007_PUG.jpg?v=1769587669",
+    "proof": "MM6 | Lunettes 14 Optiques Noires | REGULAR / R ( 55 ) | PUG | Color_BLACK Material_Acetate",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "ee7e46555b9d4939837582836dd262ad",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
   },
   "Paris_02_Ruthenium": {
     "status": "verified",
@@ -3593,6 +4061,18 @@
     "md5": "6cd6db9c9aab848ca14be49059eb0150",
     "verified_at": "2026-12-10"
   },
+  "WC9_Lunettes_9_Noir": {
+    "status": "verified",
+    "page": "https://retrosuperfuture.com/products/iv4j",
+    "image": "https://cdn.shopify.com/s/files/1/0072/4672/files/E007_WC9.jpg?v=1769588125",
+    "proof": "MM6 | Lunettes 9 Optiques Noires | REGULAR / R ( 54 ) | WC9 | Color_BLACK Material_Acetate",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "b0985425cd2164bed71b61780dfe70f7",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
   "Wilhelm_Black": {
     "status": "verified",
     "page": "https://www.eurooptica.com/products/ic-berlin-wilhelm-eyeglasses?variant=44573957292275",
@@ -3632,5 +4112,65 @@
     "method": "downloaded-from-reference",
     "md5": "a429d666657c68fa2c522458fe05d37c",
     "verified_at": "2026-12-10"
+  },
+  "Z70_BG": {
+    "status": "verified",
+    "page": "https://www.kuboraum.com/masks/z70-gun-metal-black-matt/",
+    "image": "https://www.kuboraum.com/wp-content/uploads/2026/10/Z70-BG-1.jpg",
+    "proof": "Kuboraum | Z70 GUN METAL + BLACK MATT | CODE: Z70 BG | MATERIAL: METAL + ACETATE TEMPLE TIPS | COLOR: GUN METAL + BLACK MATT | LENS: CLEAR | LENS WIDTH: 50 mm | Z70 BG",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "1daf4e225faf0dd45b07ab7881b6060f",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
+  "Z70_SG_SL": {
+    "status": "verified",
+    "page": "https://www.kuboraum.com/masks/z70-silver-matt-silver/",
+    "image": "https://www.kuboraum.com/wp-content/uploads/2026/10/Z70-SL-1.jpg",
+    "proof": "Kuboraum | Z70 SILVER + MATT SILVER | CODE: Z70 SL | MATERIAL: METAL + ACETATE TEMPLE TIPS | COLOR: SILVER + MATT SILVER | LENS: 24H LIGHT GREEN | LENS WIDTH: 50 mm | Z70 SL",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "94ffd261913878cd36eccec38ebd97cd",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
+  "Z71_BR": {
+    "status": "verified",
+    "page": "https://www.kuboraum.com/masks/z71-dark-blue-gun-metal/",
+    "image": "https://www.kuboraum.com/wp-content/uploads/2026/10/Z71-BR-1.jpg",
+    "proof": "Kuboraum | Z71 DARK BLUE + GUN METAL | CODE: Z71 BR | MATERIAL: METAL + ACETATE TEMPLE TIPS | COLOR: DARK BLUE + GUN METAL | LENS: CLEAR | LENS WIDTH: 50 mm | Z71 BR",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "38a1599b0218438f232cdc8ebe7a1764",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
+  "Z71_SG_SL": {
+    "status": "verified",
+    "page": "https://www.kuboraum.com/masks/z71-silver-matt-silver/",
+    "image": "https://www.kuboraum.com/wp-content/uploads/2026/10/Z71-SL-1.jpg",
+    "proof": "Kuboraum | Z71 SILVER + MATT SILVER | CODE: Z71 SL | MATERIAL: METAL + ACETATE TEMPLE TIPS | COLOR: SILVER + MATT SILVER | LENS: FLASH GREY | LENS WIDTH: 56 mm | Z71 SL",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "f2c451c9dfc552ca0be3510f5657a5cb",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
+  },
+  "ZXU_Lunettes_27": {
+    "status": "verified",
+    "page": "https://retrosuperfuture.com/products/i2no",
+    "image": "https://cdn.shopify.com/s/files/1/0072/4672/files/E007_ZXU.jpg?v=1789742270",
+    "proof": "MM6 | Lunettes 27 Optiques Noires | REGULAR / R ( 54 ) | ZXU | Color_BLACK Material_Acetate",
+    "method": "manufacturer:catalog-and-visual-review",
+    "md5": "dc331d413423f77d4b1131c11444fc4b",
+    "found_at": "2026-12-30",
+    "source": "official",
+    "rights": "not_documented",
+    "verified_at": "2026-12-30"
   }
 }
