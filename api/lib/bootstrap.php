@@ -21,6 +21,9 @@ const SCHEDULE = [
 ];
 const DAYS_AHEAD = 14;
 
+// Разовые выходные обоих бутиков по московскому времени.
+const CLOSED_DATES = ['2026-12-31', '2027-01-01', '2027-01-02'];
+
 // Сроки хранения — как в privacy.html: запись — год с даты визита (п. 6.3), хеш IP — сутки (п. 3.1).
 const BOOKING_RETENTION = '-1 year';
 const HIT_RETENTION = 86400;
@@ -219,6 +222,10 @@ function to_minutes(string $time): int
 
 function slot_times(string $boutique, DateTimeImmutable $day): array
 {
+    // Общее правило для выдачи расписания и проверки записи из уже открытой формы.
+    if (in_array($day->format('Y-m-d'), CLOSED_DATES, true)) {
+        return [];
+    }
     $rule = SCHEDULE[$boutique];
     if (!in_array((int) $day->format('w'), $rule['days'], true)) {
         return [];
@@ -360,6 +367,9 @@ function create_booking(array $input): array
         return [400, ['ok' => false, 'message' => 'Выберите бутик, дату и время.']];
     }
     if (!slot_is_open($boutique, $date, $time)) {
+        if (in_array($date, CLOSED_DATES, true)) {
+            return [409, ['ok' => false, 'message' => 'С 31 декабря по 2 января оба бутика закрыты. Выберите другую дату.']];
+        }
         return [409, ['ok' => false, 'message' => 'Это время уже недоступно. Выберите другое.']];
     }
     if (!preg_match('//u', $name) || !preg_match('//u', $phone)) {

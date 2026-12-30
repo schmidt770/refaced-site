@@ -12,6 +12,9 @@ const MONTHS = [
 ];
 const WHERE = { moyka: "на Мойке", petrovsky: "на Петровском" };
 
+// Те же разовые выходные, что в api/lib/bootstrap.php, в том числе для демо и старых ответов.
+const CLOSED_DATES = ["2026-12-31", "2027-01-01", "2027-01-02"];
+
 const state = {
   boutiques: [],
   boutiqueId: null,
@@ -137,7 +140,7 @@ export function setFitting(product) {
 async function loadSlots() {
   if (!state.boutiqueId) return;
   state.error = "";
-  state.dates = await getSlots(state.boutiqueId);
+  state.dates = (await getSlots(state.boutiqueId)).filter((day) => !CLOSED_DATES.includes(day.date));
   const day = state.dates.find((item) => item.date === state.date);
   if (!day) {
     state.date = state.dates[0]?.date || null;
@@ -204,6 +207,8 @@ function render() {
     return;
   }
 
+  const today = moscowToday();
+  const showHolidayNotice = today >= "2026-12-18" && today <= CLOSED_DATES[CLOSED_DATES.length - 1];
   const times = selectedDate()?.times || [];
   const month = state.date ? dayLabel(state.date).month : "";
   root.innerHTML = `
@@ -238,6 +243,9 @@ function render() {
               .join("")}</div>`
           : `<p class="booking__empty">На ближайшие дни свободного времени нет — позвоните нам.</p>`
       }
+      ${showHolidayNotice
+        ? `<p class="booking__status">С&nbsp;31&nbsp;декабря по&nbsp;2&nbsp;января оба бутика закрыты. С&nbsp;3&nbsp;января работаем в&nbsp;обычном режиме.</p>`
+        : ""}
     </div>
 
     <div class="step">
