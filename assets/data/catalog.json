@@ -1,6 +1,6 @@
 {
   "source": "itigris-optima",
-  "updatedAt": "30.12.2026",
+  "updatedAt": "31.12.2026",
   "boutiques": {
     "moyka": {
       "name": "REFACED Мойка",
@@ -11,8 +11,8 @@
       "short": "Петровский, 22"
     }
   },
-  "totalProducts": 972,
-  "withPhotoCount": 326,
+  "totalProducts": 970,
+  "withPhotoCount": 325,
   "products": [
     {
       "sku": "GG_1221S_001",
@@ -6109,34 +6109,6 @@
       "note": ""
     },
     {
-      "sku": "MHB_Lunettes_29",
-      "brand": "Maison Margiela MM6",
-      "model": "MHB Lunettes 29",
-      "modelRaw": "MHB Lunettes 29",
-      "title": "Maison Margiela MM6 MHB Lunettes 29",
-      "type": "Оправы",
-      "price": 41800,
-      "photo": "assets/img/frames/MHB_Lunettes_29.jpg",
-      "boutiques": [
-        "moyka"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 0,
-        "total": 1
-      },
-      "shapes": [
-        "classic"
-      ],
-      "audience": "унисекс",
-      "material": "ацетат",
-      "color": "черный",
-      "lens": "",
-      "rim": "ободковая",
-      "size": "",
-      "note": ""
-    },
-    {
       "sku": "ZXU_Lunettes_27",
       "brand": "Maison Margiela MM6",
       "model": "ZXU Lunettes 27",
@@ -10571,35 +10543,6 @@
       "lens": "",
       "rim": "ободковая",
       "size": "линза 51 мм · мост 17 мм · заушник 140 мм",
-      "note": ""
-    },
-    {
-      "sku": "HOUSE_PARTY_1926564",
-      "brand": "LeSpecs",
-      "model": "HOUSE PARTY 1926564",
-      "modelRaw": "HOUSE PARTY 1926564",
-      "title": "LeSpecs HOUSE PARTY 1926564",
-      "type": "Оправы",
-      "price": 8900,
-      "photo": "",
-      "boutiques": [
-        "moyka",
-        "petrovsky"
-      ],
-      "stock": {
-        "moyka": 1,
-        "petrovsky": 1,
-        "total": 2
-      },
-      "shapes": [
-        "aviator"
-      ],
-      "audience": "унисекс",
-      "material": "металл,ацетат",
-      "color": "розовое золото",
-      "lens": "",
-      "rim": "ободковая",
-      "size": "линза 54 мм · мост 15 мм · заушник 140 мм",
       "note": ""
     },
     {
@@ -16207,34 +16150,6 @@
       "lens": "",
       "rim": "ободковая",
       "size": "линза 53 мм · мост 18 мм · заушник 145 мм",
-      "note": ""
-    },
-    {
-      "sku": "OO9290_-_0531",
-      "brand": "Oakley",
-      "model": "OO9290 - 0531",
-      "modelRaw": "OO9290 - 0531",
-      "title": "Oakley OO9290 - 0531",
-      "type": "Солнцезащитные очки",
-      "price": 37100,
-      "photo": "",
-      "boutiques": [
-        "petrovsky"
-      ],
-      "stock": {
-        "moyka": 0,
-        "petrovsky": 1,
-        "total": 1
-      },
-      "shapes": [
-        "sport"
-      ],
-      "audience": "унисекс",
-      "material": "ацетат",
-      "color": "белый,черный",
-      "lens": "однотонные",
-      "rim": "ободковая",
-      "size": "",
       "note": ""
     },
     {
@@ -26835,6 +26750,34 @@
       "lens": "",
       "rim": "ободковая",
       "size": "линза 50 мм · мост 16 мм · заушник 140 мм",
+      "note": ""
+    },
+    {
+      "sku": "HOUSE_PARTY_1926564",
+      "brand": "LeSpecs",
+      "model": "HOUSE PARTY 1926564",
+      "modelRaw": "HOUSE PARTY 1926564",
+      "title": "LeSpecs HOUSE PARTY 1926564",
+      "type": "Оправы",
+      "price": 8900,
+      "photo": "",
+      "boutiques": [
+        "moyka"
+      ],
+      "stock": {
+        "moyka": 1,
+        "petrovsky": 0,
+        "total": 1
+      },
+      "shapes": [
+        "aviator"
+      ],
+      "audience": "унисекс",
+      "material": "металл,ацетат",
+      "color": "розовое золото",
+      "lens": "",
+      "rim": "ободковая",
+      "size": "линза 54 мм · мост 15 мм · заушник 140 мм",
       "note": ""
     },
     {
